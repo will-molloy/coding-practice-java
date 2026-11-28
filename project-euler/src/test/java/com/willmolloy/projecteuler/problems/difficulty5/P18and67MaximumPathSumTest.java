@@ -8,7 +8,10 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P18and67MaximumPathSumTest.
@@ -17,10 +20,15 @@ import org.junit.jupiter.api.Test;
  */
 final class P18and67MaximumPathSumTest {
 
-  private final P18and67MaximumPathSum maximumPathSum = new P18and67MaximumPathSum();
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P18and67MaximumPathSum.Java()),
+        Arguments.of(new P18and67MaximumPathSumScala()));
+  }
 
-  @Test
-  void smallTriangle() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void smallTriangle(P18and67MaximumPathSum maximumPathSum) {
     assertThat(
             maximumPathSum.apply(
                 List.of(List.of(3), List.of(7, 4), List.of(2, 4, 6), List.of(8, 5, 9, 3))))
@@ -33,8 +41,9 @@ final class P18and67MaximumPathSumTest {
         .toList();
   }
 
-  @Test
-  void p18Triangle() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void p18Triangle(P18and67MaximumPathSum maximumPathSum) {
     String string =
         ""
             + "75\n"
@@ -55,8 +64,9 @@ final class P18and67MaximumPathSumTest {
     assertThat(maximumPathSum.apply(parseTriangle(string))).isEqualTo(1074);
   }
 
-  @Test
-  void p67Triangle() throws IOException {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void p67Triangle(P18and67MaximumPathSum maximumPathSum) throws IOException {
     String string =
         Files.lines(Path.of("src/test/resources/problem_067/p067_triangle.txt"))
             .collect(Collectors.joining("\n"));

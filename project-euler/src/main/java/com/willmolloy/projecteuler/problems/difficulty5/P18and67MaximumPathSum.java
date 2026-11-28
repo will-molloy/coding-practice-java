@@ -13,33 +13,39 @@ import java.util.List;
  *
  * <p><a href=https://projecteuler.net/problem=67>https://projecteuler.net/problem=67</a>
  *
- * <p>Runtime: O(n) ?
- *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-final class P18and67MaximumPathSum {
+interface P18and67MaximumPathSum {
 
-  public int apply(List<List<Integer>> triangle) {
-    Preconditions.checkArgument(
-        triangle.size() > 0 && triangle.getFirst().size() > 0,
-        "Triangle must have at least one element.");
+  int apply(List<List<Integer>> triangle);
 
-    if (triangle.size() == 1) {
-      return triangle.getFirst().getFirst();
-    } else {
-      List<Integer> secondLast = triangle.get(triangle.size() - 2);
-      List<Integer> reducedLast =
-          Collections.sliding(triangle.getLast(), 2).stream()
-              .map(l -> l.stream().max(Comparator.naturalOrder()).orElse(0))
-              .toList();
+  /**
+   * Java solution.
+   *
+   * <p>Runtime: O(n) ?
+   */
+  final class Java implements P18and67MaximumPathSum {
 
-      List<Integer> newLast =
-          Collections.zip(secondLast, reducedLast).map(function(Integer::sum)).toList();
+    @Override
+    public int apply(List<List<Integer>> triangle) {
+      Preconditions.checkArgument(
+          triangle.size() > 0 && triangle.getFirst().size() > 0,
+          "Triangle must have at least one element.");
 
-      List<List<Integer>> newTriangle = new ArrayList<>(triangle.subList(0, triangle.size() - 2));
-      newTriangle.add(newLast);
-
-      return apply(newTriangle);
+      if (triangle.size() == 1) {
+        return triangle.getFirst().getFirst();
+      } else {
+        List<Integer> secondLast = triangle.get(triangle.size() - 2);
+        List<Integer> reducedLast =
+            Collections.sliding(triangle.getLast(), 2).stream()
+                .map(l -> l.stream().max(Comparator.naturalOrder()).orElse(0))
+                .toList();
+        List<Integer> newLast =
+            Collections.zip(secondLast, reducedLast).map(function(Integer::sum)).toList();
+        List<List<Integer>> newTriangle = new ArrayList<>(triangle.subList(0, triangle.size() - 2));
+        newTriangle.add(newLast);
+        return apply(newTriangle);
+      }
     }
   }
 }
