@@ -2,7 +2,10 @@ package com.willmolloy.hackerrank.interviewpreparationkit.stringmanipulation.eas
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * MakingAnagramsTest.
@@ -11,18 +14,33 @@ import org.junit.jupiter.api.Test;
  */
 final class MakingAnagramsTest {
 
-  @Test
-  void remove4() {
-    assertThat(MakingAnagrams.makeAnagram("abc", "cde")).isEqualTo(4);
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new MakingAnagrams.Java()), Arguments.of(new MakingAnagramsScala()));
   }
 
-  @Test
-  void removeNone() {
-    assertThat(MakingAnagrams.makeAnagram("ababa", "baaba")).isEqualTo(0);
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void remove4(MakingAnagrams solution) {
+    assertThat(solution.makeAnagram("abc", "cde")).isEqualTo(4);
   }
 
-  @Test
-  void removeAll() {
-    assertThat(MakingAnagrams.makeAnagram("xxxyyyzzz", "aaabbbccc")).isEqualTo(18);
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void removeNone(MakingAnagrams solution) {
+    assertThat(solution.makeAnagram("ababa", "baaba")).isEqualTo(0);
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void removeAll(MakingAnagrams solution) {
+    assertThat(solution.makeAnagram("xxxyyyzzz", "aaabbbccc")).isEqualTo(18);
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void remove30(MakingAnagrams solution) {
+    assertThat(solution.makeAnagram("fcrxzwscanmligyxyvym", "jxwtrhvujlmrpdoqbisbwhmgpmeoke"))
+        .isEqualTo(30);
   }
 }

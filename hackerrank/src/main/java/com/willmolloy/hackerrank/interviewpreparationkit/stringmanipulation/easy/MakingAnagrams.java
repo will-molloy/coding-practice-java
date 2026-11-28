@@ -18,38 +18,44 @@ import java.util.stream.Collectors;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-final class MakingAnagrams {
+interface MakingAnagrams {
 
-  private MakingAnagrams() {}
+  int makeAnagram(String a, String b);
 
-  static int makeAnagram(String a, String b) {
-    Map<Character, Long> aCharCounts = countChars(a);
-    Map<Character, Long> bCharCounts = countChars(b);
-    Map<Character, Long> absCharDifferences = new HashMap<>();
+  /** Java solution. */
+  final class Java implements MakingAnagrams {
 
-    aCharCounts.forEach(
-        (key, value) -> charCountDifference(bCharCounts, absCharDifferences).accept(key, value));
+    @Override
+    public int makeAnagram(String a, String b) {
+      Map<Character, Long> aCharCounts = countChars(a);
+      Map<Character, Long> bCharCounts = countChars(b);
+      Map<Character, Long> absCharDifferences = new HashMap<>();
 
-    bCharCounts.entrySet().stream()
-        // already processed those in String a
-        .filter(not(e -> aCharCounts.containsKey(e.getKey())))
-        .forEach(e ->
-            charCountDifference(aCharCounts, absCharDifferences).accept(e.getKey(), e.getValue()));
+      aCharCounts.forEach(
+          (key, value) -> charCountDifference(bCharCounts, absCharDifferences).accept(key, value));
 
-    return absCharDifferences.values().stream().mapToInt(Long::intValue).sum();
-  }
+      bCharCounts.entrySet().stream()
+          // already processed those in String a
+          .filter(not(e -> aCharCounts.containsKey(e.getKey())))
+          .forEach(e ->
+              charCountDifference(aCharCounts, absCharDifferences)
+                  .accept(e.getKey(), e.getValue()));
 
-  private static Map<Character, Long> countChars(String s) {
-    return s.chars()
-        .mapToObj(c -> (char) c)
-        .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
-  }
+      return absCharDifferences.values().stream().mapToInt(Long::intValue).sum();
+    }
 
-  private static BiConsumer<Character, Long> charCountDifference(
-      Map<Character, Long> thatMap, Map<Character, Long> aggregator) {
-    return (charInThis, countInThis) -> {
-      long countInThat = thatMap.getOrDefault(charInThis, 0L);
-      aggregator.put(charInThis, Math.abs(countInThis - countInThat));
-    };
+    private static Map<Character, Long> countChars(String s) {
+      return s.chars()
+          .mapToObj(c -> (char) c)
+          .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+    }
+
+    private static BiConsumer<Character, Long> charCountDifference(
+        Map<Character, Long> thatMap, Map<Character, Long> aggregator) {
+      return (charInThis, countInThis) -> {
+        long countInThat = thatMap.getOrDefault(charInThis, 0L);
+        aggregator.put(charInThis, Math.abs(countInThis - countInThat));
+      };
+    }
   }
 }
