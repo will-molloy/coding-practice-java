@@ -2,6 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 /**
  * <a
@@ -20,7 +21,8 @@ final class P1507ReformatDate {
 
   public String reformatDate(String date) {
     return LocalDate.parse(
-            date.replaceAll("(st|nd|rd|th)", ""), DateTimeFormatter.ofPattern("d MMM uuuu"))
+            date.replaceAll("(st|nd|rd|th)", ""),
+            DateTimeFormatter.ofPattern("d MMM uuuu", Locale.ENGLISH))
         .format(DateTimeFormatter.ofPattern("uuuu-MM-dd"));
   }
 }
