@@ -2,7 +2,10 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P36ValidSudokuTest.
@@ -11,10 +14,14 @@ import org.junit.jupiter.api.Test;
  */
 final class P36ValidSudokuTest {
 
-  private final P36ValidSudoku fun = new P36ValidSudoku();
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P36ValidSudoku.Java()), Arguments.of(new P36ValidSudokuScala()));
+  }
 
-  @Test
-  void example1Valid() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example1Valid(P36ValidSudoku fun) {
     char[][] board =
         new char[][] {
           {'5', '3', '.', '.', '7', '.', '.', '.', '.'},
@@ -30,8 +37,9 @@ final class P36ValidSudokuTest {
     assertThat(fun.isValidSudoku(board)).isTrue();
   }
 
-  @Test
-  void example2NonValidDuplicateInSubBox() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example2NonValidDuplicateInSubBox(P36ValidSudoku fun) {
     char[][] board =
         new char[][] {
           {'8', '3', '.', '.', '7', '.', '.', '.', '.'},
@@ -47,8 +55,9 @@ final class P36ValidSudokuTest {
     assertThat(fun.isValidSudoku(board)).isFalse();
   }
 
-  @Test
-  void nonValidDuplicateInRow() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void nonValidDuplicateInRow(P36ValidSudoku fun) {
     char[][] board =
         new char[][] {
           {'5', '3', '.', '.', '7', '.', '.', '.', '7'},
@@ -62,16 +71,81 @@ final class P36ValidSudokuTest {
           {'.', '.', '.', '.', '8', '.', '.', '7', '9'}
         };
     assertThat(fun.isValidSudoku(board)).isFalse();
+
+    board =
+        new char[][] {
+          {'5', '3', '.', '.', '7', '.', '.', '.', '.'},
+          {'6', '.', '.', '1', '9', '5', '.', '.', '.'},
+          {'.', '9', '8', '.', '.', '.', '.', '6', '.'},
+          {'8', '.', '.', '.', '6', '8', '.', '.', '3'},
+          {'4', '.', '.', '8', '.', '3', '.', '.', '1'},
+          {'7', '.', '.', '.', '2', '.', '.', '.', '6'},
+          {'.', '6', '.', '.', '.', '.', '2', '8', '.'},
+          {'.', '.', '.', '4', '1', '9', '.', '.', '5'},
+          {'.', '.', '.', '.', '8', '.', '.', '7', '9'}
+        };
+    assertThat(fun.isValidSudoku(board)).isFalse();
   }
 
-  @Test
-  void nonValidDuplicateInColumn() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void nonValidDuplicateInColumn(P36ValidSudoku fun) {
     char[][] board =
         new char[][] {
           {'5', '3', '.', '.', '7', '.', '.', '.', '9'},
           {'6', '.', '.', '1', '9', '5', '.', '.', '.'},
           {'.', '9', '8', '.', '.', '.', '.', '6', '.'},
           {'8', '.', '.', '.', '6', '.', '.', '.', '3'},
+          {'4', '.', '.', '8', '.', '3', '.', '.', '1'},
+          {'7', '.', '.', '.', '2', '.', '.', '.', '6'},
+          {'.', '6', '.', '.', '.', '.', '2', '8', '.'},
+          {'.', '.', '.', '4', '1', '9', '.', '.', '5'},
+          {'.', '.', '.', '.', '8', '.', '.', '7', '9'}
+        };
+    assertThat(fun.isValidSudoku(board)).isFalse();
+
+    board =
+        new char[][] {
+          {'5', '3', '.', '.', '7', '.', '.', '.', '.'},
+          {'6', '.', '.', '1', '9', '5', '.', '.', '.'},
+          {'.', '9', '8', '.', '.', '.', '.', '6', '.'},
+          {'8', '.', '.', '.', '6', '.', '.', '.', '3'},
+          {'4', '.', '.', '8', '.', '3', '.', '.', '1'},
+          {'7', '.', '.', '.', '2', '.', '.', '.', '6'},
+          {'.', '6', '.', '.', '.', '.', '2', '8', '3'},
+          {'.', '.', '.', '4', '1', '9', '.', '.', '5'},
+          {'.', '.', '.', '.', '8', '.', '.', '7', '9'}
+        };
+    assertThat(fun.isValidSudoku(board)).isFalse();
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void nonValidDuplicateInTopLeftSubBox(P36ValidSudoku fun) {
+    char[][] board =
+        new char[][] {
+          {'5', '3', '.', '.', '7', '.', '.', '.', '.'},
+          {'6', '8', '.', '1', '9', '5', '.', '.', '.'},
+          {'.', '9', '8', '.', '.', '.', '.', '6', '.'},
+          {'8', '.', '.', '.', '6', '.', '.', '.', '3'},
+          {'4', '.', '.', '8', '.', '3', '.', '.', '1'},
+          {'7', '.', '.', '.', '2', '.', '.', '.', '6'},
+          {'.', '6', '.', '.', '.', '.', '2', '8', '.'},
+          {'.', '.', '.', '4', '1', '9', '.', '.', '5'},
+          {'.', '.', '.', '.', '8', '.', '.', '7', '9'}
+        };
+    assertThat(fun.isValidSudoku(board)).isFalse();
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void nonValidDuplicateInMiddleSubBox(P36ValidSudoku fun) {
+    char[][] board =
+        new char[][] {
+          {'5', '3', '.', '.', '7', '.', '.', '.', '.'},
+          {'6', '.', '.', '1', '9', '5', '.', '.', '.'},
+          {'.', '9', '8', '.', '.', '.', '.', '6', '.'},
+          {'8', '.', '.', '2', '6', '.', '.', '.', '3'},
           {'4', '.', '.', '8', '.', '3', '.', '.', '1'},
           {'7', '.', '.', '.', '2', '.', '.', '.', '6'},
           {'.', '6', '.', '.', '.', '.', '2', '8', '.'},
