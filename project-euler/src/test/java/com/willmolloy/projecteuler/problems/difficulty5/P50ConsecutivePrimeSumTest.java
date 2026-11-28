@@ -2,7 +2,10 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P50ConsecutivePrimeSumTest.
@@ -11,21 +14,27 @@ import org.junit.jupiter.api.Test;
  */
 final class P50ConsecutivePrimeSumTest {
 
-  @Test
-  void primeBelow100() {
-    assertThat(P50ConsecutivePrimeSum.longestConsecutivePrimeSumPrimeResultBelow(100))
-        .isEqualTo(41);
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P50ConsecutivePrimeSum.Java()),
+        Arguments.of(new P50ConsecutivePrimeSumScala()));
   }
 
-  @Test
-  void primeBelow1K() {
-    assertThat(P50ConsecutivePrimeSum.longestConsecutivePrimeSumPrimeResultBelow(1_000))
-        .isEqualTo(953);
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void primeBelow100(P50ConsecutivePrimeSum solution) {
+    assertThat(solution.longestConsecutivePrimeSumPrimeResultBelow(100)).isEqualTo(41);
   }
 
-  @Test
-  void primeBelow1M() {
-    assertThat(P50ConsecutivePrimeSum.longestConsecutivePrimeSumPrimeResultBelow(1_000_000))
-        .isEqualTo(997_651);
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void primeBelow1K(P50ConsecutivePrimeSum solution) {
+    assertThat(solution.longestConsecutivePrimeSumPrimeResultBelow(1_000)).isEqualTo(953);
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void primeBelow1M(P50ConsecutivePrimeSum solution) {
+    assertThat(solution.longestConsecutivePrimeSumPrimeResultBelow(1_000_000)).isEqualTo(997_651);
   }
 }
