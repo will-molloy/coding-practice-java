@@ -29,9 +29,9 @@ import org.apache.commons.lang3.tuple.Pair;
  * @see P83PathSumFourWays
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-public final class P81PathSumTwoWays {
+public interface P81PathSumTwoWays {
 
-  private P81PathSumTwoWays() {}
+  int shortestPath(int[][] matrix);
 
   /**
    * Supplies a {@link BiConsumer} which will construct the edges of the graph.
@@ -39,7 +39,7 @@ public final class P81PathSumTwoWays {
    * <p>E.g. via. {@link MutableValueGraph#putEdgeValue(Object, Object, Object)}.
    */
   @FunctionalInterface
-  public interface EdgeConstructorSupplier {
+  interface EdgeConstructorSupplier {
     BiConsumer<Integer, Integer> getEdgeConstructor(
         int rowColSize,
         List<Pair<Integer, Integer>> nodes,
@@ -54,7 +54,7 @@ public final class P81PathSumTwoWays {
    * @param edgeConstructorSupplier {@link EdgeConstructorSupplier}
    * @return {@link ImmutableValueGraph} representation of the graph
    */
-  public static ImmutableValueGraph<Integer, Integer> constructGraph(
+  static ImmutableValueGraph<Integer, Integer> constructGraph(
       int[][] matrix, EdgeConstructorSupplier edgeConstructorSupplier) {
     // given matrix where num rows = num cols
     int rowColSize = matrix[0].length;
@@ -84,7 +84,7 @@ public final class P81PathSumTwoWays {
    * @return costs from source node to every other node (will be {@link Integer#MAX_VALUE} if no
    *     path between nodes)
    */
-  public static int[] shortestPathsDijkstra(ValueGraph<Integer, Integer> graph, int source) {
+  static int[] shortestPathsDijkstra(ValueGraph<Integer, Integer> graph, int source) {
     // set costs to max, want to determine minimums
     int[] costs = new int[graph.nodes().size()];
     for (int i = 0; i < costs.length; i++) {
@@ -112,27 +112,32 @@ public final class P81PathSumTwoWays {
     return costs;
   }
 
-  static int shortestPath(int[][] matrix) {
-    // given matrix where num rows = num cols
-    int size = matrix[0].length * matrix[0].length;
+  /** Java solution. */
+  final class Java implements P81PathSumTwoWays {
 
-    ValueGraph<Integer, Integer> graph =
-        constructGraph(
-            matrix,
-            (rowColSize, nodesWithCosts, mutableValueGraph) ->
-                (costIgnored, node) -> {
-                  if ((node + 1) % rowColSize != 0) { // need modulo since flattened to 1D array
-                    // right (not in last col)
-                    Pair<Integer, Integer> costNode = nodesWithCosts.get(node + 1);
-                    mutableValueGraph.putEdgeValue(node, costNode.getRight(), costNode.getLeft());
-                  }
-                  if (node + rowColSize < size) {
-                    // down (not in last row)
-                    Pair<Integer, Integer> costNode = nodesWithCosts.get(node + rowColSize);
-                    mutableValueGraph.putEdgeValue(node, costNode.getRight(), costNode.getLeft());
-                  }
-                });
+    @Override
+    public int shortestPath(int[][] matrix) {
+      // given matrix where num rows = num cols
+      int size = matrix[0].length * matrix[0].length;
 
-    return matrix[0][0] + shortestPathsDijkstra(graph, 0)[size - 1];
+      ValueGraph<Integer, Integer> graph =
+          constructGraph(
+              matrix,
+              (rowColSize, nodesWithCosts, mutableValueGraph) ->
+                  (costIgnored, node) -> {
+                    if ((node + 1) % rowColSize != 0) { // need modulo since flattened to 1D array
+                      // right (not in last col)
+                      Pair<Integer, Integer> costNode = nodesWithCosts.get(node + 1);
+                      mutableValueGraph.putEdgeValue(node, costNode.getRight(), costNode.getLeft());
+                    }
+                    if (node + rowColSize < size) {
+                      // down (not in last row)
+                      Pair<Integer, Integer> costNode = nodesWithCosts.get(node + rowColSize);
+                      mutableValueGraph.putEdgeValue(node, costNode.getRight(), costNode.getLeft());
+                    }
+                  });
+
+      return matrix[0][0] + shortestPathsDijkstra(graph, 0)[size - 1];
+    }
   }
 }

@@ -7,7 +7,10 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P81PathSumTwoWaysTest.
@@ -52,13 +55,20 @@ public final class P81PathSumTwoWaysTest {
     return Arrays.stream(array).map(row -> row.clone()).toArray(i -> array.clone());
   }
 
-  @Test
-  void test5x5Matrix() {
-    assertThat(P81PathSumTwoWays.shortestPath(MATRIX_5X5)).isEqualTo(2427);
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P81PathSumTwoWays.Java()), Arguments.of(new P81PathSumTwoWaysScala()));
   }
 
-  @Test
-  void test80x80Matrix() {
-    assertThat(P81PathSumTwoWays.shortestPath(MATRIX_80X80)).isEqualTo(427_337);
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void test5x5Matrix(P81PathSumTwoWays solution) {
+    assertThat(solution.shortestPath(get5x5Matrix())).isEqualTo(2427);
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void test80x80Matrix(P81PathSumTwoWays solution) {
+    assertThat(solution.shortestPath(get80x80Matrix())).isEqualTo(427_337);
   }
 }
