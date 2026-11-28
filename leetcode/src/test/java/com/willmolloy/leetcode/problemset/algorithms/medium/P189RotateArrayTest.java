@@ -35,7 +35,8 @@ final class P189RotateArrayTest {
             3,
             ImmutableIntArray.of(5, 6, 7, 1, 2, 3, 4)),
         Arguments.of(
-            ImmutableIntArray.of(-1, -100, 3, 99), 2, ImmutableIntArray.of(3, 99, -1, -100)));
+            ImmutableIntArray.of(-1, -100, 3, 99), 2, ImmutableIntArray.of(3, 99, -1, -100)),
+        Arguments.of(ImmutableIntArray.of(1, 2, 3, 4, 5), 3, ImmutableIntArray.of(3, 4, 5, 1, 2)));
   }
 
   @ParameterizedTest
@@ -47,6 +48,9 @@ final class P189RotateArrayTest {
   }
 
   static Stream<P189RotateArray> solutions() {
-    return Stream.of(new P189RotateArray.CopyArray(), new P189RotateArray.ReverseArray());
+    return Stream.of(
+        new P189RotateArray.CopyArray(),
+        new P189RotateArray.ReverseArray(),
+        new P189RotateArrayScala());
   }
 }
