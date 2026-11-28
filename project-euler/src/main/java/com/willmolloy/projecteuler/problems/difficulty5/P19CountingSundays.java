@@ -7,24 +7,33 @@ import java.time.LocalDateTime;
 /**
  * <a href=https://projecteuler.net/problem=19>https://projecteuler.net/problem=19</a>.
  *
- * <p>Runtime: O(n)
- *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-final class P19CountingSundays {
+interface P19CountingSundays {
 
-  public int onFirstOfMonth(LocalDateTime from, LocalDateTime to) {
-    Preconditions.checkArgument(from.getDayOfMonth() == 1);
+  int onFirstOfMonth(LocalDateTime from, LocalDateTime to);
 
-    if (from.isAfter(to)) {
-      return 0;
+  /**
+   * Java solution.
+   *
+   * <p>Runtime: O(n)
+   */
+  final class Java implements P19CountingSundays {
+
+    @Override
+    public int onFirstOfMonth(LocalDateTime from, LocalDateTime to) {
+      Preconditions.checkArgument(from.getDayOfMonth() == 1);
+      if (from.isAfter(to)) {
+        return 0;
+      }
+
+      final int count;
+      if (from.getDayOfWeek() == DayOfWeek.SUNDAY) {
+        count = 1;
+      } else {
+        count = 0;
+      }
+      return count + onFirstOfMonth(from.plusMonths(1), to);
     }
-    final int count;
-    if (from.getDayOfWeek() == DayOfWeek.SUNDAY) {
-      count = 1;
-    } else {
-      count = 0;
-    }
-    return count + onFirstOfMonth(from.plusMonths(1), to);
   }
 }
