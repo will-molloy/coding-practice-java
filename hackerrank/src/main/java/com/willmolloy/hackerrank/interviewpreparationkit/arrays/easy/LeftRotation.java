@@ -11,15 +11,20 @@ package com.willmolloy.hackerrank.interviewpreparationkit.arrays.easy;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-final class LeftRotation {
+interface LeftRotation {
 
-  private LeftRotation() {}
+  int[] rotLeft(int[] a, int d);
 
-  static int[] rotLeft(int[] a, int d) {
-    int[] copy = new int[a.length];
-    for (int i = 0; i < a.length; i++) {
-      copy[i] = a[(i + d) % a.length];
+  /** Java solution. */
+  final class Java implements LeftRotation {
+
+    @Override
+    public int[] rotLeft(int[] a, int d) {
+      int[] copy = new int[a.length];
+      for (int i = 0; i < a.length; i++) {
+        copy[i] = a[(i + d) % a.length];
+      }
+      return copy;
     }
-    return copy;
   }
 }
