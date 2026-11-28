@@ -8,7 +8,10 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P22NameScoresTest.
@@ -17,15 +20,20 @@ import org.junit.jupiter.api.Test;
  */
 final class P22NameScoresTest {
 
-  private final P22NameScores nameScores = new P22NameScores();
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P22NameScores.Java()), Arguments.of(new P22NameScoresScala()));
+  }
 
-  @Test
-  void singleName() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void singleName(P22NameScores nameScores) {
     assertThat(nameScores.apply(List.of("COLIN"))).isEqualTo(53);
   }
 
-  @Test
-  void fromP022NamesTxtFile() throws IOException {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void fromP022NamesTxtFile(P22NameScores nameScores) throws IOException {
     List<String> names =
         Arrays.stream(
                 Files.lines(Path.of("src/test/resources/problem_022/p022_names.txt"))
