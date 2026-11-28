@@ -11,17 +11,22 @@ package com.willmolloy.hackerrank.interviewpreparationkit.recursionbacktracking.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-final class RecursionFibonacciNumbers {
+interface RecursionFibonacciNumbers {
 
-  private RecursionFibonacciNumbers() {}
+  int fibonacci(int n);
 
-  static int fibonacci(int n) {
-    if (n < 0) {
-      throw new IllegalArgumentException();
+  /** Java solution. */
+  final class Java implements RecursionFibonacciNumbers {
+
+    @Override
+    public int fibonacci(int n) {
+      if (n < 0) {
+        throw new IllegalArgumentException();
+      }
+      if (n == 0 || n == 1) {
+        return n;
+      }
+      return fibonacci(n - 1) + fibonacci(n - 2);
     }
-    if (n == 0 || n == 1) {
-      return n;
-    }
-    return fibonacci(n - 1) + fibonacci(n - 2);
   }
 }
