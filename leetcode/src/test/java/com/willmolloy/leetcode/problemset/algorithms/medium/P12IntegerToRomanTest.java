@@ -2,7 +2,10 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P12IntegerToRomanTest.
@@ -11,30 +14,38 @@ import org.junit.jupiter.api.Test;
  */
 final class P12IntegerToRomanTest {
 
-  private final P12IntegerToRoman function = new P12IntegerToRoman();
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P12IntegerToRoman.Java()), Arguments.of(new P12IntegerToRomanScala()));
+  }
 
-  @Test
-  void example1() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example1(P12IntegerToRoman function) {
     assertThat(function.intToRoman(3)).isEqualTo("III");
   }
 
-  @Test
-  void example2() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example2(P12IntegerToRoman function) {
     assertThat(function.intToRoman(4)).isEqualTo("IV");
   }
 
-  @Test
-  void example3() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example3(P12IntegerToRoman function) {
     assertThat(function.intToRoman(9)).isEqualTo("IX");
   }
 
-  @Test
-  void example4() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example4(P12IntegerToRoman function) {
     assertThat(function.intToRoman(58)).isEqualTo("LVIII");
   }
 
-  @Test
-  void example5() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example5(P12IntegerToRoman function) {
     assertThat(function.intToRoman(1994)).isEqualTo("MCMXCIV");
   }
 }
