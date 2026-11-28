@@ -7,18 +7,27 @@ import java.util.stream.LongStream;
 /**
  * <a href=https://projecteuler.net/problem=3>https://projecteuler.net/problem=3</a>.
  *
- * <p>Runtime: O(n)
- *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-final class P3LargestPrimeFactor {
+interface P3LargestPrimeFactor {
 
-  public long apply(long n) {
-    Preconditions.checkArgument(n > 0);
+  long apply(long n);
 
-    return LongStream.iterate((long) Math.sqrt(n), i -> i - 1)
-        .filter(p -> n % p == 0 && LongMath.isPrime(p))
-        .findFirst()
-        .orElse(2);
+  /**
+   * Java solution.
+   *
+   * <p>Runtime: O(n)
+   */
+  final class Java implements P3LargestPrimeFactor {
+
+    @Override
+    public long apply(long n) {
+      Preconditions.checkArgument(n > 0);
+
+      return LongStream.iterate((long) Math.sqrt(n), i -> i - 1)
+          .filter(p -> n % p == 0 && LongMath.isPrime(p))
+          .findFirst()
+          .orElse(2);
+    }
   }
 }
