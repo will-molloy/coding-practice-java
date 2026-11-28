@@ -4,7 +4,10 @@ import static com.google.common.truth.Truth.assertThat;
 
 import java.util.Arrays;
 import java.util.List;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P11LargestProductInAGridTest.
@@ -48,15 +51,21 @@ final class P11LargestProductInAGridTest {
           List.of(9L, 10L, 11L, 12L),
           List.of(3L, 14L, 15L, 16L));
 
-  private final P11LargestProductInAGrid largestProductInAGrid = new P11LargestProductInAGrid();
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P11LargestProductInAGrid.Java()),
+        Arguments.of(new P11LargestProductInAGridScala()));
+  }
 
-  @Test
-  void test4x4Grid2Adjacent() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void test4x4Grid2Adjacent(P11LargestProductInAGrid largestProductInAGrid) {
     assertThat(largestProductInAGrid.apply(ARRAY_4X4, 2)).isEqualTo(240L);
   }
 
-  @Test
-  void test20x20Grid4Adjacent() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void test20x20Grid4Adjacent(P11LargestProductInAGrid largestProductInAGrid) {
     assertThat(largestProductInAGrid.apply(ARRAY_20X20, 4)).isEqualTo(70_600_674L);
   }
 }
