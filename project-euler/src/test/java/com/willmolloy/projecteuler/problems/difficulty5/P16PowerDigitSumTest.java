@@ -2,7 +2,10 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P16PowerDigitSumTest.
@@ -11,9 +14,15 @@ import org.junit.jupiter.api.Test;
  */
 final class P16PowerDigitSumTest {
 
-  @Test
-  void powerDigitSum() {
-    assertThat(new P16PowerDigitSum().apply(2, 15)).isEqualTo(26);
-    assertThat(new P16PowerDigitSum().apply(2, 1000)).isEqualTo(1366);
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P16PowerDigitSum.Java()), Arguments.of(new P16PowerDigitSumScala()));
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void powerDigitSum(P16PowerDigitSum solution) {
+    assertThat(solution.apply(2, 15)).isEqualTo(26);
+    assertThat(solution.apply(2, 1000)).isEqualTo(1366);
   }
 }
