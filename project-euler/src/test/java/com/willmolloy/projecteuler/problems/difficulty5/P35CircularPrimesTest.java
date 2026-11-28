@@ -2,7 +2,10 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P35CircularPrimesTest.
@@ -11,13 +14,20 @@ import org.junit.jupiter.api.Test;
  */
 final class P35CircularPrimesTest {
 
-  @Test
-  void countBelow100() {
-    assertThat(P35CircularPrimes.numCircularPrimesBelow(100)).isEqualTo(13L);
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P35CircularPrimes.Java()), Arguments.of(new P35CircularPrimesScala()));
   }
 
-  @Test
-  void countBelow1M() {
-    assertThat(P35CircularPrimes.numCircularPrimesBelow(1_000_000)).isEqualTo(55L);
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void countBelow100(P35CircularPrimes solution) {
+    assertThat(solution.numCircularPrimesBelow(100)).isEqualTo(13L);
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void countBelow1M(P35CircularPrimes solution) {
+    assertThat(solution.numCircularPrimesBelow(1_000_000)).isEqualTo(55L);
   }
 }
