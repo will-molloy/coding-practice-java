@@ -4,7 +4,6 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.stream.Stream;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -16,25 +15,39 @@ import org.junit.jupiter.params.provider.MethodSource;
  */
 final class RecursionDavisStaircaseTest {
 
-  @Test
-  void negativeInput() {
-    assertThrows(IllegalArgumentException.class, () -> RecursionDavisStaircase.stepPerms(-1));
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new RecursionDavisStaircase.Java()),
+        Arguments.of(new RecursionDavisStaircaseScala()));
   }
 
-  @ParameterizedTest(name = "stairs = {0}, expectedWaysToClimb = {1}")
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void negativeInput(RecursionDavisStaircase solution) {
+    assertThrows(IllegalArgumentException.class, () -> solution.stepPerms(-1));
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void zeroStairs(RecursionDavisStaircase solution) {
+    assertThat(solution.stepPerms(0)).isEqualTo(1);
+  }
+
+  @ParameterizedTest(name = "{0}, stairs = {1}, expectedWaysToClimb = {2}")
   @MethodSource("input")
-  void oneStair(int stairs, int expectedWaysToClimb) {
-    assertThat(RecursionDavisStaircase.stepPerms(stairs)).isEqualTo(expectedWaysToClimb);
+  void oneStair(RecursionDavisStaircase solution, int stairs, int expectedWaysToClimb) {
+    assertThat(solution.stepPerms(stairs)).isEqualTo(expectedWaysToClimb);
   }
 
   static Stream<Arguments> input() {
-    return Stream.of(
-        Arguments.of(0, 1),
-        Arguments.of(1, 1),
-        Arguments.of(2, 2),
-        Arguments.of(3, 4),
-        Arguments.of(4, 7),
-        Arguments.of(5, 13),
-        Arguments.of(7, 44));
+    return solutions()
+        .flatMap(solution ->
+            Stream.of(
+                Arguments.of(solution.get()[0], 1, 1),
+                Arguments.of(solution.get()[0], 2, 2),
+                Arguments.of(solution.get()[0], 3, 4),
+                Arguments.of(solution.get()[0], 4, 7),
+                Arguments.of(solution.get()[0], 5, 13),
+                Arguments.of(solution.get()[0], 7, 44)));
   }
 }
