@@ -10,12 +10,17 @@ import java.util.stream.IntStream;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-final class Primality {
+interface Primality {
 
-  private Primality() {}
+  boolean primality(int n);
 
-  static boolean primality(int n) {
-    return n > 1
-        && (n == 2 || IntStream.rangeClosed(2, (int) Math.sqrt(n)).noneMatch(k -> n % k == 0));
+  /** Java solution. */
+  final class Java implements Primality {
+
+    @Override
+    public boolean primality(int n) {
+      return n > 1
+          && (n == 2 || IntStream.rangeClosed(2, (int) Math.sqrt(n)).noneMatch(k -> n % k == 0));
+    }
   }
 }
