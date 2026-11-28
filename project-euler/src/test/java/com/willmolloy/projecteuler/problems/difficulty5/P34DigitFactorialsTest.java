@@ -2,7 +2,10 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P34DigitFactorialsTest.
@@ -11,14 +14,16 @@ import org.junit.jupiter.api.Test;
  */
 final class P34DigitFactorialsTest {
 
-  @Test
-  void naiveSolutionWhichTestsAllCombinationsOfDigits() {
-    assertThat(P34DigitFactorials.testAllDigitFactorialsUpToLimitAndSum()).isEqualTo(40730L);
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P34DigitFactorials.TestAllDigits()),
+        Arguments.of(new P34DigitFactorials.TestDigitPermutations()),
+        Arguments.of(new P34DigitFactorialsScala()));
   }
 
-  @Test
-  void betterSolutionWhichOnlyTestsUniqueCombinationsOfDigits() {
-    assertThat(P34DigitFactorials.testDigitFactorialPermutationsUpToLimitAndSum())
-        .isEqualTo(40730L);
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void allNumbers(P34DigitFactorials solution) {
+    assertThat(solution.sum()).isEqualTo(40730L);
   }
 }
