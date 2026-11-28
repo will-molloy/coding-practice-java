@@ -2,7 +2,10 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P49PrimePermutationsTest.
@@ -11,15 +14,21 @@ import org.junit.jupiter.api.Test;
  */
 final class P49PrimePermutationsTest {
 
-  @Test
-  void firstSequenceWithPrimePermutationProperty() {
-    assertThat(P49PrimePermutations.nInSequenceWithPrimePermutationProperty(1))
-        .isEqualTo("148748178147");
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P49PrimePermutations.Java()),
+        Arguments.of(new P49PrimePermutationsScala()));
   }
 
-  @Test
-  void secondSequenceWithPrimePermutationProperty() {
-    assertThat(P49PrimePermutations.nInSequenceWithPrimePermutationProperty(2))
-        .isEqualTo("296962999629");
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void firstSequenceWithPrimePermutationProperty(P49PrimePermutations solution) {
+    assertThat(solution.nInSequenceWithPrimePermutationProperty(1)).isEqualTo("148748178147");
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void secondSequenceWithPrimePermutationProperty(P49PrimePermutations solution) {
+    assertThat(solution.nInSequenceWithPrimePermutationProperty(2)).isEqualTo("296962999629");
   }
 }
