@@ -10,53 +10,60 @@ import java.util.stream.IntStream;
 /**
  * <a href=https://projecteuler.net/problem=32>https://projecteuler.net/problem=32</a>.
  *
- * <p>Runtime: O(n! * n * n)
- *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-final class P32PandigitalProducts {
+interface P32PandigitalProducts {
 
-  private P32PandigitalProducts() {}
+  int pandigitalProductsSum(int bound);
 
-  // just brute force... 9! is < 1_000_000
-  static int pandigitalProductsSum(int bound) {
-    Preconditions.checkArgument(
-        bound >= 3, "Require at least 3 digits to create prefix, middle, and suffix substrings.");
-    Preconditions.checkArgument(bound <= 9, "No more than 9 decimal digits exist.");
+  /**
+   * Java solution.
+   *
+   * <p>Runtime: O(n! * n * n)
+   */
+  final class Java implements P32PandigitalProducts {
 
-    // Use string for easy slicing, could use list<int> with 'glue' operator
-    String digits =
-        IntStream.rangeClosed(1, bound).mapToObj(Integer::toString).collect(Collectors.joining());
+    // just brute force... 9! is < 1_000_000
+    @Override
+    public int pandigitalProductsSum(int bound) {
+      Preconditions.checkArgument(
+          bound >= 3, "Require at least 3 digits to create prefix, middle, and suffix substrings.");
+      Preconditions.checkArgument(bound <= 9, "No more than 9 decimal digits exist.");
 
-    return Strings.permutations(digits).stream()
-        // produce set of valid products for each permutation of the digits
-        .flatMap(digitsPermutation -> pandigitalProducts(digitsPermutation).stream())
-        // only include a product once
-        .distinct()
-        .reduce(0, Integer::sum);
-  }
+      // Use string for easy slicing, could use list<int> with 'glue' operator
+      String digits =
+          IntStream.rangeClosed(1, bound).mapToObj(Integer::toString).collect(Collectors.joining());
 
-  private static List<Integer> pandigitalProducts(String digits) {
-    List<Integer> results = new ArrayList<>();
+      return Strings.permutations(digits).stream()
+          // produce set of valid products for each permutation of the digits
+          .flatMap(digitsPermutation -> pandigitalProducts(digitsPermutation).stream())
+          // only include a product once
+          .distinct()
+          .reduce(0, Integer::sum);
+    }
 
-    // try each combination of multiplicand, multiplier, and product
-    // for each: min size = 1, max size = digits.length - 2
-    for (int i = 1; i <= digits.length() - 2; i++) {
-      for (int j = 1; j < digits.length() - i; j++) {
-        // multiplicand = prefix
-        // multiplier = middle
-        // product = suffix
-        int multiplicand = Integer.parseInt(digits.substring(0, i));
-        int multiplier = Integer.parseInt(digits.substring(i, j + i));
-        int candidateProduct = Integer.parseInt(digits.substring(j + i));
+    private static List<Integer> pandigitalProducts(String digits) {
+      List<Integer> results = new ArrayList<>();
 
-        int actualProduct = multiplicand * multiplier;
+      // try each combination of multiplicand, multiplier, and product
+      // for each: min size = 1, max size = digits.length - 2
+      for (int i = 1; i <= digits.length() - 2; i++) {
+        for (int j = 1; j < digits.length() - i; j++) {
+          // multiplicand = prefix
+          // multiplier = middle
+          // product = suffix
+          int multiplicand = Integer.parseInt(digits.substring(0, i));
+          int multiplier = Integer.parseInt(digits.substring(i, j + i));
+          int candidateProduct = Integer.parseInt(digits.substring(j + i));
 
-        if (candidateProduct == actualProduct) {
-          results.add(actualProduct);
+          int actualProduct = multiplicand * multiplier;
+
+          if (candidateProduct == actualProduct) {
+            results.add(actualProduct);
+          }
         }
       }
+      return results;
     }
-    return results;
   }
 }
