@@ -2,7 +2,10 @@ package com.willmolloy.hackerrank.interviewpreparationkit.graphs.hard;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * DfsConnectedCellInAGridTest.
@@ -11,10 +14,17 @@ import org.junit.jupiter.api.Test;
  */
 final class DfsConnectedCellInAGridTest {
 
-  @Test
-  void sampleTest0TwoRegions() {
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new DfsConnectedCellInAGrid.Java()),
+        Arguments.of(new DfsConnectedCellInAGridScala()));
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void sampleTest0TwoRegions(DfsConnectedCellInAGrid solution) {
     assertThat(
-            DfsConnectedCellInAGrid.maxRegion(
+            solution.maxRegion(
                 new int[][] {
                   {1, 1, 0, 0},
                   {0, 1, 1, 0},
@@ -24,10 +34,11 @@ final class DfsConnectedCellInAGridTest {
         .isEqualTo(5);
   }
 
-  @Test
-  void sampleTest1OneRegion() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void sampleTest1OneRegion(DfsConnectedCellInAGrid solution) {
     assertThat(
-            DfsConnectedCellInAGrid.maxRegion(
+            solution.maxRegion(
                 new int[][] {
                   {0, 0, 1, 1},
                   {0, 0, 1, 0},
@@ -38,10 +49,11 @@ final class DfsConnectedCellInAGridTest {
         .isEqualTo(8);
   }
 
-  @Test
-  void sampleTest2TwoRegions() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void sampleTest2TwoRegions(DfsConnectedCellInAGrid solution) {
     assertThat(
-            DfsConnectedCellInAGrid.maxRegion(
+            solution.maxRegion(
                 new int[][] {
                   {1, 0, 1, 1, 0},
                   {1, 1, 0, 0, 1},
