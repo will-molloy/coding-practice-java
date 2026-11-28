@@ -2,7 +2,10 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P47DistinctPrimeFactorsTest.
@@ -11,21 +14,33 @@ import org.junit.jupiter.api.Test;
  */
 final class P47DistinctPrimeFactorsTest {
 
-  @Test
-  void firstOfTwoConsecutiveWithTwoDistinctPrimeFactorsEach() {
-    assertThat(P47DistinctPrimeFactors.firstOfSetWithSizeNAndNDistinctConsecutivePrimeFactors(2))
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P47DistinctPrimeFactors.Java()),
+        Arguments.of(new P47DistinctPrimeFactorsScala()));
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void firstOfTwoConsecutiveWithTwoDistinctPrimeFactorsEach(
+      P47DistinctPrimeFactors distinctPrimeFactors) {
+    assertThat(distinctPrimeFactors.firstOfSetWithSizeNAndNDistinctConsecutivePrimeFactors(2))
         .isEqualTo(14);
   }
 
-  @Test
-  void firstOfThreeConsecutiveWithThreeDistinctPrimeFactorsEach() {
-    assertThat(P47DistinctPrimeFactors.firstOfSetWithSizeNAndNDistinctConsecutivePrimeFactors(3))
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void firstOfThreeConsecutiveWithThreeDistinctPrimeFactorsEach(
+      P47DistinctPrimeFactors distinctPrimeFactors) {
+    assertThat(distinctPrimeFactors.firstOfSetWithSizeNAndNDistinctConsecutivePrimeFactors(3))
         .isEqualTo(644);
   }
 
-  @Test
-  void firstOfFourConsecutiveWithFourDistinctPrimeFactorsEach() {
-    assertThat(P47DistinctPrimeFactors.firstOfSetWithSizeNAndNDistinctConsecutivePrimeFactors(4))
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void firstOfFourConsecutiveWithFourDistinctPrimeFactorsEach(
+      P47DistinctPrimeFactors distinctPrimeFactors) {
+    assertThat(distinctPrimeFactors.firstOfSetWithSizeNAndNDistinctConsecutivePrimeFactors(4))
         .isEqualTo(134_043);
   }
 }
