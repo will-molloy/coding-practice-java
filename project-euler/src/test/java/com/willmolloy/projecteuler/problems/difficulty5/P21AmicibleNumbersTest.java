@@ -2,7 +2,10 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P21AmicibleNumbersTest.
@@ -11,10 +14,14 @@ import org.junit.jupiter.api.Test;
  */
 final class P21AmicibleNumbersTest {
 
-  private final P21AmicibleNumbers amicibleNumbers = new P21AmicibleNumbers();
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P21AmicibleNumbers.Java()), Arguments.of(new P21AmicibleNumbersScala()));
+  }
 
-  @Test
-  void sumOfPairsBelow10K() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void sumOfPairsBelow10K(P21AmicibleNumbers amicibleNumbers) {
     assertThat(amicibleNumbers.apply(10_000)).isEqualTo(31_626);
   }
 }
