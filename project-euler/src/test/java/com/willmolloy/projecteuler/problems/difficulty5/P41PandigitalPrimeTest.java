@@ -2,7 +2,10 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P41PandigitalPrimeTest.
@@ -11,8 +14,14 @@ import org.junit.jupiter.api.Test;
  */
 final class P41PandigitalPrimeTest {
 
-  @Test
-  void largestPandigitalPrime() {
-    assertThat(P41PandigitalPrime.largestPandigitalPrime()).isEqualTo(7652413);
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P41PandigitalPrime.Java()), Arguments.of(new P41PandigitalPrimeScala()));
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void largestPandigitalPrime(P41PandigitalPrime solution) {
+    assertThat(solution.largestPandigitalPrime()).isEqualTo(7652413);
   }
 }
