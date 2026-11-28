@@ -2,7 +2,10 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P36DoubleBasePalindromesTest.
@@ -11,8 +14,15 @@ import org.junit.jupiter.api.Test;
  */
 final class P36DoubleBasePalindromesTest {
 
-  @Test
-  void sumBelow1M() {
-    assertThat(P36DoubleBasePalindromes.doubleBasePalindromeSum(1_000_000)).isEqualTo(872187);
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P36DoubleBasePalindromes.Java()),
+        Arguments.of(new P36DoubleBasePalindromesScala()));
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void sumBelow1M(P36DoubleBasePalindromes solution) {
+    assertThat(solution.doubleBasePalindromeSum(1_000_000)).isEqualTo(872187);
   }
 }

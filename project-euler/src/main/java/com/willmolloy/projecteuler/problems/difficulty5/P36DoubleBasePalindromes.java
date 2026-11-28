@@ -7,22 +7,26 @@ import java.util.stream.IntStream;
 /**
  * <a href=https://projecteuler.net/problem=36>https://projecteuler.net/problem=36</a>.
  *
- * <p>Runtime: O(n)
- *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-final class P36DoubleBasePalindromes {
+interface P36DoubleBasePalindromes {
 
-  private P36DoubleBasePalindromes() {}
+  int doubleBasePalindromeSum(int limit);
 
-  static int doubleBasePalindromeSum(int limit) {
-    return IntStream.range(1, limit)
-        .parallel()
-        .filter(P36DoubleBasePalindromes::isDoubleBasePalindrome)
-        .sum();
-  }
+  /**
+   * Java solution.
+   *
+   * <p>Runtime: O(n)
+   */
+  final class Java implements P36DoubleBasePalindromes {
 
-  private static boolean isDoubleBasePalindrome(int n) {
-    return isPalindrome(String.valueOf(n)) && isPalindrome(Integer.toBinaryString(n));
+    @Override
+    public int doubleBasePalindromeSum(int limit) {
+      return IntStream.range(1, limit).parallel().filter(Java::isDoubleBasePalindrome).sum();
+    }
+
+    private static boolean isDoubleBasePalindrome(int n) {
+      return isPalindrome(String.valueOf(n)) && isPalindrome(Integer.toBinaryString(n));
+    }
   }
 }
