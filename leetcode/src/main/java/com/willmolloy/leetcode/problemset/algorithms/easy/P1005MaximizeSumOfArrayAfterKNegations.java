@@ -11,7 +11,7 @@ import java.util.PriorityQueue;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P1005MaximizeSumOfArrayAfterKNegations {
+interface P1005MaximizeSumOfArrayAfterKNegations {
 
   int largestSumAfterKNegations(int[] a, int k);
 

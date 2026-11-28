@@ -12,7 +12,7 @@ import com.willmolloy.leetcode.common.TreeNode;
  * @see P106ConstructBinaryTreeFromInorderAndPostorderTraversal
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P1008ConstructBinarySearchTreeFromPreorderTraversal {
+interface P1008ConstructBinarySearchTreeFromPreorderTraversal {
 
   TreeNode bstFromPreorder(int[] preorder);
 

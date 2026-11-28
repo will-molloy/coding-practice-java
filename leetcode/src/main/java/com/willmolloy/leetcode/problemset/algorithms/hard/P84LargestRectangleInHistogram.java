@@ -7,7 +7,7 @@ package com.willmolloy.leetcode.problemset.algorithms.hard;
  * @see P42TrappingRainWater
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P84LargestRectangleInHistogram {
+interface P84LargestRectangleInHistogram {
 
   int largestRectangleArea(int[] heights);
 

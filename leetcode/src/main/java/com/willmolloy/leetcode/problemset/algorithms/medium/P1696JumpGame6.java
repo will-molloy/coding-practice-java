@@ -8,7 +8,7 @@ import java.util.TreeMap;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P1696JumpGame6 {
+interface P1696JumpGame6 {
 
   int maxResult(int[] nums, int k);
 

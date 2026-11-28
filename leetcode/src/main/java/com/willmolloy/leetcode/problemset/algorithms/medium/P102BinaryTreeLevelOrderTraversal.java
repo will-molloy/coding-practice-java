@@ -14,7 +14,7 @@ import java.util.List;
  * @see com.willmolloy.leetcode.problemset.algorithms.easy.P107BinaryTreeLevelOrderTraversal2
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P102BinaryTreeLevelOrderTraversal {
+interface P102BinaryTreeLevelOrderTraversal {
 
   List<List<Integer>> levelOrder(TreeNode root);
 

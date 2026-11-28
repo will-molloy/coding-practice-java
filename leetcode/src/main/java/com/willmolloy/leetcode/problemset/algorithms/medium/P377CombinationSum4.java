@@ -21,7 +21,7 @@ import java.util.Arrays;
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
 @SuppressFBWarnings("UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR")
-sealed interface P377CombinationSum4 {
+interface P377CombinationSum4 {
 
   int combinationSum4(int[] nums, int target);
 

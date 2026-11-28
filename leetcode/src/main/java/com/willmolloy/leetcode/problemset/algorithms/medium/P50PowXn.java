@@ -7,7 +7,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P50PowXn {
+interface P50PowXn {
 
   double myPow(double x, int n);
 

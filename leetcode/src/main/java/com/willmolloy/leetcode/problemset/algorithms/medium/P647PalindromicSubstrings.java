@@ -6,7 +6,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P647PalindromicSubstrings {
+interface P647PalindromicSubstrings {
 
   int countSubstrings(String s);
 

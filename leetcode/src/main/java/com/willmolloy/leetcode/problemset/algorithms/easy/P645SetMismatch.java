@@ -14,7 +14,7 @@ import java.util.stream.IntStream;
  * @see com.willmolloy.leetcode.problemset.algorithms.medium.P442FindAllDuplicatesInAnArray
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P645SetMismatch {
+interface P645SetMismatch {
 
   int[] findErrorNums(int[] nums);
 

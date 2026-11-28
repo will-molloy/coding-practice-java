@@ -11,7 +11,7 @@ import java.util.stream.IntStream;
  * @see P1594MaximumNonNegativeProductInAMatrix
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P152MaximumProductSubarray {
+interface P152MaximumProductSubarray {
 
   int maxProduct(int[] nums);
 

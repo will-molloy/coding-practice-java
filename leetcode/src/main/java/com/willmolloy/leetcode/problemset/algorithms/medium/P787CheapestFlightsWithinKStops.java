@@ -15,7 +15,7 @@ import java.util.Set;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P787CheapestFlightsWithinKStops {
+interface P787CheapestFlightsWithinKStops {
 
   int findCheapestPrice(int n, int[][] flights, int src, int dst, int k);
 

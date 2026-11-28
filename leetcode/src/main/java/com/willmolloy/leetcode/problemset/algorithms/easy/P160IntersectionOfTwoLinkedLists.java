@@ -11,7 +11,7 @@ import java.util.Set;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P160IntersectionOfTwoLinkedLists {
+interface P160IntersectionOfTwoLinkedLists {
 
   ListNode getIntersectionNode(ListNode headA, ListNode headB);
 

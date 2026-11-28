@@ -11,7 +11,7 @@ import com.willmolloy.leetcode.common.ListNode;
  * @see com.willmolloy.leetcode.problemset.algorithms.medium.P92ReverseLinkedList2
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P206ReverseLinkedList {
+interface P206ReverseLinkedList {
 
   ListNode reverseList(ListNode head);
 

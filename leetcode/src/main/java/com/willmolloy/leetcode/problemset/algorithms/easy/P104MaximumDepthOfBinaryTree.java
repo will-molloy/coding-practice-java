@@ -10,7 +10,7 @@ import java.util.Deque;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P104MaximumDepthOfBinaryTree {
+interface P104MaximumDepthOfBinaryTree {
 
   // Why is it called maxDepth? depth/height is the same thing?
 

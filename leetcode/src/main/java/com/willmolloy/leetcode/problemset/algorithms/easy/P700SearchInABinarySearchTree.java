@@ -13,7 +13,7 @@ import com.willmolloy.leetcode.common.TreeNode;
  * @see com.willmolloy.dsa.trees.TreeSearch
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P700SearchInABinarySearchTree {
+interface P700SearchInABinarySearchTree {
 
   TreeNode searchBst(TreeNode root, int val);
 

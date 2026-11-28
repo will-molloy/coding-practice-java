@@ -19,7 +19,7 @@ import java.util.Set;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P318MaximumProductOfWordLengths {
+interface P318MaximumProductOfWordLengths {
 
   int maxProduct(String[] words);
 

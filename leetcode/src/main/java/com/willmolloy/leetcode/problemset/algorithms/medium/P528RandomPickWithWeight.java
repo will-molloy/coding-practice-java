@@ -19,7 +19,7 @@ import java.util.concurrent.ThreadLocalRandom;
 final class P528RandomPickWithWeight {
 
   /** Solution class. */
-  sealed interface Solution {
+  interface Solution {
 
     int pickIndex();
   }

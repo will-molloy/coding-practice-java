@@ -15,7 +15,7 @@ import java.util.List;
  * @see P1288RemoveCoveredIntervals
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P986IntervalListIntersections {
+interface P986IntervalListIntersections {
 
   int[][] intervalIntersection(int[][] as, int[][] bs);
 

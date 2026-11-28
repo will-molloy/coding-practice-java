@@ -11,7 +11,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
  * @see P342PowerOfFour
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P231PowerOfTwo {
+interface P231PowerOfTwo {
 
   boolean isPowerOfTwo(int n);
 

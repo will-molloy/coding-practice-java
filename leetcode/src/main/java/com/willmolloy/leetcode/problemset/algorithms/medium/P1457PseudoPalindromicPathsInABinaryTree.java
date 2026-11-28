@@ -15,7 +15,7 @@ import com.willmolloy.leetcode.common.TreeNode;
  * @see com.willmolloy.leetcode.problemset.algorithms.easy.P409LongestPalindrome
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P1457PseudoPalindromicPathsInABinaryTree {
+interface P1457PseudoPalindromicPathsInABinaryTree {
 
   int pseudoPalindromicPaths(TreeNode root);
 

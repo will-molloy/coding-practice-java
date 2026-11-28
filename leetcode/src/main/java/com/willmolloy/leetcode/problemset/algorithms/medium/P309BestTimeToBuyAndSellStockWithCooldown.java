@@ -12,7 +12,7 @@ import java.util.OptionalInt;
  * @see com.willmolloy.leetcode.problemset.algorithms.hard.P188BestTimeToBuyAndSellStock4
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P309BestTimeToBuyAndSellStockWithCooldown {
+interface P309BestTimeToBuyAndSellStockWithCooldown {
 
   int maxProfit(int[] prices);
 

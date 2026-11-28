@@ -17,7 +17,7 @@ import java.util.Set;
  * @see com.willmolloy.leetcode.problemset.algorithms.medium.P139WordBreak
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P140WordBreak2 {
+interface P140WordBreak2 {
 
   List<String> wordBreak(String s, List<String> wordDict);
 

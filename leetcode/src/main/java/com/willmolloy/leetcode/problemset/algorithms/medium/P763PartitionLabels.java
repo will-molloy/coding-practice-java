@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
  * @see P1288RemoveCoveredIntervals
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P763PartitionLabels {
+interface P763PartitionLabels {
 
   List<Integer> partitionLabels(String s);
 

@@ -14,7 +14,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
  * @see P1594MaximumNonNegativeProductInAMatrix
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P62UniquePaths {
+interface P62UniquePaths {
 
   int uniquePaths(int m, int n);
 

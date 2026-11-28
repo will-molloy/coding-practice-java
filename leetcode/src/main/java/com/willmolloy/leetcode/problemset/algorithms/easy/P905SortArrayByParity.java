@@ -6,7 +6,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P905SortArrayByParity {
+interface P905SortArrayByParity {
 
   int[] sortArrayByParity(int[] a);
 

@@ -13,7 +13,7 @@ import java.util.stream.Stream;
  * @see P117PopulatingNextRightPointersInEachNode2
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P116PopulatingNextRightPointersInEachNode {
+interface P116PopulatingNextRightPointersInEachNode {
 
   Node connect(Node root);
 

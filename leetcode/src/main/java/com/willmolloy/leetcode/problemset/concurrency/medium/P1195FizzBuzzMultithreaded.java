@@ -12,7 +12,7 @@ import java.util.function.IntConsumer;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P1195FizzBuzzMultithreaded {
+interface P1195FizzBuzzMultithreaded {
 
   void fizz(Runnable printFizz) throws InterruptedException;
 

@@ -11,7 +11,7 @@ import java.util.Set;
  * @see com.willmolloy.leetcode.problemset.algorithms.medium.P1630ArithmeticSubarrays
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P1502CanMakeArithmeticProgressionFromSequence {
+interface P1502CanMakeArithmeticProgressionFromSequence {
 
   boolean canMakeArithmeticProgression(int[] copy);
 

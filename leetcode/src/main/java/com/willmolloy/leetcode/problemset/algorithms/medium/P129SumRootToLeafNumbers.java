@@ -15,7 +15,7 @@ import java.util.Queue;
  * @see com.willmolloy.leetcode.problemset.algorithms.easy.P1022SumOfRootToLeafBinaryNumbers
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P129SumRootToLeafNumbers {
+interface P129SumRootToLeafNumbers {
 
   int sumNumbers(TreeNode root);
 

@@ -9,7 +9,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
  * @see P95UniqueBinarySearchTrees2
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P96UniqueBinarySearchTrees {
+interface P96UniqueBinarySearchTrees {
 
   int numTrees(int n);
 

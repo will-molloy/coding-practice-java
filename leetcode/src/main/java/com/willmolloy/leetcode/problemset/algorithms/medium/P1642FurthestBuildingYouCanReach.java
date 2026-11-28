@@ -8,7 +8,7 @@ import java.util.PriorityQueue;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P1642FurthestBuildingYouCanReach {
+interface P1642FurthestBuildingYouCanReach {
 
   int furthestBuilding(int[] heights, int bricks, int ladders);
 

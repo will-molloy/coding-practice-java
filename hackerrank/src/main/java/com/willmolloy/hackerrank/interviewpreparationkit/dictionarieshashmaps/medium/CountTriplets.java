@@ -18,7 +18,7 @@ import java.util.Map;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface CountTriplets {
+interface CountTriplets {
 
   long countTriplets(List<Long> arr, long ratio);
 

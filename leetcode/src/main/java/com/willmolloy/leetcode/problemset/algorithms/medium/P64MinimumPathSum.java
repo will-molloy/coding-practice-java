@@ -13,7 +13,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
  * @see P1594MaximumNonNegativeProductInAMatrix
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P64MinimumPathSum {
+interface P64MinimumPathSum {
 
   int minPathSum(int[][] grid);
 

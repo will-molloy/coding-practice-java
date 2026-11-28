@@ -10,7 +10,7 @@ import com.willmolloy.leetcode.common.TreeNode;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P543DiameterOfBinaryTree {
+interface P543DiameterOfBinaryTree {
 
   int diameterOfBinaryTree(TreeNode root);
 

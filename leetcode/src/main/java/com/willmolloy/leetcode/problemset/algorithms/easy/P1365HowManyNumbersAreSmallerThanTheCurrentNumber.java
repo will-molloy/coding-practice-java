@@ -12,7 +12,7 @@ import java.util.TreeMap;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P1365HowManyNumbersAreSmallerThanTheCurrentNumber {
+interface P1365HowManyNumbersAreSmallerThanTheCurrentNumber {
 
   // many ways to solve it
   // 1. compare each number with every other number - O(n^2)

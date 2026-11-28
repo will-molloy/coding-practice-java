@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
  *     com.willmolloy.leetcode.problemset.algorithms.medium.P309BestTimeToBuyAndSellStockWithCooldown
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P122BestTimeToBuyAndSellStock2 {
+interface P122BestTimeToBuyAndSellStock2 {
 
   int maxProfit(int[] prices);
 

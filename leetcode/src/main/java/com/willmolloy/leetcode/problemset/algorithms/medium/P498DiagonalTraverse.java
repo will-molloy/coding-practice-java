@@ -14,7 +14,7 @@ import java.util.List;
  * @see P1329SortTheMatrixDiagonally
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P498DiagonalTraverse {
+interface P498DiagonalTraverse {
 
   int[] findDiagonalOrder(int[][] matrix);
 

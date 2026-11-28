@@ -14,7 +14,7 @@ import java.util.Deque;
  * @see P1019NextGreaterNodeInLinkedList
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P739DailyTemperatures {
+interface P739DailyTemperatures {
 
   int[] dailyTemperatures(int[] temps);
 

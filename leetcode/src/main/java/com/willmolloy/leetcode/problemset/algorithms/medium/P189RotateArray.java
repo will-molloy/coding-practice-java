@@ -7,7 +7,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
  * @see P1625LexicographicallySmallestStringAfterApplyingOperations
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P189RotateArray {
+interface P189RotateArray {
 
   void rotate(int[] nums, int k);
 

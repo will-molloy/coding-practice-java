@@ -10,7 +10,7 @@ import java.util.List;
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  * @see com.willmolloy.leetcode.problemset.algorithms.hard.P140WordBreak2
  */
-sealed interface P139WordBreak {
+interface P139WordBreak {
 
   boolean wordBreak(String s, List<String> wordDict);
 

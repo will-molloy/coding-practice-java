@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
  * @see com.willmolloy.leetcode.problemset.algorithms.medium.P129SumRootToLeafNumbers
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-public sealed interface P126WordLadder2 {
+public interface P126WordLadder2 {
 
   List<List<String>> findLadders(String beginWord, String endWord, List<String> wordList);
 

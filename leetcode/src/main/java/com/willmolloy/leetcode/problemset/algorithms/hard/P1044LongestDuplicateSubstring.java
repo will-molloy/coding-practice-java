@@ -14,7 +14,7 @@ import java.util.Set;
  * @see com.willmolloy.leetcode.problemset.algorithms.medium.P275HIndex2
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P1044LongestDuplicateSubstring {
+interface P1044LongestDuplicateSubstring {
 
   String longestDupSubstring(String s);
 

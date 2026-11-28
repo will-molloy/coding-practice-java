@@ -20,7 +20,7 @@ import java.util.List;
  * @see P114FlattenBinaryTreeToLinkedList
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P430FlattenAMultilevelDoublyLinkedList {
+interface P430FlattenAMultilevelDoublyLinkedList {
 
   Node flatten(Node head);
 

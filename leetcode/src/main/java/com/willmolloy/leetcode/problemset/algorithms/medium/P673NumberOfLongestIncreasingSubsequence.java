@@ -7,7 +7,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
  * @see P300LongestIncreasingSubsequence
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P673NumberOfLongestIncreasingSubsequence {
+interface P673NumberOfLongestIncreasingSubsequence {
 
   int findNumberOfLis(int[] nums);
 

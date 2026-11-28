@@ -21,7 +21,7 @@ import java.util.stream.IntStream;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P1002FindCommonCharacters {
+interface P1002FindCommonCharacters {
 
   List<String> commonChars(String[] a);
 

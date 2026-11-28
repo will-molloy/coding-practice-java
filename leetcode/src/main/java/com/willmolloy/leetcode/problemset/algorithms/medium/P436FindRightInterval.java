@@ -21,7 +21,7 @@ import java.util.stream.IntStream;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P436FindRightInterval {
+interface P436FindRightInterval {
 
   int[] findRightInterval(int[][] intervals);
 

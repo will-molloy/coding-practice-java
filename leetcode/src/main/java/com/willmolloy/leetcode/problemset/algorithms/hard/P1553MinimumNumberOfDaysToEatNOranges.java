@@ -14,7 +14,7 @@ import java.util.Set;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P1553MinimumNumberOfDaysToEatNOranges {
+interface P1553MinimumNumberOfDaysToEatNOranges {
 
   int minDays(int n);
 

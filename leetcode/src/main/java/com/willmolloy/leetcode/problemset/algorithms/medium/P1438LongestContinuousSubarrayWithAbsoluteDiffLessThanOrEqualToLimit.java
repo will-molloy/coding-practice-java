@@ -12,7 +12,7 @@ import java.util.ArrayDeque;
  * @see com.willmolloy.leetcode.problemset.algorithms.hard.P239SlidingWindowMaximum
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P1438LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimit {
+interface P1438LongestContinuousSubarrayWithAbsoluteDiffLessThanOrEqualToLimit {
 
   int longestSubarray(int[] nums, int limit);
 

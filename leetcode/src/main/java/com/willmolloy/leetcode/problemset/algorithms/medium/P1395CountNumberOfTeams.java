@@ -11,7 +11,7 @@ import java.util.TreeSet;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P1395CountNumberOfTeams {
+interface P1395CountNumberOfTeams {
 
   int numTeams(int[] rating);
 

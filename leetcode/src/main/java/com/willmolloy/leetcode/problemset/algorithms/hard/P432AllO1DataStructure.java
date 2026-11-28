@@ -19,7 +19,7 @@ import java.util.TreeMap;
  * @see P460LfuCache
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P432AllO1DataStructure {
+interface P432AllO1DataStructure {
 
   // similar to LFU cache, track key -> freq AND freq -> keys (freq buckets)
   // track maxFreq and minFreq for O(1) retrieval

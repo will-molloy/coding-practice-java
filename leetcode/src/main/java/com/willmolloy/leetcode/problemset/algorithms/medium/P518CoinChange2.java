@@ -15,7 +15,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
  *     href=https://en.wikipedia.org/wiki/Dynamic_programming>https://en.wikipedia.org/wiki/Dynamic_programming</a>
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P518CoinChange2 {
+interface P518CoinChange2 {
 
   int change(int n, int[] coins);
 

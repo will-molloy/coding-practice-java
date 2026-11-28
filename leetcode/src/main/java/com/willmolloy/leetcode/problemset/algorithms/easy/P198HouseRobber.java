@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
  * @see com.willmolloy.leetcode.problemset.algorithms.medium.P337HouseRobber3
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P198HouseRobber {
+interface P198HouseRobber {
 
   int rob(int[] nums);
 

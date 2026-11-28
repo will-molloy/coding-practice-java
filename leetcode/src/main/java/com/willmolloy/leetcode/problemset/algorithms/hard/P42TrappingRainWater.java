@@ -8,7 +8,7 @@ import java.util.Arrays;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P42TrappingRainWater {
+interface P42TrappingRainWater {
 
   int trap(int[] heights);
 

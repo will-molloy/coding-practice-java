@@ -17,7 +17,7 @@ import java.util.List;
  * @see P1288RemoveCoveredIntervals
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P56MergeIntervals {
+interface P56MergeIntervals {
 
   int[][] merge(int[][] intervals);
 

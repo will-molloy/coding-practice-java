@@ -16,7 +16,7 @@ import java.util.Map;
  * @see com.willmolloy.leetcode.problemset.algorithms.hard.P432AllO1DataStructure
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P146LruCache {
+interface P146LruCache {
 
   int get(int key);
 

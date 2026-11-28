@@ -9,7 +9,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
  * @see com.willmolloy.dsa.dp.Fibonacci
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P70ClimbingStairs {
+interface P70ClimbingStairs {
 
   int climbStairs(int n);
 

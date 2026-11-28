@@ -11,7 +11,7 @@ import com.willmolloy.leetcode.common.ListNode;
  * @see com.willmolloy.leetcode.problemset.algorithms.medium.P1305AllElementsInTwoBinarySearchTrees
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P21MergeTwoSortedLists {
+interface P21MergeTwoSortedLists {
 
   ListNode mergeTwoLists(ListNode l1, ListNode l2);
 

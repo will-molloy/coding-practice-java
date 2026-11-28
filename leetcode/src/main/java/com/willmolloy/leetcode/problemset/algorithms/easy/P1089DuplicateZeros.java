@@ -8,7 +8,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P1089DuplicateZeros {
+interface P1089DuplicateZeros {
 
   void duplicateZeros(int[] arr);
 

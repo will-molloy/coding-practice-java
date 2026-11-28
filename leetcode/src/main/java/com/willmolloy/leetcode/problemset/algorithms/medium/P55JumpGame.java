@@ -10,7 +10,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
  * @see com.willmolloy.leetcode.problemset.algorithms.hard.P1345JumpGame4
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-sealed interface P55JumpGame {
+interface P55JumpGame {
 
   boolean canJump(int[] nums);
 
