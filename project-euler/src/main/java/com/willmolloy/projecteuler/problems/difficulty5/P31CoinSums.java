@@ -4,7 +4,7 @@ import com.google.common.base.Preconditions;
 import com.willmolloy.projecteuler.problems.difficulty30.P78CoinPartitions;
 
 /**
- * <a href=https://projecteuler.net/problem=31>https://projecteuler.net/problem=31</a>
+ * <a href=https://projecteuler.net/problem=31>https://projecteuler.net/problem=31</a>.
  *
  * <p>c - num coins, n - amount Runtime: O(c * n) Space: O(n)
  *

@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 /**
  * <a
- * href=https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii>https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii</a>
+ * href=https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii>https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii</a>.
  *
  * <p>Runtime: O(n), O(1) extra memory
  *

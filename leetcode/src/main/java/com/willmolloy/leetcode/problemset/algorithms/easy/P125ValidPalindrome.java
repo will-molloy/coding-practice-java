@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://leetcode.com/problems/valid-palindrome>https://leetcode.com/problems/valid-palindrome</a>
+ * href=https://leetcode.com/problems/valid-palindrome>https://leetcode.com/problems/valid-palindrome</a>.
  *
  * <p>Runtime: O(n)
  *

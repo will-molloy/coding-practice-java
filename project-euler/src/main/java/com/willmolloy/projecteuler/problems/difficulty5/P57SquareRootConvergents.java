@@ -6,7 +6,7 @@ import java.util.stream.Stream;
 import org.apache.commons.lang3.tuple.Pair;
 
 /**
- * <a href=https://projecteuler.net/problem=57>https://projecteuler.net/problem=57</a>
+ * <a href=https://projecteuler.net/problem=57>https://projecteuler.net/problem=57</a>.
  *
  * <p>Runtime: O(n)
  *
@@ -34,20 +34,18 @@ final class P57SquareRootConvergents {
                 })
             // ??? need separate map operation for 1 + ... (otherwise include extra 1 in inverse
             // part of the sum) ???
-            .map(
-                next -> {
-                  BigInteger d = next.getRight();
-                  // add 1
-                  BigInteger n = next.getLeft().add(d);
-                  return Pair.of(n, d);
-                })
+            .map(next -> {
+              BigInteger d = next.getRight();
+              // add 1
+              BigInteger n = next.getLeft().add(d);
+              return Pair.of(n, d);
+            })
             .limit(limit)
-            .filter(
-                fraction -> {
-                  BigInteger n = fraction.getLeft();
-                  BigInteger d = fraction.getRight();
-                  return Maths.digitLength(n) > Maths.digitLength(d);
-                })
+            .filter(fraction -> {
+              BigInteger n = fraction.getLeft();
+              BigInteger d = fraction.getRight();
+              return Maths.digitLength(n) > Maths.digitLength(d);
+            })
             .count();
   }
 }

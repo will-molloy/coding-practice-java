@@ -1,7 +1,7 @@
 package com.willmolloy.leetcode.problemset.algorithms.hard;
 
 /**
- * <a href=https://leetcode.com/problems/n-queens-ii>https://leetcode.com/problems/n-queens-ii</a>
+ * <a href=https://leetcode.com/problems/n-queens-ii>https://leetcode.com/problems/n-queens-ii</a>.
  *
  * <p>Key idea: copy N-Queens-I
  *

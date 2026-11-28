@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
  * <a
- * href=https://leetcode.com/problems/minimum-number-of-steps-to-make-two-strings-anagram>https://leetcode.com/problems/minimum-number-of-steps-to-make-two-strings-anagram</a>
+ * href=https://leetcode.com/problems/minimum-number-of-steps-to-make-two-strings-anagram>https://leetcode.com/problems/minimum-number-of-steps-to-make-two-strings-anagram</a>.
  *
  * <p>Runtime: O(s + t)
  *

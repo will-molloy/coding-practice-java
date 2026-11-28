@@ -6,7 +6,7 @@ import java.util.stream.Collectors;
 
 /**
  * <a
- * href=https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii>https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii</a>
+ * href=https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii>https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii</a>.
  *
  * <p>Key idea: dynamic programming
  *

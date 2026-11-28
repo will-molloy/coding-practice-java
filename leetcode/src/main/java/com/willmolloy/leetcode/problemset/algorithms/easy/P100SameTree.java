@@ -3,7 +3,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 import com.willmolloy.leetcode.common.TreeNode;
 
 /**
- * <a href=https://leetcode.com/problems/same-tree>https://leetcode.com/problems/same-tree</a>
+ * <a href=https://leetcode.com/problems/same-tree>https://leetcode.com/problems/same-tree</a>.
  *
  * <p>Runtime: O(n)
  *

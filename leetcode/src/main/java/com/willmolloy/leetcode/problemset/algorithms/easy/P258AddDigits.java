@@ -1,7 +1,7 @@
 package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
- * <a href=https://leetcode.com/problems/add-digits>https://leetcode.com/problems/add-digits</a>
+ * <a href=https://leetcode.com/problems/add-digits>https://leetcode.com/problems/add-digits</a>.
  *
  * <p>Runtime: O(n)
  *

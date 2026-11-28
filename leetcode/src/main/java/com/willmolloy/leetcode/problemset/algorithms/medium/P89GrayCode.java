@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * <a href=https://leetcode.com/problems/gray-code>https://leetcode.com/problems/gray-code</a>
+ * <a href=https://leetcode.com/problems/gray-code>https://leetcode.com/problems/gray-code</a>.
  *
  * <p>Runtime: O(2<sup>n</sup>)
  *

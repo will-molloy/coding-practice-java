@@ -8,7 +8,7 @@ import java.util.Map;
 
 /**
  * <a
- * href=https://leetcode.com/problems/course-schedule-ii>https://leetcode.com/problems/course-schedule-ii/</a>
+ * href=https://leetcode.com/problems/course-schedule-ii>https://leetcode.com/problems/course-schedule-ii/</a>.
  *
  * <p>Runtime: O(n + p) - {@code dfs} is O(n + p)
  *

@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.hard;
 
 /**
  * <a
- * href=https://leetcode.com/problems/regular-expression-matching>https://leetcode.com/problems/regular-expression-matching</a>
+ * href=https://leetcode.com/problems/regular-expression-matching>https://leetcode.com/problems/regular-expression-matching</a>.
  *
  * <p>Runtime: TODO O()
  *

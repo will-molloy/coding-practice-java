@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.hard;
 
 /**
  * <a
- * href=https://leetcode.com/problems/largest-rectangle-in-histogram>https://leetcode.com/problems/largest-rectangle-in-histogram</a>
+ * href=https://leetcode.com/problems/largest-rectangle-in-histogram>https://leetcode.com/problems/largest-rectangle-in-histogram</a>.
  *
  * @see P42TrappingRainWater
  * @author <a href=https://willmolloy.com>Will Molloy</a>

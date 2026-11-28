@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.TreeNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/invert-binary-tree>https://leetcode.com/problems/invert-binary-tree</a>
+ * href=https://leetcode.com/problems/invert-binary-tree>https://leetcode.com/problems/invert-binary-tree</a>.
  *
  * <p>Runtime: O(n) - see each node once
  *

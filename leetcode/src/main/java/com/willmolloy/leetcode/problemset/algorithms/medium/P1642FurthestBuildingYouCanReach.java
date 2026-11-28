@@ -4,7 +4,7 @@ import java.util.PriorityQueue;
 
 /**
  * <a
- * href=https://leetcode.com/problems/furthest-building-you-can-reach>https://leetcode.com/problems/furthest-building-you-can-reach/</a>
+ * href=https://leetcode.com/problems/furthest-building-you-can-reach>https://leetcode.com/problems/furthest-building-you-can-reach/</a>.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */

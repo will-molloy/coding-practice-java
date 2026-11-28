@@ -9,7 +9,7 @@ import java.util.stream.IntStream;
 import java.util.stream.LongStream;
 
 /**
- * <a href=https://projecteuler.net/problem=34>https://projecteuler.net/problem=34</a>
+ * <a href=https://projecteuler.net/problem=34>https://projecteuler.net/problem=34</a>.
  *
  * <p>Runtime: no input, no scaling
  *
@@ -31,28 +31,26 @@ final class P34DigitFactorials {
    */
   static long testAllDigitFactorialsUpToLimitAndSum() {
     return IntStream.iterate(2, numDigits -> numDigits + 1)
-        .takeWhile(
-            numDigits -> {
-              // limit reached when num digits of n outgrows num digits of max digit factorial sum
-              // i.e. digitLength(n) > digitLength(digitLength(n) * 9!)
-              // e.g. 8 * 9! = 2,903,040 (7 digits) -> n will always be larger than the largest
-              // digit factorial sum
-              int maxFactorialLength = Maths.digitLength(numDigits * MAX_ONE_DIGIT);
-              return !(numDigits > maxFactorialLength);
-            })
-        .mapToLong(
-            numDigits -> {
-              long start = LongMath.pow(10L, numDigits);
-              long end = LongMath.pow(10L, numDigits + 1) - 1;
-              return LongStream.rangeClosed(start, end)
-                  // parallel works well since testing and summing is disjoint here
-                  // (13s -> 2s speedup on amd r7 2700x)
-                  // cannot run outer loop in parallel due to takeWhile() (could if hardcode max
-                  // digits)
-                  .parallel()
-                  .filter(n -> n == factorialSum(n))
-                  .sum();
-            })
+        .takeWhile(numDigits -> {
+          // limit reached when num digits of n outgrows num digits of max digit factorial sum
+          // i.e. digitLength(n) > digitLength(digitLength(n) * 9!)
+          // e.g. 8 * 9! = 2,903,040 (7 digits) -> n will always be larger than the largest
+          // digit factorial sum
+          int maxFactorialLength = Maths.digitLength(numDigits * MAX_ONE_DIGIT);
+          return !(numDigits > maxFactorialLength);
+        })
+        .mapToLong(numDigits -> {
+          long start = LongMath.pow(10L, numDigits);
+          long end = LongMath.pow(10L, numDigits + 1) - 1;
+          return LongStream.rangeClosed(start, end)
+              // parallel works well since testing and summing is disjoint here
+              // (13s -> 2s speedup on amd r7 2700x)
+              // cannot run outer loop in parallel due to takeWhile() (could if hardcode max
+              // digits)
+              .parallel()
+              .filter(n -> n == factorialSum(n))
+              .sum();
+        })
         .sum();
   }
 
@@ -93,10 +91,9 @@ final class P34DigitFactorials {
     // numDigits = 2)
     List<String> nextIntSequence =
         digitsSequence.parallelStream()
-            .flatMap(
-                a ->
-                    IntStream.rangeClosed(Character.getNumericValue(a.charAt(a.length() - 1)), 9)
-                        .mapToObj(b -> a + b))
+            .flatMap(a ->
+                IntStream.rangeClosed(Character.getNumericValue(a.charAt(a.length() - 1)), 9)
+                    .mapToObj(b -> a + b))
             .toList();
 
     long validIntsSummed =

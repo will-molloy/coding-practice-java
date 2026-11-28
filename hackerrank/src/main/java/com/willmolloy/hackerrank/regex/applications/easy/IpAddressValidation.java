@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://www.hackerrank.com/challenges/ip-address-validation/problem>https://www.hackerrank.com/challenges/ip-address-validation/problem</a>
+ * href=https://www.hackerrank.com/challenges/ip-address-validation/problem>https://www.hackerrank.com/challenges/ip-address-validation/problem</a>.
  *
  * <p>Runtime: O(n)
  *

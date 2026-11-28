@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.TreeNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/symmetric-tree>https://leetcode.com/problems/symmetric-tree</a>
+ * href=https://leetcode.com/problems/symmetric-tree>https://leetcode.com/problems/symmetric-tree</a>.
  *
  * <p>Runtime: O(n)
  *

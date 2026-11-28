@@ -23,10 +23,9 @@ final class RansomNote {
     Map<String, Long> wordCountsMagazine = countWords(magazine);
     Map<String, Long> wordCountsNote = countWords(note);
     return wordCountsNote.entrySet().stream()
-        .allMatch(
-            e ->
-                wordCountsMagazine.containsKey(e.getKey())
-                    && wordCountsMagazine.get(e.getKey()) >= e.getValue());
+        .allMatch(e ->
+            wordCountsMagazine.containsKey(e.getKey())
+                && wordCountsMagazine.get(e.getKey()) >= e.getValue());
   }
 
   private static Map<String, Long> countWords(String[] magazine) {

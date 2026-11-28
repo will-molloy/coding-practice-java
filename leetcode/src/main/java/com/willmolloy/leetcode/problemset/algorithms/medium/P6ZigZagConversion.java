@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 /**
  * <a
- * href=https://leetcode.com/problems/zigzag-conversion>https://leetcode.com/problems/zigzag-conversion</a>
+ * href=https://leetcode.com/problems/zigzag-conversion>https://leetcode.com/problems/zigzag-conversion</a>.
  *
  * <p>Runtime: O(n) - one pass on characters in {@code s}
  *

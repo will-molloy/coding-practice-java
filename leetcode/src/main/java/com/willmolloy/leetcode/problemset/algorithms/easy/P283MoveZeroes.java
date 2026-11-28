@@ -1,7 +1,7 @@
 package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
- * <a href=https://leetcode.com/problems/move-zeroes>https://leetcode.com/problems/move-zeroes</a>
+ * <a href=https://leetcode.com/problems/move-zeroes>https://leetcode.com/problems/move-zeroes</a>.
  *
  * <p>Runtime: O(n)
  *

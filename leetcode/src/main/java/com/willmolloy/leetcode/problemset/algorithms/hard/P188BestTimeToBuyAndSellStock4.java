@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.hard;
 
 /**
  * <a
- * href=https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv>https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv</a>
+ * href=https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv>https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv</a>.
  *
  * <p>Runtime: O(kn)
  *

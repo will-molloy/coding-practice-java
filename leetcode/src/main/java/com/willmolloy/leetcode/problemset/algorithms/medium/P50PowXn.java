@@ -1,7 +1,7 @@
 package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 /**
- * <a href=https://leetcode.com/problems/powx-n>https://leetcode.com/problems/powx-n</a>
+ * <a href=https://leetcode.com/problems/powx-n>https://leetcode.com/problems/powx-n</a>.
  *
  * <p>Key idea: knowledge of math, recursion, memoization of sub problem solution, ultimately dp
  *

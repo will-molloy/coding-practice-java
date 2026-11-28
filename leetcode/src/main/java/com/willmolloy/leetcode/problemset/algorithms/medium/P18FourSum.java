@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * <a href=https://leetcode.com/problems/4sum>https://leetcode.com/problems/4sum</a>
+ * <a href=https://leetcode.com/problems/4sum>https://leetcode.com/problems/4sum</a>.
  *
  * <p>Runtime: O(n ^ 3)
  *

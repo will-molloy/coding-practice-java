@@ -5,7 +5,7 @@ import java.util.PriorityQueue;
 
 /**
  * <a
- * href=https://leetcode.com/problems/last-stone-weight>https://leetcode.com/problems/last-stone-weight</a>
+ * href=https://leetcode.com/problems/last-stone-weight>https://leetcode.com/problems/last-stone-weight</a>.
  *
  * <p>Runtime: O(n log n)
  *

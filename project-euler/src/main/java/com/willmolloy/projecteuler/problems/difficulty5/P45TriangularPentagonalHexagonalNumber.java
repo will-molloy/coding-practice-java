@@ -5,7 +5,7 @@ import com.willmolloy.projecteuler.common.Maths;
 import java.util.stream.LongStream;
 
 /**
- * <a href=https://projecteuler.net/problem=45>https://projecteuler.net/problem=45</a>
+ * <a href=https://projecteuler.net/problem=45>https://projecteuler.net/problem=45</a>.
  *
  * <p>Runtime: O(n)
  *
@@ -21,9 +21,8 @@ final class P45TriangularPentagonalHexagonalNumber {
     return LongStream.iterate(1, i -> i + 1)
         // more efficient to only test triangle numbers
         .map(P45TriangularPentagonalHexagonalNumber::triangleNumber)
-        .filter(
-            triangleNumber ->
-                isPentagonalNumber(triangleNumber) && isHexagonalNumber(triangleNumber))
+        .filter(triangleNumber ->
+            isPentagonalNumber(triangleNumber) && isHexagonalNumber(triangleNumber))
         // take last element of stream
         .limit(n)
         .skip(n - 1)

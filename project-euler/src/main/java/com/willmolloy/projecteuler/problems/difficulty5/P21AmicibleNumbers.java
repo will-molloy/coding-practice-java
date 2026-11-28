@@ -6,7 +6,7 @@ import static java.util.stream.IntStream.rangeClosed;
 import com.willmolloy.projecteuler.common.Maths;
 
 /**
- * <a href=https://projecteuler.net/problem=21>https://projecteuler.net/problem=21</a>
+ * <a href=https://projecteuler.net/problem=21>https://projecteuler.net/problem=21</a>.
  *
  * <p>Runtime: O(n)
  *
@@ -19,11 +19,10 @@ final class P21AmicibleNumbers {
     int[] d = rangeClosed(0, under).map(Maths::sumOfProperDivisors).toArray();
 
     return range(1, under)
-        .filter(
-            a -> {
-              int b = d[a];
-              return b < d.length && a != b && d[a] == b && d[b] == a;
-            })
+        .filter(a -> {
+          int b = d[a];
+          return b < d.length && a != b && d[a] == b && d[b] == a;
+        })
         .sum();
   }
 }

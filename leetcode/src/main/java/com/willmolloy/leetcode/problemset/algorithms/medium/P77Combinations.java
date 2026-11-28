@@ -6,7 +6,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * <a href=https://leetcode.com/problems/combinations>https://leetcode.com/problems/combinations</a>
+ * <a
+ * href=https://leetcode.com/problems/combinations>https://leetcode.com/problems/combinations</a>.
  *
  * <p>Runtime: TODO O()
  *

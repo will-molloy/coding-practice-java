@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://www.hackerrank.com/challenges/capturing-non-capturing-groups/problem>https://www.hackerrank.com/challenges/capturing-non-capturing-groups/problem</a>
+ * href=https://www.hackerrank.com/challenges/capturing-non-capturing-groups/problem>https://www.hackerrank.com/challenges/capturing-non-capturing-groups/problem</a>.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */

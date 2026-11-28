@@ -20,7 +20,7 @@ import java.util.stream.Stream;
 import org.apache.commons.lang3.tuple.Pair;
 
 /**
- * <a href=https://projecteuler.net/problem=81>https://projecteuler.net/problem=81</a>
+ * <a href=https://projecteuler.net/problem=81>https://projecteuler.net/problem=81</a>.
  *
  * <p>Runtime: TODO
  *
@@ -102,13 +102,12 @@ public final class P81PathSumTwoWays {
       // iterate each neighbour
       graph
           .successors(node)
-          .forEach(
-              neighbour -> {
-                // update cost for neighbour if possible
-                int currentCost = costs[neighbour];
-                int altCost = costs[node] + graph.edgeValue(node, neighbour).get();
-                costs[neighbour] = min(currentCost, altCost);
-              });
+          .forEach(neighbour -> {
+            // update cost for neighbour if possible
+            int currentCost = costs[neighbour];
+            int altCost = costs[node] + graph.edgeValue(node, neighbour).get();
+            costs[neighbour] = min(currentCost, altCost);
+          });
     }
     return costs;
   }

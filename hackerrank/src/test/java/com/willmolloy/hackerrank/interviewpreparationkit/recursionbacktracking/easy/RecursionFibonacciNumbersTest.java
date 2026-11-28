@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
  */
 final class RecursionFibonacciNumbersTest {
 
-  @Test()
+  @Test
   void negativeInput() {
     assertThrows(IllegalArgumentException.class, () -> RecursionFibonacciNumbers.fibonacci(-1));
   }

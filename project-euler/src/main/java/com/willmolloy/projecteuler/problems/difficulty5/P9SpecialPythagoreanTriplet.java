@@ -4,7 +4,7 @@ import java.util.Optional;
 import org.apache.commons.lang3.tuple.Triple;
 
 /**
- * <a href=https://projecteuler.net/problem=9>https://projecteuler.net/problem=9</a>
+ * <a href=https://projecteuler.net/problem=9>https://projecteuler.net/problem=9</a>.
  *
  * <p>Runtime: O(n ^ 2)
  *

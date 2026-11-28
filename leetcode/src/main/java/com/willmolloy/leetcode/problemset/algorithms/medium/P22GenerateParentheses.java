@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * <a
- * href=https://leetcode.com/problems/generate-parentheses>https://leetcode.com/problems/generate-parentheses</a>
+ * href=https://leetcode.com/problems/generate-parentheses>https://leetcode.com/problems/generate-parentheses</a>.
  *
  * <p>Runtime: TODO O() ?? some x^n
  *

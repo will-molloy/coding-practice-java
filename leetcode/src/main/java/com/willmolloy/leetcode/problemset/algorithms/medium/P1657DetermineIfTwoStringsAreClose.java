@@ -6,7 +6,7 @@ import java.util.Set;
 
 /**
  * <a
- * href=https://leetcode.com/problems/determine-if-two-strings-are-close>https://leetcode.com/problems/determine-if-two-strings-are-close/</a>
+ * href=https://leetcode.com/problems/determine-if-two-strings-are-close>https://leetcode.com/problems/determine-if-two-strings-are-close/</a>.
  *
  * <p>Runtime: O(n)
  *

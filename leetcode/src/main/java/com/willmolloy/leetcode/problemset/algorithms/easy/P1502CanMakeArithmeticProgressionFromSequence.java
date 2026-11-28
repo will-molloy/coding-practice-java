@@ -6,7 +6,7 @@ import java.util.Set;
 
 /**
  * <a
- * href=https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence>https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence/</a>
+ * href=https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence>https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence/</a>.
  *
  * @see com.willmolloy.leetcode.problemset.algorithms.medium.P1630ArithmeticSubarrays
  * @author <a href=https://willmolloy.com>Will Molloy</a>

@@ -4,7 +4,7 @@ import java.math.BigInteger;
 
 /**
  * <a
- * href=https://leetcode.com/problems/multiply-strings>https://leetcode.com/problems/multiply-strings</a>
+ * href=https://leetcode.com/problems/multiply-strings>https://leetcode.com/problems/multiply-strings</a>.
  *
  * <p>Runtime: O(nm)
  *

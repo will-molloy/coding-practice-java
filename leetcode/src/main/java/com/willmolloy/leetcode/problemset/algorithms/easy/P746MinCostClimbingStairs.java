@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
  * <a
- * href=https://leetcode.com/problems/min-cost-climbing-stairs>https://leetcode.com/problems/min-cost-climbing-stairs</a>
+ * href=https://leetcode.com/problems/min-cost-climbing-stairs>https://leetcode.com/problems/min-cost-climbing-stairs</a>.
  *
  * <p>Key idea: dynamic programming
  *

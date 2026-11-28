@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://www.hackerrank.com/challenges/split-number/problem>https://www.hackerrank.com/challenges/split-number/problem</a>
+ * href=https://www.hackerrank.com/challenges/split-number/problem>https://www.hackerrank.com/challenges/split-number/problem</a>.
  *
  * <p>Runtime: O(n)
  *

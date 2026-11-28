@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
  * <a
- * href=https://leetcode.com/problems/implement-strstr>https://leetcode.com/problems/implement-strstr</a>
+ * href=https://leetcode.com/problems/implement-strstr>https://leetcode.com/problems/implement-strstr</a>.
  *
  * <p>Runtime: O(n * m) (haystack length = n, needle length = m)
  *

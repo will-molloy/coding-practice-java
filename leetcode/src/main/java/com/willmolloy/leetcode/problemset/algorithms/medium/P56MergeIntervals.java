@@ -7,7 +7,7 @@ import java.util.List;
 
 /**
  * <a
- * href=https://leetcode.com/problems/merge-intervals>https://leetcode.com/problems/merge-intervals</a>
+ * href=https://leetcode.com/problems/merge-intervals>https://leetcode.com/problems/merge-intervals</a>.
  *
  * @see com.willmolloy.leetcode.problemset.algorithms.hard.P57InsertInterval
  * @see P435NonOverlappingIntervals

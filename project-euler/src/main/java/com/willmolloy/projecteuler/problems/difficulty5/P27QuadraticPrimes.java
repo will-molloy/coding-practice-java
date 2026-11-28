@@ -8,7 +8,7 @@ import java.util.stream.IntStream;
 import org.apache.commons.lang3.tuple.Pair;
 
 /**
- * <a href=https://projecteuler.net/problem=27>https://projecteuler.net/problem=27</a>
+ * <a href=https://projecteuler.net/problem=27>https://projecteuler.net/problem=27</a>.
  *
  * <p>Runtime: O(a * b)
  *

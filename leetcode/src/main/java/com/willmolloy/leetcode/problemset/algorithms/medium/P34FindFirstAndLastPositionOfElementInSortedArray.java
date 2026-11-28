@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 /**
  * <a
- * href=https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array>https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array</a>
+ * href=https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array>https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array</a>.
  *
  * <p>Runtime: O(log n)
  *

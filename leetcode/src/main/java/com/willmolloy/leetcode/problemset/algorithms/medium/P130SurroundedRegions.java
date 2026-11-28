@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 /**
  * <a
- * href=https://leetcode.com/problems/surrounded-regions>https://leetcode.com/problems/surrounded-regions</a>
+ * href=https://leetcode.com/problems/surrounded-regions>https://leetcode.com/problems/surrounded-regions</a>.
  *
  * <p>Runtime: O(row * col)
  *

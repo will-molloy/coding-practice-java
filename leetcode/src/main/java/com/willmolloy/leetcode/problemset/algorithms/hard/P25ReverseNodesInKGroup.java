@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.ListNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/reverse-nodes-in-k-group>https://leetcode.com/problems/reverse-nodes-in-k-group</a>
+ * href=https://leetcode.com/problems/reverse-nodes-in-k-group>https://leetcode.com/problems/reverse-nodes-in-k-group</a>.
  *
  * <p>Runtime: O(n) - does not scale with k, larger k means fewer recursive calls
  *

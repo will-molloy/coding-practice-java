@@ -5,7 +5,7 @@ import com.willmolloy.projecteuler.common.Maths;
 import java.math.BigInteger;
 
 /**
- * <a href=https://projecteuler.net/problem=25>https://projecteuler.net/problem=25</a>
+ * <a href=https://projecteuler.net/problem=25>https://projecteuler.net/problem=25</a>.
  *
  * <p>Runtime: O(n)
  *

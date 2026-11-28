@@ -9,7 +9,7 @@ import java.util.Set;
 import java.util.function.BiFunction;
 
 /**
- * <a href=https://projecteuler.net/problem=37>https://projecteuler.net/problem=37</a>
+ * <a href=https://projecteuler.net/problem=37>https://projecteuler.net/problem=37</a>.
  *
  * <p>Runtime: none
  *

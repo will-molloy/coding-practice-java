@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 /**
  * <a
- * href=https://leetcode.com/problems/range-sum-query-2d-immutable>https://leetcode.com/problems/range-sum-query-2d-immutable</a>
+ * href=https://leetcode.com/problems/range-sum-query-2d-immutable>https://leetcode.com/problems/range-sum-query-2d-immutable</a>.
  *
  * <p>Runtime: See methods
  *

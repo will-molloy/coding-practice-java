@@ -1,7 +1,7 @@
 package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
- * <a href=https://leetcode.com/problems/ugly-number>https://leetcode.com/problems/ugly-number</a>
+ * <a href=https://leetcode.com/problems/ugly-number>https://leetcode.com/problems/ugly-number</a>.
  *
  * <p>Runtime: O(n)
  *

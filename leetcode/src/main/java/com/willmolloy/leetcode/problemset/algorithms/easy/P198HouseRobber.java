@@ -7,7 +7,8 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * <a href=https://leetcode.com/problems/house-robber>https://leetcode.com/problems/house-robber</a>
+ * <a
+ * href=https://leetcode.com/problems/house-robber>https://leetcode.com/problems/house-robber</a>.
  *
  * <p>Key idea: dynamic programming
  *

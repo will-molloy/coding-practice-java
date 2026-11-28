@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
  * <a
- * href=https://leetcode.com/problems/count-and-say>https://leetcode.com/problems/count-and-say</a>
+ * href=https://leetcode.com/problems/count-and-say>https://leetcode.com/problems/count-and-say</a>.
  *
  * <p>Runtime: O(n)
  *

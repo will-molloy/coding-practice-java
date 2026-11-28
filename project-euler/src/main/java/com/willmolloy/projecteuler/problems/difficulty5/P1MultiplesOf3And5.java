@@ -3,7 +3,7 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=1>https://projecteuler.net/problem=1</a>
+ * <a href=https://projecteuler.net/problem=1>https://projecteuler.net/problem=1</a>.
  *
  * <p>Runtime: O(n)
  *

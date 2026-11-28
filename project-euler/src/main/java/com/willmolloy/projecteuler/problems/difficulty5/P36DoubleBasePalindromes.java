@@ -5,7 +5,7 @@ import static com.willmolloy.projecteuler.common.Strings.isPalindrome;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=36>https://projecteuler.net/problem=36</a>
+ * <a href=https://projecteuler.net/problem=36>https://projecteuler.net/problem=36</a>.
  *
  * <p>Runtime: O(n)
  *

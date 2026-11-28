@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://www.hackerrank.com/challenges/matching-same-text-again-again/problem>https://www.hackerrank.com/challenges/matching-same-text-again-again/problem</a>
+ * href=https://www.hackerrank.com/challenges/matching-same-text-again-again/problem>https://www.hackerrank.com/challenges/matching-same-text-again-again/problem</a>.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */

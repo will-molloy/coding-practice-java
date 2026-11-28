@@ -5,7 +5,7 @@ import com.google.common.math.LongMath;
 import java.util.stream.LongStream;
 
 /**
- * <a href=https://projecteuler.net/problem=3>https://projecteuler.net/problem=3</a>
+ * <a href=https://projecteuler.net/problem=3>https://projecteuler.net/problem=3</a>.
  *
  * <p>Runtime: O(n)
  *

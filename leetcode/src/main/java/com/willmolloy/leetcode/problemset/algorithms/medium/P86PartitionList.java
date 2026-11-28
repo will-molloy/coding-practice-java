@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.ListNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/partition-list>https://leetcode.com/problems/partition-list</a>
+ * href=https://leetcode.com/problems/partition-list>https://leetcode.com/problems/partition-list</a>.
  *
  * <p>Runtime: O(n)
  *

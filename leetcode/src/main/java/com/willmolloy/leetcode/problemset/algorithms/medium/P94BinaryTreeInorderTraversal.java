@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * <a
- * href=https://leetcode.com/problems/binary-tree-inorder-traversal>https://leetcode.com/problems/binary-tree-inorder-traversal</a>
+ * href=https://leetcode.com/problems/binary-tree-inorder-traversal>https://leetcode.com/problems/binary-tree-inorder-traversal</a>.
  *
  * <p>Runtime: O(n)
  *

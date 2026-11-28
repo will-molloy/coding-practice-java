@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
  * <a
- * href=https://leetcode.com/problems/merge-sorted-array>https://leetcode.com/problems/merge-sorted-array</a>
+ * href=https://leetcode.com/problems/merge-sorted-array>https://leetcode.com/problems/merge-sorted-array</a>.
  *
  * <p>Runtime: O(m + n)
  *

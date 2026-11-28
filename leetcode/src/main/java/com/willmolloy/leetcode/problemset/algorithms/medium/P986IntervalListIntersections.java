@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * <a
- * href=https://leetcode.com/problems/interval-list-intersections>https://leetcode.com/problems/interval-list-intersections/</a>
+ * href=https://leetcode.com/problems/interval-list-intersections>https://leetcode.com/problems/interval-list-intersections/</a>.
  *
  * @see P56MergeIntervals
  * @see com.willmolloy.leetcode.problemset.algorithms.hard.P57InsertInterval

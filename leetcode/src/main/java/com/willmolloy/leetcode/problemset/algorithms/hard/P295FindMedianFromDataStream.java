@@ -5,7 +5,7 @@ import java.util.PriorityQueue;
 
 /**
  * <a
- * href=https://leetcode.com/problems/find-median-from-data-stream>https://leetcode.com/problems/find-median-from-data-stream</a>
+ * href=https://leetcode.com/problems/find-median-from-data-stream>https://leetcode.com/problems/find-median-from-data-stream</a>.
  *
  * <p>Runtime: see methods
  *

@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://www.hackerrank.com/challenges/matching-word-boundaries/problem>https://www.hackerrank.com/challenges/matching-word-boundaries/problem</a>
+ * href=https://www.hackerrank.com/challenges/matching-word-boundaries/problem>https://www.hackerrank.com/challenges/matching-word-boundaries/problem</a>.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
@@ -14,7 +14,7 @@ final class MatchWordBoundaries implements Regex {
   private static final Pattern PATTERN = Pattern.compile("\\b[aeiouAEIOU][a-zA-Z]*\\b");
 
   /**
-   * \b -> word boundary
+   * \b -> word boundary.
    *
    * <p>contains any word between the boundaries in the string (use Matcher.contains() NOT
    * matcher.matches())

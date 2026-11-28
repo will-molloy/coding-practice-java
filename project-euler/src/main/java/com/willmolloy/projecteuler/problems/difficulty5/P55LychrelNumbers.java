@@ -8,7 +8,7 @@ import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 /**
- * <a href=https://projecteuler.net/problem=55>https://projecteuler.net/problem=55</a>
+ * <a href=https://projecteuler.net/problem=55>https://projecteuler.net/problem=55</a>.
  *
  * <p>Runtime: O(n) - iterate all numbers, check caps out at 50 iterations
  *
@@ -23,18 +23,17 @@ final class P55LychrelNumbers {
     // use BigInteger since the sums overflow even long values
     return (int)
         IntStream.range(1, below)
-            .filter(
-                n ->
-                    Stream.iterate(
-                            String.valueOf(n),
-                            forward ->
-                                (new BigInteger(forward).add(new BigInteger(reverse(forward))))
-                                    .toString())
-                        // skip n itself (e.g. 4994 is palindrome and lychrel)
-                        .skip(1)
-                        // simply test none of the first 50 'reverse and add sums' are palindromic
-                        .limit(51)
-                        .noneMatch(Strings::isPalindrome))
+            .filter(n ->
+                Stream.iterate(
+                        String.valueOf(n),
+                        forward ->
+                            (new BigInteger(forward).add(new BigInteger(reverse(forward))))
+                                .toString())
+                    // skip n itself (e.g. 4994 is palindrome and lychrel)
+                    .skip(1)
+                    // simply test none of the first 50 'reverse and add sums' are palindromic
+                    .limit(51)
+                    .noneMatch(Strings::isPalindrome))
             .count();
   }
 }

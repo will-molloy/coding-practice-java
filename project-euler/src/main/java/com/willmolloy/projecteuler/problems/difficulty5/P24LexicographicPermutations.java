@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * <a href=https://projecteuler.net/problem=24>https://projecteuler.net/problem=24</a>
+ * <a href=https://projecteuler.net/problem=24>https://projecteuler.net/problem=24</a>.
  *
  * <p>Runtime: O(n!)
  *

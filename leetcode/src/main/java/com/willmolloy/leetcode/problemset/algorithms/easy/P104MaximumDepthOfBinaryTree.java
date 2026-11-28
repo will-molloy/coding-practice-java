@@ -6,7 +6,7 @@ import java.util.Deque;
 
 /**
  * <a
- * href=https://leetcode.com/problems/maximum-depth-of-binary-tree>https://leetcode.com/problems/maximum-depth-of-binary-tree</a>
+ * href=https://leetcode.com/problems/maximum-depth-of-binary-tree>https://leetcode.com/problems/maximum-depth-of-binary-tree</a>.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */

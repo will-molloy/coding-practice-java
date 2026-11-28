@@ -5,7 +5,7 @@ import java.util.OptionalInt;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=5>https://projecteuler.net/problem=5</a>
+ * <a href=https://projecteuler.net/problem=5>https://projecteuler.net/problem=5</a>.
  *
  * <p>Runtime: O(n ^ 2)
  *

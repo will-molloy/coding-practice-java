@@ -34,32 +34,29 @@ final class P1114PrintInOrderTest {
         new Thread(
             (UncheckedRunnable)
                 () ->
-                    object.first(
-                        () -> {
-                          synchronized (object) {
-                            s += "first";
-                          }
-                        }));
+                    object.first(() -> {
+                      synchronized (object) {
+                        s += "first";
+                      }
+                    }));
     threadB =
         new Thread(
             (UncheckedRunnable)
                 () ->
-                    object.second(
-                        () -> {
-                          synchronized (object) {
-                            s += "second";
-                          }
-                        }));
+                    object.second(() -> {
+                      synchronized (object) {
+                        s += "second";
+                      }
+                    }));
     threadC =
         new Thread(
             (UncheckedRunnable)
                 () ->
-                    object.third(
-                        () -> {
-                          synchronized (object) {
-                            s += "third";
-                          }
-                        }));
+                    object.third(() -> {
+                      synchronized (object) {
+                        s += "third";
+                      }
+                    }));
   }
 
   @AfterEach

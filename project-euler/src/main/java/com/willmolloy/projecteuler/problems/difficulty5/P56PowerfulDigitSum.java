@@ -4,7 +4,7 @@ import java.math.BigInteger;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=56>https://projecteuler.net/problem=56</a>
+ * <a href=https://projecteuler.net/problem=56>https://projecteuler.net/problem=56</a>.
  *
  * <p>Runtime: O(n ^ 2)
  *

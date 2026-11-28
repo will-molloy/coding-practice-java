@@ -9,7 +9,7 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * <a href=https://projecteuler.net/problem=18>https://projecteuler.net/problem=18</a>
+ * <a href=https://projecteuler.net/problem=18>https://projecteuler.net/problem=18</a>.
  *
  * <p><a href=https://projecteuler.net/problem=67>https://projecteuler.net/problem=67</a>
  *

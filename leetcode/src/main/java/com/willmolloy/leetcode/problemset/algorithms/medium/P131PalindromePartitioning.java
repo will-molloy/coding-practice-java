@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * <a
- * href=https://leetcode.com/problems/palindrome-partitioning>https://leetcode.com/problems/palindrome-partitioning</a>
+ * href=https://leetcode.com/problems/palindrome-partitioning>https://leetcode.com/problems/palindrome-partitioning</a>.
  *
  * <p>Runtime: O(n * 2<sup>n</sup>)
  *

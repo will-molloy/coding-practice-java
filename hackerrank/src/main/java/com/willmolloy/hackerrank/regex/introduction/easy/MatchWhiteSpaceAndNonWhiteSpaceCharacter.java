@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://www.hackerrank.com/challenges/matching-whitespace-non-whitespace-character/problem>https://www.hackerrank.com/challenges/matching-whitespace-non-whitespace-character/problem</a>
+ * href=https://www.hackerrank.com/challenges/matching-whitespace-non-whitespace-character/problem>https://www.hackerrank.com/challenges/matching-whitespace-non-whitespace-character/problem</a>.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */

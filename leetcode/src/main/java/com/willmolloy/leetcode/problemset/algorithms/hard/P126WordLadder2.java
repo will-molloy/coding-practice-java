@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 
 /**
  * <a
- * href=https://leetcode.com/problems/word-ladder-ii>https://leetcode.com/problems/word-ladder-ii</a>
+ * href=https://leetcode.com/problems/word-ladder-ii>https://leetcode.com/problems/word-ladder-ii</a>.
  *
  * <p>Key idea: Traverse 'paths' rather than 'nodes'
  *

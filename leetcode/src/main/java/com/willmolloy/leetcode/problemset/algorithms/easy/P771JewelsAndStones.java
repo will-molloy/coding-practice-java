@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
  * <a
- * href=https://leetcode.com/problems/jewels-and-stones>https://leetcode.com/problems/jewels-and-stones</a>
+ * href=https://leetcode.com/problems/jewels-and-stones>https://leetcode.com/problems/jewels-and-stones</a>.
  *
  * <p>Runtime: O(j + s)
  *

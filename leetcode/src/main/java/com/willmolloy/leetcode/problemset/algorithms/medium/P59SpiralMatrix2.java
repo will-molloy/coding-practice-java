@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 /**
  * <a
- * href=https://leetcode.com/problems/spiral-matrix-ii>https://leetcode.com/problems/spiral-matrix-ii</a>
+ * href=https://leetcode.com/problems/spiral-matrix-ii>https://leetcode.com/problems/spiral-matrix-ii</a>.
  *
  * <p>Runtime: O(n*n)
  *

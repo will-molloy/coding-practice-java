@@ -50,14 +50,10 @@ public final class CartesianProduct {
     List<List<Object>> cartesianProduct = Lists.cartesianProduct(argumentsAsLists);
 
     return cartesianProduct.stream()
-        .map(
-            l ->
-                l.stream()
-                    .flatMap(
-                        o ->
-                            o instanceof Arguments
-                                ? Stream.of(((Arguments) o).get())
-                                : Stream.of(o)))
+        .map(l ->
+            l.stream()
+                .flatMap(
+                    o -> o instanceof Arguments ? Stream.of(((Arguments) o).get()) : Stream.of(o)))
         .map(Stream::toArray)
         .map(Arguments::of);
   }

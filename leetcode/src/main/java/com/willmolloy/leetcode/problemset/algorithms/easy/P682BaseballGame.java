@@ -5,7 +5,7 @@ import java.util.Deque;
 
 /**
  * <a
- * href=https://leetcode.com/problems/baseball-game>https://leetcode.com/problems/baseball-game</a>
+ * href=https://leetcode.com/problems/baseball-game>https://leetcode.com/problems/baseball-game</a>.
  *
  * <p>Runtime: O(n)
  *

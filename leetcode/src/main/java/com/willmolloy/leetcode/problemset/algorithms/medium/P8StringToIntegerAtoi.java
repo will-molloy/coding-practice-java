@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://leetcode.com/problems/string-to-integer-atoi>https://leetcode.com/problems/string-to-integer-atoi</a>
+ * href=https://leetcode.com/problems/string-to-integer-atoi>https://leetcode.com/problems/string-to-integer-atoi</a>.
  *
  * <p>Runtime: O(n)
  *

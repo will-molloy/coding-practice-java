@@ -8,7 +8,7 @@ import java.util.stream.Stream;
 
 /**
  * <a
- * href=https://leetcode.com/problems/minimum-depth-of-binary-tree>https://leetcode.com/problems/minimum-depth-of-binary-tree</a>
+ * href=https://leetcode.com/problems/minimum-depth-of-binary-tree>https://leetcode.com/problems/minimum-depth-of-binary-tree</a>.
  *
  * <p>Runtime: O(n)
  *

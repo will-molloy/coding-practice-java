@@ -10,7 +10,7 @@ import java.util.Set;
 
 /**
  * <a
- * href=https://leetcode.com/problems/minimum-number-of-days-to-eat-n-oranges>https://leetcode.com/problems/minimum-number-of-days-to-eat-n-oranges/</a>
+ * href=https://leetcode.com/problems/minimum-number-of-days-to-eat-n-oranges>https://leetcode.com/problems/minimum-number-of-days-to-eat-n-oranges/</a>.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */

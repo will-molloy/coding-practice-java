@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * <a href=https://leetcode.com/problems/decode-ways>https://leetcode.com/problems/decode-ways</a>
+ * <a href=https://leetcode.com/problems/decode-ways>https://leetcode.com/problems/decode-ways</a>.
  *
  * <p>Runtime: O(n)
  *

@@ -5,7 +5,7 @@ import com.willmolloy.leetcode.common.TreeNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree>https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree</a>
+ * href=https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree>https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree</a>.
  *
  * <p>Runtime: O(n lg n) (recurrence T(n) = 2T(n/2) + O(n))
  *

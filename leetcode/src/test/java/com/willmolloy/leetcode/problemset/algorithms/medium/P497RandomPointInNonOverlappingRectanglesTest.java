@@ -67,12 +67,10 @@ final class P497RandomPointInNonOverlappingRectanglesTest {
 
   private Set<List<Integer>> rectPoints(int[][] rects) {
     return Arrays.stream(rects)
-        .flatMap(
-            rect ->
-                IntStream.rangeClosed(rect[0], rect[2])
-                    .boxed()
-                    .flatMap(
-                        x -> IntStream.rangeClosed(rect[1], rect[3]).mapToObj(y -> List.of(x, y))))
+        .flatMap(rect ->
+            IntStream.rangeClosed(rect[0], rect[2])
+                .boxed()
+                .flatMap(x -> IntStream.rangeClosed(rect[1], rect[3]).mapToObj(y -> List.of(x, y))))
         .collect(toImmutableSet());
   }
 }

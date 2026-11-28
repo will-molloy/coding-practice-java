@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.TreeNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves>https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/</a>
+ * href=https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves>https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/</a>.
  *
  * @see P865SmallestSubtreeWithAllTheDeepestNodes
  * @author <a href=https://willmolloy.com>Will Molloy</a>

@@ -1,7 +1,8 @@
 package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 /**
- * <a href=https://leetcode.com/problems/unique-paths>https://leetcode.com/problems/unique-paths</a>
+ * <a
+ * href=https://leetcode.com/problems/unique-paths>https://leetcode.com/problems/unique-paths</a>.
  *
  * <p>Key idea: dynamic programming
  *

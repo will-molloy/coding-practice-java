@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 /**
  * <a
- * href=https://leetcode.com/problems/palindromic-substrings>https://leetcode.com/problems/palindromic-substrings/</a>
+ * href=https://leetcode.com/problems/palindromic-substrings>https://leetcode.com/problems/palindromic-substrings/</a>.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */

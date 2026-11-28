@@ -16,7 +16,7 @@ import org.junit.jupiter.params.provider.MethodSource;
  */
 final class RecursionDavisStaircaseTest {
 
-  @Test()
+  @Test
   void negativeInput() {
     assertThrows(IllegalArgumentException.class, () -> RecursionDavisStaircase.stepPerms(-1));
   }

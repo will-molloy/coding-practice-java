@@ -50,11 +50,10 @@ public final class Collections {
             || matrix.stream().allMatch(row -> row.size() == matrix.getFirst().size()));
 
     return IntStream.range(0, matrix.size())
-        .mapToObj(
-            i ->
-                IntStream.range(0, matrix.getFirst().size())
-                    .mapToObj(j -> matrix.get(j).get(i))
-                    .toList())
+        .mapToObj(i ->
+            IntStream.range(0, matrix.getFirst().size())
+                .mapToObj(j -> matrix.get(j).get(i))
+                .toList())
         .toList();
   }
 
@@ -77,11 +76,10 @@ public final class Collections {
 
     return startingCoordinates
         .map(
-            Tuples.function(
-                (i, j) ->
-                    range(0, matrix.size() - Math.max(matrix.size() - 1 - i, j))
-                        .mapToObj(k -> matrix.get(i - k).get(j + k))
-                        .toList()))
+            Tuples.function((i, j) ->
+                range(0, matrix.size() - Math.max(matrix.size() - 1 - i, j))
+                    .mapToObj(k -> matrix.get(i - k).get(j + k))
+                    .toList()))
         .toList();
   }
 
@@ -106,11 +104,10 @@ public final class Collections {
 
     return startingCoordinates
         .map(
-            Tuples.function(
-                (i, j) ->
-                    range(0, matrix.size() - Math.max(i, j))
-                        .mapToObj(k -> matrix.get(i + k).get(j + k))
-                        .toList()))
+            Tuples.function((i, j) ->
+                range(0, matrix.size() - Math.max(i, j))
+                    .mapToObj(k -> matrix.get(i + k).get(j + k))
+                    .toList()))
         .toList();
   }
 

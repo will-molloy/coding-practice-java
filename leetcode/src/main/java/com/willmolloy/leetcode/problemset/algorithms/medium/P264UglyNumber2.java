@@ -4,7 +4,7 @@ import java.util.stream.IntStream;
 
 /**
  * <a
- * href=https://leetcode.com/problems/ugly-number-ii>https://leetcode.com/problems/ugly-number-ii</a>
+ * href=https://leetcode.com/problems/ugly-number-ii>https://leetcode.com/problems/ugly-number-ii</a>.
  *
  * <p>Runtime: O(n)
  *

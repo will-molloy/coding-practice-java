@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=38>https://projecteuler.net/problem=38</a>
+ * <a href=https://projecteuler.net/problem=38>https://projecteuler.net/problem=38</a>.
  *
  * <p>Runtime: none
  *
@@ -36,28 +36,26 @@ final class P38PandigitalMultiples {
     int startValue = Integer.parseInt(NINE_TO_ONE.substring(0, 9 / n));
 
     return IntStream.iterate(startValue, i -> i - 1)
-        .filter(
-            i -> {
-              // base number needs unique digits
-              String s = String.valueOf(i);
-              return !s.contains("0") && s.chars().distinct().count() == s.length();
-            })
+        .filter(i -> {
+          // base number needs unique digits
+          String s = String.valueOf(i);
+          return !s.contains("0") && s.chars().distinct().count() == s.length();
+        })
         // build pandigital number
         .mapToObj(candidate -> pandigitalNumber(n, candidate))
         // stop once we start generating numbers with less than 9 digits (will never match 1 to 9)
         .takeWhile(pandigitalNumber -> pandigitalNumber.length() >= 9)
         // find first 1 to 9 pandigital (will be maximum since started from largest base value)
-        .filter(
-            pandigitalNumber ->
-                pandigitalNumber.length() == 9
-                    && pandigitalNumber
-                        .chars()
-                        .map(Character::getNumericValue)
-                        .mapToObj(String::valueOf)
-                        // sort for easy comparison with 1..9
-                        .sorted(Comparator.reverseOrder())
-                        .collect(Collectors.joining())
-                        .equals(NINE_TO_ONE))
+        .filter(pandigitalNumber ->
+            pandigitalNumber.length() == 9
+                && pandigitalNumber
+                    .chars()
+                    .map(Character::getNumericValue)
+                    .mapToObj(String::valueOf)
+                    // sort for easy comparison with 1..9
+                    .sorted(Comparator.reverseOrder())
+                    .collect(Collectors.joining())
+                    .equals(NINE_TO_ONE))
         .mapToInt(Integer::valueOf)
         .findFirst()
         .orElse(-1);

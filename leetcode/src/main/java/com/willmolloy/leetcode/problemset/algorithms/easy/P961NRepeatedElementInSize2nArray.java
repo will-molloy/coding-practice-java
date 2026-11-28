@@ -4,7 +4,7 @@ import java.util.HashSet;
 
 /**
  * <a
- * href=https://leetcode.com/problems/n-repeated-element-in-size-2n-array>https://leetcode.com/problems/n-repeated-element-in-size-2n-array</a>
+ * href=https://leetcode.com/problems/n-repeated-element-in-size-2n-array>https://leetcode.com/problems/n-repeated-element-in-size-2n-array</a>.
  *
  * <p>Runtime: O(n)
  *

@@ -8,7 +8,7 @@ import java.util.stream.Stream;
 
 /**
  * <a
- * href=https://leetcode.com/problems/populating-next-right-pointers-in-each-node>https://leetcode.com/problems/populating-next-right-pointers-in-each-node/</a>
+ * href=https://leetcode.com/problems/populating-next-right-pointers-in-each-node>https://leetcode.com/problems/populating-next-right-pointers-in-each-node/</a>.
  *
  * @see P117PopulatingNextRightPointersInEachNode2
  * @author <a href=https://willmolloy.com>Will Molloy</a>

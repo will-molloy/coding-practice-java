@@ -8,7 +8,7 @@ import java.util.List;
 
 /**
  * <a
- * href=https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list>https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list</a>
+ * href=https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list>https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list</a>.
  *
  * <p>Runtime: O(n)
  *

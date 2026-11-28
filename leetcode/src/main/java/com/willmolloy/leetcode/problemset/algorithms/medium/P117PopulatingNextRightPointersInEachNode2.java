@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.problemset.algorithms.medium.P116PopulatingNextRi
 
 /**
  * <a
- * href=https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii>https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii</a>
+ * href=https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii>https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii</a>.
  *
  * <p>Key idea: copy Populating-Next-Right-Pointers-in-Each-Node-I
  *

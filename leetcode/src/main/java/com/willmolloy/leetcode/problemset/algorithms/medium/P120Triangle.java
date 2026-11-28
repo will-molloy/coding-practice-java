@@ -3,7 +3,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 import java.util.List;
 
 /**
- * <a href=https://leetcode.com/problems/triangle>https://leetcode.com/problems/triangle</a>
+ * <a href=https://leetcode.com/problems/triangle>https://leetcode.com/problems/triangle</a>.
  *
  * <p>Runtime: O(n<sup>2</sup>)
  *

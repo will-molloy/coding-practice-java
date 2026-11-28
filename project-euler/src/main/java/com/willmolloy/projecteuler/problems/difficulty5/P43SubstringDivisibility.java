@@ -3,7 +3,7 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 import com.willmolloy.projecteuler.common.Strings;
 
 /**
- * <a href=https://projecteuler.net/problem=43>https://projecteuler.net/problem=43</a>
+ * <a href=https://projecteuler.net/problem=43>https://projecteuler.net/problem=43</a>.
  *
  * <p>Runtime: none
  *

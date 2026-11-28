@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.TreeNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree>https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree</a>
+ * href=https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree>https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree</a>.
  *
  * <p>Runtime: O(n)
  *

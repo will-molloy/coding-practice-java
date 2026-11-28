@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.TreeNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/kth-smallest-element-in-a-bst>https://leetcode.com/problems/kth-smallest-element-in-a-bst/</a>
+ * href=https://leetcode.com/problems/kth-smallest-element-in-a-bst>https://leetcode.com/problems/kth-smallest-element-in-a-bst/</a>.
  *
  * <p>Runtime: O(n) (could reduce to O(k) by short circuit when {@code ans} is set, but worst case k
  * = n anyway)

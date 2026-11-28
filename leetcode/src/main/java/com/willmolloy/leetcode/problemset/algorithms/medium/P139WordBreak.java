@@ -3,7 +3,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 import java.util.List;
 
 /**
- * <a href=https://leetcode.com/problems/word-break>https://leetcode.com/problems/word-break</a>
+ * <a href=https://leetcode.com/problems/word-break>https://leetcode.com/problems/word-break</a>.
  *
  * <p>Key idea: dynamic programming
  *

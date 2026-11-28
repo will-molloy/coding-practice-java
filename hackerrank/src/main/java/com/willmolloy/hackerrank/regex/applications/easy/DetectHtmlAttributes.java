@@ -46,21 +46,20 @@ final class DetectHtmlAttributes {
     lines
         // extract all tags from the line
         .map(TAG_PATTERN::matcher)
-        .forEach(
-            tagMatcher -> {
-              while (tagMatcher.find()) {
-                String tag = tagMatcher.group(1);
-                String tagAndAttributes = tagMatcher.group(0);
-                Set<String> tagAttributes = setMultiMap.computeIfAbsent(tag, k -> new HashSet<>());
-                // extract all attributes from the tag
-                // (between opening < and >, no attributes in closing tag and may not even be one!)
-                Matcher attributeMatcher = ATTRIBUTE_PATTERN.matcher(tagAndAttributes);
-                while (attributeMatcher.find()) {
-                  String attribute = attributeMatcher.group(1);
-                  tagAttributes.add(attribute);
-                }
-              }
-            });
+        .forEach(tagMatcher -> {
+          while (tagMatcher.find()) {
+            String tag = tagMatcher.group(1);
+            String tagAndAttributes = tagMatcher.group(0);
+            Set<String> tagAttributes = setMultiMap.computeIfAbsent(tag, k -> new HashSet<>());
+            // extract all attributes from the tag
+            // (between opening < and >, no attributes in closing tag and may not even be one!)
+            Matcher attributeMatcher = ATTRIBUTE_PATTERN.matcher(tagAndAttributes);
+            while (attributeMatcher.find()) {
+              String attribute = attributeMatcher.group(1);
+              tagAttributes.add(attribute);
+            }
+          }
+        });
     return sortAndFormat(setMultiMap);
   }
 
@@ -68,13 +67,12 @@ final class DetectHtmlAttributes {
     return setMultiMap.entrySet().stream()
         // sort tags lexicographically
         .sorted(Comparator.comparing(Map.Entry::getKey))
-        .map(
-            e -> {
-              String tag = e.getKey();
-              Set<String> attributes = e.getValue();
-              // sort attributes lexicographically
-              return tag + ":" + attributes.stream().sorted().collect(Collectors.joining(","));
-            })
+        .map(e -> {
+          String tag = e.getKey();
+          Set<String> attributes = e.getValue();
+          // sort attributes lexicographically
+          return tag + ":" + attributes.stream().sorted().collect(Collectors.joining(","));
+        })
         .collect(Collectors.toList());
   }
 

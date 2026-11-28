@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 
 /**
  * <a
- * href=https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal>https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal</a>
+ * href=https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal>https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal</a>.
  *
  * <p>Runtime: O(n lgn) (recurrence T(n) = 2T(n/2 - 1) + O(n))
  *

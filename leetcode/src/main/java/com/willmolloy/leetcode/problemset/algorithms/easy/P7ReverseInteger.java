@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
  * <a
- * href=https://leetcode.com/problems/reverse-integer>https://leetcode.com/problems/reverse-integer</a>
+ * href=https://leetcode.com/problems/reverse-integer>https://leetcode.com/problems/reverse-integer</a>.
  *
  * <p>Runtime: O(n) (num digits in n)
  *

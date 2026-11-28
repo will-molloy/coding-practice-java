@@ -9,7 +9,7 @@ import java.util.stream.IntStream;
 
 /**
  * <a
- * href=https://leetcode.com/problems/set-mismatch>https://leetcode.com/problems/set-mismatch/</a>
+ * href=https://leetcode.com/problems/set-mismatch>https://leetcode.com/problems/set-mismatch/</a>.
  *
  * @see com.willmolloy.leetcode.problemset.algorithms.medium.P442FindAllDuplicatesInAnArray
  * @author <a href=https://willmolloy.com>Will Molloy</a>

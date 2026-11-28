@@ -3,7 +3,7 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 import java.math.BigInteger;
 
 /**
- * <a href=https://projecteuler.net/problem=16>https://projecteuler.net/problem=16</a>
+ * <a href=https://projecteuler.net/problem=16>https://projecteuler.net/problem=16</a>.
  *
  * <p>Runtime: O(b ^ e)
  *

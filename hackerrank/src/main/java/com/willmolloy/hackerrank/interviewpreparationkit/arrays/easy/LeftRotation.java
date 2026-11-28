@@ -3,7 +3,7 @@ package com.willmolloy.hackerrank.interviewpreparationkit.arrays.easy;
 /**
  * <a
  * href=https://www.hackerrank.com/challenges/ctci-array-left-rotation/problem?h_l=interview&playlist_slugs%5B%5D%5B%5D=interview-preparation-kit&playlist_slugs%5B%5D%5B%5D=arrays>problem
- * link</a>
+ * link</a>.
  *
  * <p>Rotate the array towards the left d times.
  *

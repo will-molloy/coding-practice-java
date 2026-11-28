@@ -8,7 +8,7 @@ import java.util.stream.Stream;
 
 /**
  * <a
- * href=https://leetcode.com/problems/range-sum-of-bst>https://leetcode.com/problems/range-sum-of-bst</a>
+ * href=https://leetcode.com/problems/range-sum-of-bst>https://leetcode.com/problems/range-sum-of-bst</a>.
  *
  * <p>Runtime: O(n)
  *

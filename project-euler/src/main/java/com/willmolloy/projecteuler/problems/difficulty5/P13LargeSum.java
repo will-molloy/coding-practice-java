@@ -4,7 +4,7 @@ import java.math.BigInteger;
 import java.util.List;
 
 /**
- * <a href=https://projecteuler.net/problem=13>https://projecteuler.net/problem=13</a>
+ * <a href=https://projecteuler.net/problem=13>https://projecteuler.net/problem=13</a>.
  *
  * <p>Runtime: O(n * m) (addition is linear?)
  *

@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * <a
- * href=https://leetcode.com/problems/pascals-triangle-ii>https://leetcode.com/problems/pascals-triangle-ii</a>
+ * href=https://leetcode.com/problems/pascals-triangle-ii>https://leetcode.com/problems/pascals-triangle-ii</a>.
  *
  * <p>Runtime: O(n<sup>2</sup>) TODO can be O(n) with some math formula
  *

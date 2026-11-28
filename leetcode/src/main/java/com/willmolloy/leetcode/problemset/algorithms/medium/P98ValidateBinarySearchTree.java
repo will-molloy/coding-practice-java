@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.TreeNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/validate-binary-search-tree>https://leetcode.com/problems/validate-binary-search-tree</a>
+ * href=https://leetcode.com/problems/validate-binary-search-tree>https://leetcode.com/problems/validate-binary-search-tree</a>.
  *
  * <p>Runtime: O(n)
  *

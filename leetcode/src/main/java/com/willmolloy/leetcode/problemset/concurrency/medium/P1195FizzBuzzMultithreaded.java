@@ -6,7 +6,7 @@ import java.util.function.IntConsumer;
 
 /**
  * <a
- * href=https://leetcode.com/problems/fizz-buzz-multithreaded>https://leetcode.com/problems/fizz-buzz-multithreaded</a>
+ * href=https://leetcode.com/problems/fizz-buzz-multithreaded>https://leetcode.com/problems/fizz-buzz-multithreaded</a>.
  *
  * <p>Runtime: O(n) (all solutions)
  *

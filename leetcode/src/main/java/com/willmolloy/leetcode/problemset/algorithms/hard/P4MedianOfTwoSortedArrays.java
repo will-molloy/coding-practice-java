@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.hard;
 
 /**
  * <a
- * href=https://leetcode.com/problems/median-of-two-sorted-arrays>https://leetcode.com/problems/median-of-two-sorted-arrays</a>
+ * href=https://leetcode.com/problems/median-of-two-sorted-arrays>https://leetcode.com/problems/median-of-two-sorted-arrays</a>.
  *
  * <p>Runtime: O(n + m) - single pass on each array
  *

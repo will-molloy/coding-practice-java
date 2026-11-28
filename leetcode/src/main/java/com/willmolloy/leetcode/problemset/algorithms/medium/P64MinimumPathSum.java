@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 /**
  * <a
- * href=https://leetcode.com/problems/minimum-path-sum>https://leetcode.com/problems/minimum-path-sum</a>
+ * href=https://leetcode.com/problems/minimum-path-sum>https://leetcode.com/problems/minimum-path-sum</a>.
  *
  * <p>Key idea: dynamic programming TODO shortest path algorithm (graph) is faster?
  *
@@ -56,7 +56,7 @@ sealed interface P64MinimumPathSum {
   }
 
   /**
-   * DP (bottom up)
+   * DP (bottom up).
    *
    * <p>Runtime: O(nm)
    *

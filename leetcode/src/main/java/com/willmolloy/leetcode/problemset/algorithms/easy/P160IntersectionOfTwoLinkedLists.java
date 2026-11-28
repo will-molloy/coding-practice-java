@@ -7,7 +7,7 @@ import java.util.Set;
 
 /**
  * <a
- * href=https://leetcode.com/problems/intersection-of-two-linked-lists>https://leetcode.com/problems/intersection-of-two-linked-lists/</a>
+ * href=https://leetcode.com/problems/intersection-of-two-linked-lists>https://leetcode.com/problems/intersection-of-two-linked-lists/</a>.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */

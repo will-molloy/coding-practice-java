@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 
 /**
  * <a
- * href=https://www.hackerrank.com/challenges/detect-html-tags/problem>https://www.hackerrank.com/challenges/detect-html-tags/problem</a>
+ * href=https://www.hackerrank.com/challenges/detect-html-tags/problem>https://www.hackerrank.com/challenges/detect-html-tags/problem</a>.
  *
  * <p>Runtime: O(n)
  *
@@ -28,16 +28,15 @@ final class DetectHtmlTags {
 
   static String extractTags(Stream<String> lines) {
     return lines
-        .flatMap(
-            line -> {
-              Matcher m = HTML_TAG_PATTERN.matcher(line);
-              return IntStream.iterate(0, n -> n + 1)
-                  .takeWhile(n -> m.find())
-                  // need trim in case there is trailing white space
-                  // way around this? problem is 'A lookbehind assertion has to be fixed width'
-                  // i.e. cannot put \s* in the lookbehind ..
-                  .mapToObj(n -> m.group().trim());
-            })
+        .flatMap(line -> {
+          Matcher m = HTML_TAG_PATTERN.matcher(line);
+          return IntStream.iterate(0, n -> n + 1)
+              .takeWhile(n -> m.find())
+              // need trim in case there is trailing white space
+              // way around this? problem is 'A lookbehind assertion has to be fixed width'
+              // i.e. cannot put \s* in the lookbehind ..
+              .mapToObj(n -> m.group().trim());
+        })
         .distinct()
         .sorted()
         .collect(Collectors.joining(";"));

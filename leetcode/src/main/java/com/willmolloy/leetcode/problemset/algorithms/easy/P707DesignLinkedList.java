@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * <a
- * href=https://leetcode.com/problems/design-linked-list>https://leetcode.com/problems/design-linked-list</a>
+ * href=https://leetcode.com/problems/design-linked-list>https://leetcode.com/problems/design-linked-list</a>.
  *
  * <p>Runtime: O(n) get, O(1) addAtHead, O(n) addAtTail, O(n) addAtIndex, O(n) deleteAtIndex
  *

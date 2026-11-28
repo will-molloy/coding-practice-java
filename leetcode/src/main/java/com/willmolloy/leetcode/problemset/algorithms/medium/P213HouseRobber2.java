@@ -5,7 +5,7 @@ import java.util.stream.IntStream;
 
 /**
  * <a
- * href=https://leetcode.com/problems/house-robber-ii>https://leetcode.com/problems/house-robber-ii</a>
+ * href=https://leetcode.com/problems/house-robber-ii>https://leetcode.com/problems/house-robber-ii</a>.
  *
  * <p>Runtime: O(n)
  *

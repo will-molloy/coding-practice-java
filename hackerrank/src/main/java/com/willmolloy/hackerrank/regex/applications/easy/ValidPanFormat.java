@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://www.hackerrank.com/challenges/valid-pan-format/problem>https://www.hackerrank.com/challenges/valid-pan-format/problem</a>
+ * href=https://www.hackerrank.com/challenges/valid-pan-format/problem>https://www.hackerrank.com/challenges/valid-pan-format/problem</a>.
  *
  * <p>Runtime: O(n)
  *
@@ -37,14 +37,13 @@ final class ValidPanFormat {
     reader.readLine(); // ignore (num lines)
     reader
         .lines()
-        .forEach(
-            line -> {
-              if (isValid(line)) {
-                // CHECKSTYLE IGNORE Regexp FOR NEXT 3 LINES
-                System.out.println("YES");
-              } else {
-                System.out.println("NO");
-              }
-            });
+        .forEach(line -> {
+          if (isValid(line)) {
+            // CHECKSTYLE IGNORE Regexp FOR NEXT 3 LINES
+            System.out.println("YES");
+          } else {
+            System.out.println("NO");
+          }
+        });
   }
 }

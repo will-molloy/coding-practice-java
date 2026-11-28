@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.ListNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/remove-duplicates-from-sorted-list>https://leetcode.com/problems/remove-duplicates-from-sorted-list</a>
+ * href=https://leetcode.com/problems/remove-duplicates-from-sorted-list>https://leetcode.com/problems/remove-duplicates-from-sorted-list</a>.
  *
  * <p>Runtime: O(n)
  *

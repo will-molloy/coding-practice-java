@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 
 /**
  * <a
- * href=https://www.hackerrank.com/challenges/find-substring/problem>https://www.hackerrank.com/challenges/find-substring/problem</a>
+ * href=https://www.hackerrank.com/challenges/find-substring/problem>https://www.hackerrank.com/challenges/find-substring/problem</a>.
  *
  * <p>Runtime: O(nq) (n - num sentences, q - num queries)
  *
@@ -32,15 +32,14 @@ final class FindASubWord {
     // words occurring within another word
     Pattern p = Pattern.compile("\\w+" + subWord + "\\w+");
     return sentences.stream()
-        .mapToInt(
-            sentence -> {
-              Matcher m = p.matcher(sentence);
-              int sentenceCount = 0;
-              while (m.find()) {
-                sentenceCount += 1;
-              }
-              return sentenceCount;
-            })
+        .mapToInt(sentence -> {
+          Matcher m = p.matcher(sentence);
+          int sentenceCount = 0;
+          while (m.find()) {
+            sentenceCount += 1;
+          }
+          return sentenceCount;
+        })
         .sum();
   }
 

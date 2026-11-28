@@ -33,10 +33,8 @@ final class MakingAnagrams {
     bCharCounts.entrySet().stream()
         // already processed those in String a
         .filter(not(e -> aCharCounts.containsKey(e.getKey())))
-        .forEach(
-            e ->
-                charCountDifference(aCharCounts, absCharDifferences)
-                    .accept(e.getKey(), e.getValue()));
+        .forEach(e ->
+            charCountDifference(aCharCounts, absCharDifferences).accept(e.getKey(), e.getValue()));
 
     return absCharDifferences.values().stream().mapToInt(Long::intValue).sum();
   }

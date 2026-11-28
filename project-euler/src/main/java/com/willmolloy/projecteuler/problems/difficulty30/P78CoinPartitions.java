@@ -8,7 +8,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 /**
- * <a href=https://projecteuler.net/problem=78>https://projecteuler.net/problem=78</a>
+ * <a href=https://projecteuler.net/problem=78>https://projecteuler.net/problem=78</a>.
  *
  * <p>Runtime: O(n * sqrt(n)) - inner loop generates k proportional to sqrt(n) see: <a
  * href=https://en.wikipedia.org/wiki/Partition_function_(number_theory)#Recurrence_relations>https://en.wikipedia.org/wiki/Partition_function_(number_theory)#Recurrence_relations</a>
@@ -25,7 +25,7 @@ public final class P78CoinPartitions {
   /**
    * p(n) = <a
    * href=https://en.wikipedia.org/wiki/Partition_function_(number_theory)#Recurrence_relations>partition
-   * function</a>
+   * function</a>.
    *
    * <p>Note: Similar to problem 31 (coin sum problem, just with coins 1..n).
    *
@@ -60,44 +60,42 @@ public final class P78CoinPartitions {
 
     // n = 2..inf
     return IntStream.iterate(2, n -> n + 1)
-        .filter(
-            n -> {
-              // sum for k != 0 (i.e. k = 1, -1, 2, -2, 3, -3, 4, -4, ..., inf, -inf)
-              // sum: (-1)^(k + 1) * p(n - k(3k -1) / 2)
-              int pn =
-                  IntStream.iterate(1, k -> k + 1)
-                      .flatMap(k -> IntStream.of(k, -k))
-                      .map(
-                          k -> {
-                            // (-1)^(k + 1) => even k = negative, odd k = positive
-                            int multiplier = k % 2 == 0 ? -1 : 1;
-                            int offset = k * (3 * k - 1) / 2;
-                            int index = n - offset;
-                            if (index < 0) {
-                              // base case: p(n) for n < 0 is zero, no need to continue the infinite
-                              // sum
-                              return 0;
-                            }
-                            return multiplier * pnBuffer.get(index);
-                          })
-                      .takeWhile(partialSum -> partialSum != 0)
-                      .sum();
+        .filter(n -> {
+          // sum for k != 0 (i.e. k = 1, -1, 2, -2, 3, -3, 4, -4, ..., inf, -inf)
+          // sum: (-1)^(k + 1) * p(n - k(3k -1) / 2)
+          int pn =
+              IntStream.iterate(1, k -> k + 1)
+                  .flatMap(k -> IntStream.of(k, -k))
+                  .map(k -> {
+                    // (-1)^(k + 1) => even k = negative, odd k = positive
+                    int multiplier = k % 2 == 0 ? -1 : 1;
+                    int offset = k * (3 * k - 1) / 2;
+                    int index = n - offset;
+                    if (index < 0) {
+                      // base case: p(n) for n < 0 is zero, no need to continue the infinite
+                      // sum
+                      return 0;
+                    }
+                    return multiplier * pnBuffer.get(index);
+                  })
+                  .takeWhile(partialSum -> partialSum != 0)
+                  .sum();
 
-              // store pn mod 1,000,000 to avoid integer overflows
-              // works since we only care about the last 6 digits and are performing addition
-              pn %= 1_000_000;
+          // store pn mod 1,000,000 to avoid integer overflows
+          // works since we only care about the last 6 digits and are performing addition
+          pn %= 1_000_000;
 
-              if (pn == 0) {
-                LOG.info("Found first p(n) divisible by 1,000,000 for n = [{}]", n);
-                return true;
-              }
-              pnBuffer.add(pn);
+          if (pn == 0) {
+            LOG.info("Found first p(n) divisible by 1,000,000 for n = [{}]", n);
+            return true;
+          }
+          pnBuffer.add(pn);
 
-              if (n % 10_000 == 0) {
-                LOG.debug("n [{}]", n);
-              }
-              return false;
-            })
+          if (n % 10_000 == 0) {
+            LOG.debug("n [{}]", n);
+          }
+          return false;
+        })
         .findFirst()
         .getAsInt();
   }

@@ -5,7 +5,7 @@ import java.util.Map;
 
 /**
  * <a
- * href=https://leetcode.com/problems/majority-element>https://leetcode.com/problems/majority-element</a>
+ * href=https://leetcode.com/problems/majority-element>https://leetcode.com/problems/majority-element</a>.
  *
  * <p>Runtime: O(n)
  *

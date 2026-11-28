@@ -5,7 +5,7 @@ import java.util.Deque;
 
 /**
  * <a
- * href=https://leetcode.com/problems/longest-valid-parentheses>https://leetcode.com/problems/longest-valid-parentheses</a>
+ * href=https://leetcode.com/problems/longest-valid-parentheses>https://leetcode.com/problems/longest-valid-parentheses</a>.
  *
  * <p>Runtime: O(n)
  *

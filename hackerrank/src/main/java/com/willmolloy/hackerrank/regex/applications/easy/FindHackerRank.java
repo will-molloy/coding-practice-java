@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://www.hackerrank.com/challenges/find-hackerrank/problem>https://www.hackerrank.com/challenges/find-hackerrank/problem</a>
+ * href=https://www.hackerrank.com/challenges/find-hackerrank/problem>https://www.hackerrank.com/challenges/find-hackerrank/problem</a>.
  *
  * <p>Runtime: O(n)
  *
@@ -61,10 +61,9 @@ final class FindHackerRank {
     reader.readLine(); // ignore (num lines)
     reader
         .lines()
-        .forEach(
-            line -> {
-              // CHECKSTYLE IGNORE Regexp FOR NEXT 1 LINES
-              System.out.println(findHackerRank(line).getDisplay());
-            });
+        .forEach(line -> {
+          // CHECKSTYLE IGNORE Regexp FOR NEXT 1 LINES
+          System.out.println(findHackerRank(line).getDisplay());
+        });
   }
 }

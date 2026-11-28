@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.TreeNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/sum-of-left-leaves>https://leetcode.com/problems/sum-of-left-leaves</a>
+ * href=https://leetcode.com/problems/sum-of-left-leaves>https://leetcode.com/problems/sum-of-left-leaves</a>.
  *
  * <p>Runtime: O(n)
  *

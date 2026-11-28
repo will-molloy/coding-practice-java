@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=50>https://projecteuler.net/problem=50</a>
+ * <a href=https://projecteuler.net/problem=50>https://projecteuler.net/problem=50</a>.
  *
  * <p>Runtime: O(n ^ 2)
  *

@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
  * <a
- * href=https://leetcode.com/problems/defanging-an-ip-address>https://leetcode.com/problems/defanging-an-ip-address</a>
+ * href=https://leetcode.com/problems/defanging-an-ip-address>https://leetcode.com/problems/defanging-an-ip-address</a>.
  *
  * <p>Runtime: O(n)
  *

@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://www.hackerrank.com/challenges/detecting-valid-latitude-and-longitude/problem>https://www.hackerrank.com/challenges/detecting-valid-latitude-and-longitude/problem</a>
+ * href=https://www.hackerrank.com/challenges/detecting-valid-latitude-and-longitude/problem>https://www.hackerrank.com/challenges/detecting-valid-latitude-and-longitude/problem</a>.
  *
  * <p>Runtime: O(n)
  *

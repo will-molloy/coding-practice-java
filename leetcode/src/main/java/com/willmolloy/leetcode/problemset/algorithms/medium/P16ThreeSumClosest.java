@@ -3,7 +3,8 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 import java.util.Arrays;
 
 /**
- * <a href=https://leetcode.com/problems/3sum-closest>https://leetcode.com/problems/3sum-closest</a>
+ * <a
+ * href=https://leetcode.com/problems/3sum-closest>https://leetcode.com/problems/3sum-closest</a>.
  *
  * <p>Runtime: O(n ^ 2)
  *

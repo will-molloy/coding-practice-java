@@ -6,7 +6,7 @@ import java.util.function.Supplier;
 import java.util.stream.LongStream;
 
 /**
- * <a href=https://projecteuler.net/problem=4>https://projecteuler.net/problem=4</a>
+ * <a href=https://projecteuler.net/problem=4>https://projecteuler.net/problem=4</a>.
  *
  * <p>Runtime: O(n ^ 2)
  *

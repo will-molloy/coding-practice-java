@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 /**
  * <a
- * href=https://leetcode.com/problems/trapping-rain-water>https://leetcode.com/problems/trapping-rain-water</a>
+ * href=https://leetcode.com/problems/trapping-rain-water>https://leetcode.com/problems/trapping-rain-water</a>.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */

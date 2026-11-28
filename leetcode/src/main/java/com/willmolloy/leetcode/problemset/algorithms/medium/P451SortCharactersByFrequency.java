@@ -31,12 +31,11 @@ final class P451SortCharactersByFrequency {
     return charFreqs.entrySet().stream()
         .sorted(
             Comparator.comparingInt((Map.Entry<Character, Integer> e) -> e.getValue()).reversed())
-        .map(
-            e -> {
-              char[] chars = new char[e.getValue()];
-              Arrays.fill(chars, e.getKey());
-              return new String(chars);
-            })
+        .map(e -> {
+          char[] chars = new char[e.getValue()];
+          Arrays.fill(chars, e.getKey());
+          return new String(chars);
+        })
         .collect(Collectors.joining());
   }
 }

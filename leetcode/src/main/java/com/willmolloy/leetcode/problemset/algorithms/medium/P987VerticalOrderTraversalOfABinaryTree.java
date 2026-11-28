@@ -36,14 +36,13 @@ final class P987VerticalOrderTraversalOfABinaryTree {
         .sorted(Map.Entry.comparingByKey())
         .map(Map.Entry::getValue)
         // sort inner lists by y val descending -> node val ascending
-        .map(
-            list ->
-                list.stream()
-                    .sorted(
-                        Comparator.comparing((Function<Integer, Integer>) y::get)
-                            .reversed()
-                            .thenComparing(Function.identity()))
-                    .collect(Collectors.toList()))
+        .map(list ->
+            list.stream()
+                .sorted(
+                    Comparator.comparing((Function<Integer, Integer>) y::get)
+                        .reversed()
+                        .thenComparing(Function.identity()))
+                .collect(Collectors.toList()))
         .collect(Collectors.toList());
   }
 

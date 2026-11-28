@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 /**
  * <a
- * href=https://leetcode.com/problems/single-number>https://leetcode.com/problems/single-number</a>
+ * href=https://leetcode.com/problems/single-number>https://leetcode.com/problems/single-number</a>.
  *
  * <p>Runtime: O(n)
  *

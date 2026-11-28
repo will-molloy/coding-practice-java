@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 /**
  * <a
- * href=https://leetcode.com/problems/longest-substring-without-repeating-characters>https://leetcode.com/problems/longest-substring-without-repeating-characters</a>
+ * href=https://leetcode.com/problems/longest-substring-without-repeating-characters>https://leetcode.com/problems/longest-substring-without-repeating-characters</a>.
  *
  * <p>Runtime: O(n) - single pass on s
  *

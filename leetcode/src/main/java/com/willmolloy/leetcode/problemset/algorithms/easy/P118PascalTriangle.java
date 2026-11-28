@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * <a
- * href=https://leetcode.com/problems/pascals-triangle>https://leetcode.com/problems/pascals-triangle</a>
+ * href=https://leetcode.com/problems/pascals-triangle>https://leetcode.com/problems/pascals-triangle</a>.
  *
  * <p>Runtime: O(n<sup>2</sup>)
  *

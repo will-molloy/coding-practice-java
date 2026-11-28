@@ -44,10 +44,8 @@ final class RandomTrialsTest {
   void testGetActualProbabilitiesSkewedDistribution() {
     // rolling 2 dice
     ImmutableMap<Integer, Double> actualProbabilities =
-        RandomTrials.getActualProbabilities(
-            () ->
-                ThreadLocalRandom.current().nextInt(1, 7)
-                    + ThreadLocalRandom.current().nextInt(1, 7));
+        RandomTrials.getActualProbabilities(() ->
+            ThreadLocalRandom.current().nextInt(1, 7) + ThreadLocalRandom.current().nextInt(1, 7));
 
     assertThat(actualProbabilities.values().stream().mapToDouble(Double::doubleValue).sum())
         .isEqualTo(1);

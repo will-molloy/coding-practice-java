@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 
 /**
  * <a
- * href=https://leetcode.com/problems/partition-labels>https://leetcode.com/problems/partition-labels/</a>
+ * href=https://leetcode.com/problems/partition-labels>https://leetcode.com/problems/partition-labels/</a>.
  *
  * @see P56MergeIntervals
  * @see com.willmolloy.leetcode.problemset.algorithms.hard.P57InsertInterval
@@ -25,7 +25,7 @@ sealed interface P763PartitionLabels {
   List<Integer> partitionLabels(String s);
 
   /**
-   * Runtime: O(n) (constant number of characters/ranges)
+   * Runtime: O(n) (constant number of characters/ranges).
    *
    * <p>Extra memory: O(1) (constant number of characters/ranges)
    *
@@ -80,7 +80,7 @@ sealed interface P763PartitionLabels {
   }
 
   /**
-   * Runtime: O(n)
+   * Runtime: O(n).
    *
    * <p>Extra memory: O(1) (constant number of characters)
    *

@@ -5,7 +5,7 @@ import static com.google.common.base.Preconditions.checkArgument;
 import com.willmolloy.projecteuler.common.Maths;
 
 /**
- * <a href=https://projecteuler.net/problem=10>https://projecteuler.net/problem=10</a>
+ * <a href=https://projecteuler.net/problem=10>https://projecteuler.net/problem=10</a>.
  *
  * <p>Runtime: O(n log(log(n)))
  *

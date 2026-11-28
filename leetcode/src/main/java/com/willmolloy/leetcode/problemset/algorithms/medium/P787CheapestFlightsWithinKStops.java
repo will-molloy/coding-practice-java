@@ -11,7 +11,7 @@ import java.util.Set;
 
 /**
  * <a
- * href=https://leetcode.com/problems/cheapest-flights-within-k-stops>https://leetcode.com/problems/cheapest-flights-within-k-stops/</a>
+ * href=https://leetcode.com/problems/cheapest-flights-within-k-stops>https://leetcode.com/problems/cheapest-flights-within-k-stops/</a>.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
@@ -20,7 +20,7 @@ sealed interface P787CheapestFlightsWithinKStops {
   int findCheapestPrice(int n, int[][] flights, int src, int dst, int k);
 
   /**
-   * Runtime: O(n + flights)
+   * Runtime: O(n + flights).
    *
    * <p>Extra space: O(n + flights)
    *
@@ -71,7 +71,7 @@ sealed interface P787CheapestFlightsWithinKStops {
   }
 
   /**
-   * Runtime: O(n * log(n) + flights)
+   * Runtime: O(n * log(n) + flights).
    *
    * <p>Extra space: O(n + flights)
    *

@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
  * <a
- * href=https://leetcode.com/problems/buddy-strings>https://leetcode.com/problems/buddy-strings/</a>
+ * href=https://leetcode.com/problems/buddy-strings>https://leetcode.com/problems/buddy-strings/</a>.
  *
  * <p>Runtime: O(n)
  *

@@ -4,7 +4,7 @@ import java.util.concurrent.CountDownLatch;
 
 /**
  * <a
- * href=https://leetcode.com/problems/print-in-order>https://leetcode.com/problems/print-in-order</a>
+ * href=https://leetcode.com/problems/print-in-order>https://leetcode.com/problems/print-in-order</a>.
  *
  * <p>Runtime: O(1)
  *

@@ -8,7 +8,7 @@ import java.util.Set;
 
 /**
  * <a
- * href=https://leetcode.com/problems/longest-duplicate-substring>https://leetcode.com/problems/longest-duplicate-substring/</a>
+ * href=https://leetcode.com/problems/longest-duplicate-substring>https://leetcode.com/problems/longest-duplicate-substring/</a>.
  *
  * @see com.willmolloy.leetcode.problemset.algorithms.medium.P187RepeatedDnaSequences
  * @see com.willmolloy.leetcode.problemset.algorithms.medium.P275HIndex2
@@ -19,7 +19,7 @@ sealed interface P1044LongestDuplicateSubstring {
   String longestDupSubstring(String s);
 
   /**
-   * Runtime: O(n<sup>3</sup>) ({@link String#substring} is O(n))
+   * Runtime: O(n<sup>3</sup>) ({@link String#substring} is O(n)).
    *
    * <p>Extra space: O(n<sup>2</sup>)
    *
@@ -51,7 +51,7 @@ sealed interface P1044LongestDuplicateSubstring {
   }
 
   /**
-   * Runtime: O(n<sup>2</sup> * log(n))
+   * Runtime: O(n<sup>2</sup> * log(n)).
    *
    * <p>Extra space: O(n)
    *
@@ -99,7 +99,7 @@ sealed interface P1044LongestDuplicateSubstring {
   }
 
   /**
-   * Runtime: O(n * log(n))
+   * Runtime: O(n * log(n)).
    *
    * <p>Extra space: O(n)
    *

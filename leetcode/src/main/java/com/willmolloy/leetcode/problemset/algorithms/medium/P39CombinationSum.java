@@ -8,7 +8,7 @@ import java.util.Set;
 
 /**
  * <a
- * href=https://leetcode.com/problems/combination-sum>https://leetcode.com/problems/combination-sum</a>
+ * href=https://leetcode.com/problems/combination-sum>https://leetcode.com/problems/combination-sum</a>.
  *
  * @see P40CombinationSum2
  * @see P216CombinationSum3

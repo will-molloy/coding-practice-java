@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=52>https://projecteuler.net/problem=52</a>
+ * <a href=https://projecteuler.net/problem=52>https://projecteuler.net/problem=52</a>.
  *
  * <p>Runtime: none - search is linear but can't predict when 'multiple family' of size will be
  * found
@@ -22,12 +22,11 @@ public final class P52PermutedMultiples {
     Preconditions.checkArgument(multipleFamilySize > 1 && multipleFamilySize <= 6);
 
     return IntStream.iterate(1, x -> x + 1)
-        .filter(
-            x -> {
-              int[] xDigits = getDigits(x);
-              return IntStream.rangeClosed(2, multipleFamilySize)
-                  .allMatch(multiple -> Arrays.equals(xDigits, getDigits(x * multiple)));
-            })
+        .filter(x -> {
+          int[] xDigits = getDigits(x);
+          return IntStream.rangeClosed(2, multipleFamilySize)
+              .allMatch(multiple -> Arrays.equals(xDigits, getDigits(x * multiple)));
+        })
         .findFirst()
         .orElseThrow();
   }

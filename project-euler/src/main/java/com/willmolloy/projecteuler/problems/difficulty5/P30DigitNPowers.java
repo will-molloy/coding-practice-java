@@ -8,7 +8,7 @@ import java.util.Optional;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=30>https://projecteuler.net/problem=30</a>
+ * <a href=https://projecteuler.net/problem=30>https://projecteuler.net/problem=30</a>.
  *
  * <p>Runtime: O(n ^ 9) ??? potentially, but many short circuits
  *
@@ -41,10 +41,9 @@ final class P30DigitNPowers {
     // I.e. recursively generate nested loops (numDigits deep)
     List<String> nextSequence =
         digitsSequence.stream()
-            .flatMap(
-                a ->
-                    IntStream.rangeClosed(Character.getNumericValue(a.charAt(a.length() - 1)), 9)
-                        .mapToObj(n -> a + n))
+            .flatMap(a ->
+                IntStream.rangeClosed(Character.getNumericValue(a.charAt(a.length() - 1)), 9)
+                    .mapToObj(n -> a + n))
             .toList();
 
     long validSumsSum =

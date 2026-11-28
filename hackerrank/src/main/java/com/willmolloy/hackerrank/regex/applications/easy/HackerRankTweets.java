@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://www.hackerrank.com/challenges/hackerrank-tweets/problem>https://www.hackerrank.com/challenges/hackerrank-tweets/problem</a>
+ * href=https://www.hackerrank.com/challenges/hackerrank-tweets/problem>https://www.hackerrank.com/challenges/hackerrank-tweets/problem</a>.
  *
  * <p>Runtime: O(n)
  *
@@ -32,11 +32,10 @@ final class HackerRankTweets {
     long count =
         reader
             .lines()
-            .mapToInt(
-                line -> {
-                  Matcher m = PATTERN.matcher(line);
-                  return m.find() ? 1 : 0;
-                })
+            .mapToInt(line -> {
+              Matcher m = PATTERN.matcher(line);
+              return m.find() ? 1 : 0;
+            })
             .sum();
     // CHECKSTYLE IGNORE Regexp FOR NEXT 1 LINES
     System.out.println(count);

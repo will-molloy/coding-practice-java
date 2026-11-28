@@ -31,12 +31,11 @@ final class P1117BuildingH2OTest {
         (UncheckedRunnable)
             () ->
                 requireNonNull(object)
-                    .hydrogen(
-                        () -> {
-                          synchronized (object) {
-                            s += "H";
-                          }
-                        }),
+                    .hydrogen(() -> {
+                      synchronized (object) {
+                        s += "H";
+                      }
+                    }),
         "hydrogen");
   }
 
@@ -45,12 +44,11 @@ final class P1117BuildingH2OTest {
         (UncheckedRunnable)
             () ->
                 requireNonNull(object)
-                    .oxygen(
-                        () -> {
-                          synchronized (object) {
-                            s += "O";
-                          }
-                        }),
+                    .oxygen(() -> {
+                      synchronized (object) {
+                        s += "O";
+                      }
+                    }),
         "oxygen");
   }
 

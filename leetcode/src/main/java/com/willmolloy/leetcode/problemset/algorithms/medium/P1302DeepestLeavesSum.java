@@ -8,7 +8,7 @@ import java.util.stream.Stream;
 
 /**
  * <a
- * href=https://leetcode.com/problems/deepest-leaves-sum>https://leetcode.com/problems/deepest-leaves-sum</a>
+ * href=https://leetcode.com/problems/deepest-leaves-sum>https://leetcode.com/problems/deepest-leaves-sum</a>.
  *
  * <p>Runtime: O(n)
  *

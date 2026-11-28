@@ -8,7 +8,7 @@ import java.util.List;
 
 /**
  * <a
- * href=https://leetcode.com/problems/binary-tree-level-order-traversal>https://leetcode.com/problems/binary-tree-level-order-traversal</a>
+ * href=https://leetcode.com/problems/binary-tree-level-order-traversal>https://leetcode.com/problems/binary-tree-level-order-traversal</a>.
  *
  * @see P103BinaryTreeZigzagLevelOrderTraversal
  * @see com.willmolloy.leetcode.problemset.algorithms.easy.P107BinaryTreeLevelOrderTraversal2

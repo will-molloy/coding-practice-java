@@ -5,7 +5,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 
 /**
- * <a href=https://projecteuler.net/problem=19>https://projecteuler.net/problem=19</a>
+ * <a href=https://projecteuler.net/problem=19>https://projecteuler.net/problem=19</a>.
  *
  * <p>Runtime: O(n)
  *

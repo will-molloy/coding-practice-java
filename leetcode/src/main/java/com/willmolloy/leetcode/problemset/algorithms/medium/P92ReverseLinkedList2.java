@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.ListNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/reverse-linked-list-ii>https://leetcode.com/problems/reverse-linked-list-ii</a>
+ * href=https://leetcode.com/problems/reverse-linked-list-ii>https://leetcode.com/problems/reverse-linked-list-ii</a>.
  *
  * <p>Runtime: O(n)
  *

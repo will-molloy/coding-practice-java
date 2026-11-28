@@ -1,7 +1,7 @@
 package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 /**
- * <a href=https://leetcode.com/problems/stone-game>https://leetcode.com/problems/stone-game</a>
+ * <a href=https://leetcode.com/problems/stone-game>https://leetcode.com/problems/stone-game</a>.
  *
  * <p>Runtime: O(1)
  *

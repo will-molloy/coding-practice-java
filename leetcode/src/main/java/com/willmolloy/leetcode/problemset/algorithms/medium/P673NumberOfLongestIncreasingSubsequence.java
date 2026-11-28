@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 /**
  * <a
- * href=https://leetcode.com/problems/number-of-longest-increasing-subsequence>https://leetcode.com/problems/number-of-longest-increasing-subsequence</a>
+ * href=https://leetcode.com/problems/number-of-longest-increasing-subsequence>https://leetcode.com/problems/number-of-longest-increasing-subsequence</a>.
  *
  * @see P300LongestIncreasingSubsequence
  * @author <a href=https://willmolloy.com>Will Molloy</a>

@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.ListNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/swap-nodes-in-pairs>https://leetcode.com/problems/swap-nodes-in-pairs</a>
+ * href=https://leetcode.com/problems/swap-nodes-in-pairs>https://leetcode.com/problems/swap-nodes-in-pairs</a>.
  *
  * <p>Runtime: O(n)
  *

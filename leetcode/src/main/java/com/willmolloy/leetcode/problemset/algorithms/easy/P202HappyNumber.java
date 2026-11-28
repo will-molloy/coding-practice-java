@@ -1,7 +1,8 @@
 package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
- * <a href=https://leetcode.com/problems/happy-number>https://leetcode.com/problems/happy-number</a>
+ * <a
+ * href=https://leetcode.com/problems/happy-number>https://leetcode.com/problems/happy-number</a>.
  *
  * <p>Runtime: O(n)
  *

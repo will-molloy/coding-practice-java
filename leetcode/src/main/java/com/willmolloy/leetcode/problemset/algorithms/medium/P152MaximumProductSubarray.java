@@ -4,7 +4,7 @@ import java.util.stream.IntStream;
 
 /**
  * <a
- * href=https://leetcode.com/problems/maximum-product-subarray>https://leetcode.com/problems/maximum-product-subarray</a>
+ * href=https://leetcode.com/problems/maximum-product-subarray>https://leetcode.com/problems/maximum-product-subarray</a>.
  *
  * <p>Key idea: math knowledge (in particular, products)
  *

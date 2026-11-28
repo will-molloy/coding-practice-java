@@ -27,12 +27,10 @@ final class P23NonAbundantSums {
             .collect(ImmutableSet.toImmutableSet());
     Set<Integer> sumOfTwoAbundant =
         abundantNumbers.stream()
-            .flatMap(
-                a ->
-                    abundantNumbers.stream()
-                        .map(b -> a + b)
-                        .filter(
-                            i -> i <= limit)) // filter before set difference provides some speed up
+            .flatMap(a ->
+                abundantNumbers.stream()
+                    .map(b -> a + b)
+                    .filter(i -> i <= limit)) // filter before set difference provides some speed up
             .collect(ImmutableSet.toImmutableSet());
 
     return Sets.difference(range, sumOfTwoAbundant).stream().mapToInt(Integer::intValue).sum();

@@ -6,7 +6,7 @@ import java.util.stream.Collectors;
 
 /**
  * <a
- * href=https://leetcode.com/problems/longest-consecutive-sequence>https://leetcode.com/problems/longest-consecutive-sequence</a>
+ * href=https://leetcode.com/problems/longest-consecutive-sequence>https://leetcode.com/problems/longest-consecutive-sequence</a>.
  *
  * <p>Runtime: O(n)
  *

@@ -8,7 +8,7 @@ import java.util.stream.Stream;
 
 /**
  * <a
- * href=https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree>https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree</a>
+ * href=https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree>https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree</a>.
  *
  * <p>Runtime: O(n)
  *

@@ -5,7 +5,7 @@ import static java.lang.Math.max;
 import java.util.Arrays;
 
 /**
- * <a href=https://leetcode.com/problems/candy>https://leetcode.com/problems/candy</a>
+ * <a href=https://leetcode.com/problems/candy>https://leetcode.com/problems/candy</a>.
  *
  * <p>Runtime: O(2n) - two passes, left to right and right to left
  *

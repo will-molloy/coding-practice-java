@@ -5,7 +5,7 @@ import static com.willmolloy.projecteuler.common.Maths.factorial;
 import java.math.BigInteger;
 
 /**
- * <a href=https://projecteuler.net/problem=15>https://projecteuler.net/problem=15</a>
+ * <a href=https://projecteuler.net/problem=15>https://projecteuler.net/problem=15</a>.
  *
  * <p>Runtime: O((n + m) * n * m)
  *

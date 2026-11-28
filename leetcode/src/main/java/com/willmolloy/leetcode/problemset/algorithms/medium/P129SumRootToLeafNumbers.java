@@ -9,7 +9,7 @@ import java.util.Queue;
 
 /**
  * <a
- * href=https://leetcode.com/problems/sum-root-to-leaf-numbers>https://leetcode.com/problems/sum-root-to-leaf-numbers/</a>
+ * href=https://leetcode.com/problems/sum-root-to-leaf-numbers>https://leetcode.com/problems/sum-root-to-leaf-numbers/</a>.
  *
  * @see com.willmolloy.leetcode.problemset.algorithms.hard.P126WordLadder2
  * @see com.willmolloy.leetcode.problemset.algorithms.easy.P1022SumOfRootToLeafBinaryNumbers

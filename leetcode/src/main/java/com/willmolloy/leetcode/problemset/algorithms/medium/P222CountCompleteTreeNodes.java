@@ -5,7 +5,7 @@ import java.util.function.UnaryOperator;
 
 /**
  * <a
- * href=https://leetcode.com/problems/count-complete-tree-nodes>https://leetcode.com/problems/count-complete-tree-nodes</a>
+ * href=https://leetcode.com/problems/count-complete-tree-nodes>https://leetcode.com/problems/count-complete-tree-nodes</a>.
  *
  * <p>Runtime: O((log(n))<sup>2</sup>)
  *

@@ -6,7 +6,7 @@ import static com.google.common.primitives.Ints.join;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=49>https://projecteuler.net/problem=49</a>
+ * <a href=https://projecteuler.net/problem=49>https://projecteuler.net/problem=49</a>.
  *
  * <p>Runtime: O(n)
  *
@@ -21,22 +21,21 @@ final class P49PrimePermutations {
   static String nInSequenceWithPrimePermutationProperty(int n) {
     // search 4 digit numbers
     return IntStream.rangeClosed(1000, 9999 - INCREASING_VALUE * 2)
-        .filter(
-            a -> {
-              // verify all 3 values are prime
-              if (!isPrime(a)) {
-                return false;
-              }
-              int b = a + INCREASING_VALUE;
-              int c = a + INCREASING_VALUE * 2;
-              if (!isPrime(b) || !isPrime(c)) {
-                return false;
-              }
+        .filter(a -> {
+          // verify all 3 values are prime
+          if (!isPrime(a)) {
+            return false;
+          }
+          int b = a + INCREASING_VALUE;
+          int c = a + INCREASING_VALUE * 2;
+          if (!isPrime(b) || !isPrime(c)) {
+            return false;
+          }
 
-              // verify all 3 values are permutations of each other
-              String sortedDigitsA = sortDigits(a);
-              return sortedDigitsA.equals(sortDigits(b)) && sortedDigitsA.equals(sortDigits(c));
-            })
+          // verify all 3 values are permutations of each other
+          String sortedDigitsA = sortDigits(a);
+          return sortedDigitsA.equals(sortDigits(b)) && sortedDigitsA.equals(sortDigits(c));
+        })
         // take n'th element in stream
         .limit(n)
         .skip(n - 1)

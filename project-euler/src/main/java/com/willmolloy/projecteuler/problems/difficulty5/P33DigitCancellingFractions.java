@@ -8,7 +8,7 @@ import java.util.stream.IntStream;
 import org.apache.commons.lang3.tuple.Pair;
 
 /**
- * <a href=https://projecteuler.net/problem=33>https://projecteuler.net/problem=33</a>
+ * <a href=https://projecteuler.net/problem=33>https://projecteuler.net/problem=33</a>.
  *
  * <p>Runtime: doesn't scale, no input
  *
@@ -34,13 +34,12 @@ final class P33DigitCancellingFractions {
         nonTrivialRange
             .get()
             .boxed()
-            .flatMap(
-                numerator ->
-                    nonTrivialRange
-                        .get()
-                        // ensure < 1
-                        .filter(denominator -> numerator < denominator)
-                        .mapToObj(denominator -> Pair.of(numerator, denominator)))
+            .flatMap(numerator ->
+                nonTrivialRange
+                    .get()
+                    // ensure < 1
+                    .filter(denominator -> numerator < denominator)
+                    .mapToObj(denominator -> Pair.of(numerator, denominator)))
             .toList();
 
     // find the 4 digit cancelling fractions
@@ -62,16 +61,14 @@ final class P33DigitCancellingFractions {
         // only loop digits which both strings contain
         .filter(digit -> numerator.contains(digit) && denominator.contains(digit))
         // test if any digit cancellation also results in the same fraction value
-        .anyMatch(
-            digit -> {
-              String numeratorWithoutDigit = numerator.replaceAll(digit, "");
-              String denominatorWithoutDigit = denominator.replaceAll(digit, "");
-              double candidateFractionValue =
-                  Double.parseDouble(numeratorWithoutDigit)
-                      / Integer.parseInt(denominatorWithoutDigit);
-              return Range.closed(actualFractionValue - 0.0000001d, actualFractionValue + 0.0000001)
-                  .contains(candidateFractionValue);
-            });
+        .anyMatch(digit -> {
+          String numeratorWithoutDigit = numerator.replaceAll(digit, "");
+          String denominatorWithoutDigit = denominator.replaceAll(digit, "");
+          double candidateFractionValue =
+              Double.parseDouble(numeratorWithoutDigit) / Integer.parseInt(denominatorWithoutDigit);
+          return Range.closed(actualFractionValue - 0.0000001d, actualFractionValue + 0.0000001)
+              .contains(candidateFractionValue);
+        });
   }
 
   private static int denominatorOfReducedFractionProduct(List<Pair<Integer, Integer>> fractions) {

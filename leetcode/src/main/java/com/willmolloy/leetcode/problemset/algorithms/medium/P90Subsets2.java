@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * <a href=https://leetcode.com/problems/subsets-ii>https://leetcode.com/problems/subsets-ii</a>
+ * <a href=https://leetcode.com/problems/subsets-ii>https://leetcode.com/problems/subsets-ii</a>.
  *
  * <p>Runtime: O(2<sup>n</sup>)
  *

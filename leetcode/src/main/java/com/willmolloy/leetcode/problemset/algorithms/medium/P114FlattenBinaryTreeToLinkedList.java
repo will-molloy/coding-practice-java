@@ -6,7 +6,7 @@ import java.util.Deque;
 
 /**
  * <a
- * href=https://leetcode.com/problems/flatten-binary-tree-to-linked-list>https://leetcode.com/problems/flatten-binary-tree-to-linked-list</a>
+ * href=https://leetcode.com/problems/flatten-binary-tree-to-linked-list>https://leetcode.com/problems/flatten-binary-tree-to-linked-list</a>.
  *
  * <p>Runtime: O(n)
  *

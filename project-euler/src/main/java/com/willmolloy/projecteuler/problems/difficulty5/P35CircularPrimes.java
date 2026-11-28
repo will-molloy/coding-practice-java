@@ -6,7 +6,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=35>https://projecteuler.net/problem=35</a>
+ * <a href=https://projecteuler.net/problem=35>https://projecteuler.net/problem=35</a>.
  *
  * <p>Runtime: O(n)
  *
@@ -30,20 +30,19 @@ final class P35CircularPrimes {
     // num rotations is num digits in n
     int[] digits = String.valueOf(n).chars().map(Character::getNumericValue).toArray();
     return IntStream.range(1, digits.length)
-        .allMatch(
-            rotateBy -> {
-              // rotate left
-              int[] rotatedDigits = new int[digits.length];
-              for (int j = 0; j < digits.length; j++) {
-                rotatedDigits[j] = digits[(j + rotateBy) % digits.length];
-              }
-              // 'glue' together and test primality
-              int rotation =
-                  Integer.parseInt(
-                      Arrays.stream(rotatedDigits)
-                          .mapToObj(String::valueOf)
-                          .collect(Collectors.joining()));
-              return IntMath.isPrime(rotation);
-            });
+        .allMatch(rotateBy -> {
+          // rotate left
+          int[] rotatedDigits = new int[digits.length];
+          for (int j = 0; j < digits.length; j++) {
+            rotatedDigits[j] = digits[(j + rotateBy) % digits.length];
+          }
+          // 'glue' together and test primality
+          int rotation =
+              Integer.parseInt(
+                  Arrays.stream(rotatedDigits)
+                      .mapToObj(String::valueOf)
+                      .collect(Collectors.joining()));
+          return IntMath.isPrime(rotation);
+        });
   }
 }

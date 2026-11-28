@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://leetcode.com/problems/restore-ip-addresses>https://leetcode.com/problems/restore-ip-addresses</a>
+ * href=https://leetcode.com/problems/restore-ip-addresses>https://leetcode.com/problems/restore-ip-addresses</a>.
  *
  * <p>Runtime: O(1) input doesn't grow
  *

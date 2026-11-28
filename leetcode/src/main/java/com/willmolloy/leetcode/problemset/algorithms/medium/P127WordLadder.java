@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 
 /**
- * <a href=https://leetcode.com/problems/word-ladder>https://leetcode.com/problems/word-ladder</a>
+ * <a href=https://leetcode.com/problems/word-ladder>https://leetcode.com/problems/word-ladder</a>.
  *
  * <p>Runtime: O(n * n * m) (worst case process all words, branch algorithm used is O(n * m))
  *

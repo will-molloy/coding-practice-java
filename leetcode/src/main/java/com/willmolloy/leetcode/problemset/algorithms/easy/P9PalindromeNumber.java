@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
  * <a
- * href=https://leetcode.com/problems/palindrome-number>https://leetcode.com/problems/palindrome-number</a>
+ * href=https://leetcode.com/problems/palindrome-number>https://leetcode.com/problems/palindrome-number</a>.
  *
  * <p>Runtime: O(n)
  *

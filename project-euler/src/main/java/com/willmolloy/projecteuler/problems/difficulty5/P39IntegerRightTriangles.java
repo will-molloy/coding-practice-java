@@ -4,7 +4,7 @@ import java.util.Comparator;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=39>https://projecteuler.net/problem=39</a>
+ * <a href=https://projecteuler.net/problem=39>https://projecteuler.net/problem=39</a>.
  *
  * <p>Runtime: O(n ^ 3)
  *
@@ -26,15 +26,13 @@ final class P39IntegerRightTriangles {
   static int numberOfSolutions(int perimeter) {
     return (int)
         IntStream.rangeClosed(1, perimeter - 2)
-            .mapToLong(
-                a ->
-                    IntStream.range(a + 1, perimeter - a)
-                        .filter(
-                            b -> {
-                              int c = perimeter - a - b;
-                              return a * a + b * b == c * c;
-                            })
-                        .count())
+            .mapToLong(a ->
+                IntStream.range(a + 1, perimeter - a)
+                    .filter(b -> {
+                      int c = perimeter - a - b;
+                      return a * a + b * b == c * c;
+                    })
+                    .count())
             .sum();
   }
 }

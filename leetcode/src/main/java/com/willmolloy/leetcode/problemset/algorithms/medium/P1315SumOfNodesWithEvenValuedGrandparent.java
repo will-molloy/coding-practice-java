@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.TreeNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/sum-of-nodes-with-even-valued-grandparent>https://leetcode.com/problems/sum-of-nodes-with-even-valued-grandparent</a>
+ * href=https://leetcode.com/problems/sum-of-nodes-with-even-valued-grandparent>https://leetcode.com/problems/sum-of-nodes-with-even-valued-grandparent</a>.
  *
  * <p>Runtime: O(n)
  *

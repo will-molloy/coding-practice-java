@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 /**
  * <a
- * href=https://leetcode.com/problems/next-permutation>https://leetcode.com/problems/next-permutation</a>
+ * href=https://leetcode.com/problems/next-permutation>https://leetcode.com/problems/next-permutation</a>.
  *
  * <p>Runtime: O(n), with O(1) extra memory
  *

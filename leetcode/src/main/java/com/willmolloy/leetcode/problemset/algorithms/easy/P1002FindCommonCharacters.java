@@ -76,11 +76,10 @@ sealed interface P1002FindCommonCharacters {
       }
       return Arrays.stream(a)
           // count chars in every string
-          .map(
-              s ->
-                  s.chars()
-                      .mapToObj(c -> (char) c)
-                      .collect(Collectors.groupingBy(Function.identity(), Collectors.counting())))
+          .map(s ->
+              s.chars()
+                  .mapToObj(c -> (char) c)
+                  .collect(Collectors.groupingBy(Function.identity(), Collectors.counting())))
           // compute the minimum count for each char
           .reduce(
               identityFreqs,

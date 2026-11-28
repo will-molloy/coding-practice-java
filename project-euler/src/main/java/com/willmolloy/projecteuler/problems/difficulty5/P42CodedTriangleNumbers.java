@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Locale;
 
 /**
- * <a href=https://projecteuler.net/problem=42>https://projecteuler.net/problem=42</a>
+ * <a href=https://projecteuler.net/problem=42>https://projecteuler.net/problem=42</a>.
  *
  * <p>Runtime: O(n)
  *

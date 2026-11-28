@@ -6,7 +6,7 @@ import java.util.Queue;
 
 /**
  * <a
- * href=https://leetcode.com/problems/maximum-width-of-binary-tree>https://leetcode.com/problems/maximum-width-of-binary-tree</a>
+ * href=https://leetcode.com/problems/maximum-width-of-binary-tree>https://leetcode.com/problems/maximum-width-of-binary-tree</a>.
  *
  * <p>Runtime: O(n)
  *

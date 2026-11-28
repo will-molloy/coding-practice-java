@@ -33,12 +33,11 @@ final class P11LargestProductInAGrid {
 
   private long leftOrRight(List<List<Long>> grid, int numAdjacent) {
     return grid.stream()
-        .mapToLong(
-            row ->
-                Collections.sliding(row, numAdjacent).stream()
-                    .mapToLong(Maths::product)
-                    .max()
-                    .orElse(0))
+        .mapToLong(row ->
+            Collections.sliding(row, numAdjacent).stream()
+                .mapToLong(Maths::product)
+                .max()
+                .orElse(0))
         .max()
         .orElse(0);
   }

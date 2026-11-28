@@ -11,7 +11,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 /**
- * <a href=https://projecteuler.net/problem=51>https://projecteuler.net/problem=51</a>
+ * <a href=https://projecteuler.net/problem=51>https://projecteuler.net/problem=51</a>.
  *
  * <p>Runtime: none - the search is linear (through the integers), but unknown when prime families
  * will be encountered
@@ -34,46 +34,45 @@ public final class P51PrimeDigitReplacements {
         // try all templates of 'n'
         .mapToObj(n -> templates(String.valueOf(n)))
         .flatMap(List::stream)
-        .map(
-            template -> {
-              // if replacing the first digit, cannot substitute with a '0'
-              int start = template.startsWith("x") ? 1 : 0;
+        .map(template -> {
+          // if replacing the first digit, cannot substitute with a '0'
+          int start = template.startsWith("x") ? 1 : 0;
 
-              int primesFound = 0;
-              int firstPrime = -1;
+          int primesFound = 0;
+          int firstPrime = -1;
 
-              // substitute 'x' with each digit, counting the primes, until prime family of given
-              // size is found
-              for (int digit = start; digit <= 9; digit++) {
-                int value = Integer.parseInt(template.replaceAll("x", String.valueOf(digit)));
-                if (IntMath.isPrime(value)) {
-                  primesFound += 1;
-                  if (firstPrime == -1) {
-                    // keep track of first prime in the family (in case it isn't 'n', 'n' could be a
-                    // composite)
-                    firstPrime = value;
-                  }
-                  if (primesFound == primeFamilySize) {
-                    // leave once desired prime family size is found
-                    // (technically could be a smaller prime from another template of 'n')
-                    LOG.info(
-                        "Found smallest prime [{}] of family size [{}] using template [{}]",
-                        firstPrime,
-                        primeFamilySize,
-                        template);
-                    return OptionalInt.of(firstPrime);
-                  }
-                }
-                // (optimisation), if not enough digits to try form primes with, move on to next
-                // template early
-                int remainingDigits = 10 - start - digit;
-                int remainingPrimes = primeFamilySize - primesFound;
-                if (remainingDigits < remainingPrimes) {
-                  break;
-                }
+          // substitute 'x' with each digit, counting the primes, until prime family of given
+          // size is found
+          for (int digit = start; digit <= 9; digit++) {
+            int value = Integer.parseInt(template.replaceAll("x", String.valueOf(digit)));
+            if (IntMath.isPrime(value)) {
+              primesFound += 1;
+              if (firstPrime == -1) {
+                // keep track of first prime in the family (in case it isn't 'n', 'n' could be a
+                // composite)
+                firstPrime = value;
               }
-              return OptionalInt.empty();
-            })
+              if (primesFound == primeFamilySize) {
+                // leave once desired prime family size is found
+                // (technically could be a smaller prime from another template of 'n')
+                LOG.info(
+                    "Found smallest prime [{}] of family size [{}] using template [{}]",
+                    firstPrime,
+                    primeFamilySize,
+                    template);
+                return OptionalInt.of(firstPrime);
+              }
+            }
+            // (optimisation), if not enough digits to try form primes with, move on to next
+            // template early
+            int remainingDigits = 10 - start - digit;
+            int remainingPrimes = primeFamilySize - primesFound;
+            if (remainingDigits < remainingPrimes) {
+              break;
+            }
+          }
+          return OptionalInt.empty();
+        })
         .filter(OptionalInt::isPresent)
         .map(OptionalInt::getAsInt)
         .findFirst()

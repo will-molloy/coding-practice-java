@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.ListNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/add-two-numbers>https://leetcode.com/problems/add-two-numbers</a>
+ * href=https://leetcode.com/problems/add-two-numbers>https://leetcode.com/problems/add-two-numbers</a>.
  *
  * <p>Runtime: O(n + m) - single pass on each list
  *

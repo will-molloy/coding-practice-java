@@ -4,7 +4,7 @@ import com.google.common.base.Preconditions;
 import com.google.common.math.LongMath;
 
 /**
- * <a href=https://projecteuler.net/problem=7>https://projecteuler.net/problem=7</a>
+ * <a href=https://projecteuler.net/problem=7>https://projecteuler.net/problem=7</a>.
  *
  * <p>Runtime: O(n)
  *

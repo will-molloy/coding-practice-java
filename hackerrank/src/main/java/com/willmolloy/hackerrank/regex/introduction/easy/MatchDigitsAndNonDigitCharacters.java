@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://www.hackerrank.com/challenges/matching-digits-non-digit-character/problem>https://www.hackerrank.com/challenges/matching-digits-non-digit-character/problem</a>
+ * href=https://www.hackerrank.com/challenges/matching-digits-non-digit-character/problem>https://www.hackerrank.com/challenges/matching-digits-non-digit-character/problem</a>.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */

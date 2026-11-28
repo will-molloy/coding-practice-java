@@ -5,7 +5,7 @@ import java.util.OptionalLong;
 import java.util.stream.LongStream;
 
 /**
- * <a href=https://projecteuler.net/problem=12>https://projecteuler.net/problem=12</a>
+ * <a href=https://projecteuler.net/problem=12>https://projecteuler.net/problem=12</a>.
  *
  * <p>Runtime: O(n * sqrt(n))
  *

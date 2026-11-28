@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.TreeNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/balanced-binary-tree>https://leetcode.com/problems/balanced-binary-tree</a>
+ * href=https://leetcode.com/problems/balanced-binary-tree>https://leetcode.com/problems/balanced-binary-tree</a>.
  *
  * <p>Runtime: O(n)
  *

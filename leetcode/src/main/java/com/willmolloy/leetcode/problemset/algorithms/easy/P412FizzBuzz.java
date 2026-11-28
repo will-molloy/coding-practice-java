@@ -19,20 +19,19 @@ final class P412FizzBuzz {
 
   public List<String> fizzBuzz(int n) {
     return IntStream.rangeClosed(1, n)
-        .mapToObj(
-            i -> {
-              String s = "";
-              if (i % 3 == 0) {
-                s += "Fizz";
-              }
-              if (i % 5 == 0) {
-                s += "Buzz";
-              }
-              if (s.isEmpty()) {
-                s += i;
-              }
-              return s;
-            })
+        .mapToObj(i -> {
+          String s = "";
+          if (i % 3 == 0) {
+            s += "Fizz";
+          }
+          if (i % 5 == 0) {
+            s += "Buzz";
+          }
+          if (s.isEmpty()) {
+            s += i;
+          }
+          return s;
+        })
         .collect(Collectors.toList());
   }
 }

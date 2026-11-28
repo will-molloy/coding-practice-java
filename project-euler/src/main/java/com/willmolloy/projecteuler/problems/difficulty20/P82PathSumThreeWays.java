@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 import org.apache.commons.lang3.tuple.Pair;
 
 /**
- * <a href=https://projecteuler.net/problem=82>https://projecteuler.net/problem=82</a>
+ * <a href=https://projecteuler.net/problem=82>https://projecteuler.net/problem=82</a>.
  *
  * <p>Runtime: TODO
  *
@@ -63,22 +63,20 @@ public final class P82PathSumThreeWays {
     // so do dijkstra from all nodes on the left side (TODO maybe a better way??)
     IntStream leftNodes = IntStream.range(0, size).filter(i -> i % rowColSize == 0);
     return leftNodes
-        .map(
-            leftNode -> {
-              // reuse P81 dijkstra
-              Stream<Integer> shortestPaths =
-                  stream(shortestPathsDijkstra(graph, leftNode)).boxed();
-              Stream<Integer> shortestPathsToRightNodes =
-                  zipWithIndex(shortestPaths)
-                      .filter(Tuples.predicate((costIgnored, node) -> (node + 1) % rowColSize == 0))
-                      .map(Pair::getLeft);
-              // pick shortest path to any right node
-              return flatMatrix.get(leftNode)
-                  + shortestPathsToRightNodes
-                      .mapToInt(Integer::intValue)
-                      .min()
-                      .orElse(Integer.MAX_VALUE);
-            })
+        .map(leftNode -> {
+          // reuse P81 dijkstra
+          Stream<Integer> shortestPaths = stream(shortestPathsDijkstra(graph, leftNode)).boxed();
+          Stream<Integer> shortestPathsToRightNodes =
+              zipWithIndex(shortestPaths)
+                  .filter(Tuples.predicate((costIgnored, node) -> (node + 1) % rowColSize == 0))
+                  .map(Pair::getLeft);
+          // pick shortest path to any right node
+          return flatMatrix.get(leftNode)
+              + shortestPathsToRightNodes
+                  .mapToInt(Integer::intValue)
+                  .min()
+                  .orElse(Integer.MAX_VALUE);
+        })
         .min()
         .orElse(Integer.MAX_VALUE); // pick shortest path from any left node to any right node
   }

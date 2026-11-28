@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 
 /**
  * <a
- * href=https://www.hackerrank.com/challenges/alien-username/problem>https://www.hackerrank.com/challenges/alien-username/problem</a>
+ * href=https://www.hackerrank.com/challenges/alien-username/problem>https://www.hackerrank.com/challenges/alien-username/problem</a>.
  *
  * <p>Runtime: O(n)
  *
@@ -33,14 +33,13 @@ final class AlienUserName {
     reader.readLine(); // ignore (num lines)
     reader
         .lines()
-        .forEach(
-            line -> {
-              if (isValidUserName(line)) {
-                // CHECKSTYLE IGNORE Regexp FOR NEXT 3 LINES
-                System.out.println("VALID");
-              } else {
-                System.out.println("INVALID");
-              }
-            });
+        .forEach(line -> {
+          if (isValidUserName(line)) {
+            // CHECKSTYLE IGNORE Regexp FOR NEXT 3 LINES
+            System.out.println("VALID");
+          } else {
+            System.out.println("INVALID");
+          }
+        });
   }
 }

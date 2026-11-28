@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 
 /**
  * <a
- * href=https://leetcode.com/problems/vowel-spellchecker>https://leetcode.com/problems/vowel-spellchecker/</a>
+ * href=https://leetcode.com/problems/vowel-spellchecker>https://leetcode.com/problems/vowel-spellchecker/</a>.
  *
  * <p>Runtime: O({@code wordList} + {@code queries})
  *

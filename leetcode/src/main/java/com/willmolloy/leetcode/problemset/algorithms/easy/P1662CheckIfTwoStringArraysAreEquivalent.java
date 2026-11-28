@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
  * <a
- * href=https://leetcode.com/problems/check-if-two-string-arrays-are-equivalent>https://leetcode.com/problems/check-if-two-string-arrays-are-equivalent/</a>
+ * href=https://leetcode.com/problems/check-if-two-string-arrays-are-equivalent>https://leetcode.com/problems/check-if-two-string-arrays-are-equivalent/</a>.
  *
  * <p>Runtime: O(w1 + w2)
  *

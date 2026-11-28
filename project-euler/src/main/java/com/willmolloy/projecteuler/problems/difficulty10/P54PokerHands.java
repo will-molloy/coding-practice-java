@@ -45,17 +45,16 @@ final class P54PokerHands {
         (int)
             hands.stream()
                 .filter(
-                    Tuples.predicate(
-                        (player1Hand, player2Hand) -> {
-                          boolean playerOneWon = playerOneWins(player1Hand, player2Hand);
-                          LOG.debug(
-                              "Hand {}: Player {} won [{}] vs. [{}]",
-                              hand[0]++,
-                              playerOneWon ? 1 : 2,
-                              player1Hand,
-                              player2Hand);
-                          return playerOneWon;
-                        }))
+                    Tuples.predicate((player1Hand, player2Hand) -> {
+                      boolean playerOneWon = playerOneWins(player1Hand, player2Hand);
+                      LOG.debug(
+                          "Hand {}: Player {} won [{}] vs. [{}]",
+                          hand[0]++,
+                          playerOneWon ? 1 : 2,
+                          player1Hand,
+                          player2Hand);
+                      return playerOneWon;
+                    }))
                 .count();
     LOG.info("Player one won {}/{} hands.", playerOneWins, hands.size());
     return playerOneWins;
@@ -450,10 +449,9 @@ final class P54PokerHands {
           format("Not enough cards to extract common range of size %d.", rangeSize));
       List<Card> sortedCards = sortByValue(cards);
       return IntStream.rangeClosed(0, cards.size() - rangeSize)
-          .filter(
-              i ->
-                  IntStream.range(1, rangeSize)
-                      .allMatch(j -> sortedCards.get(i).value == sortedCards.get(i + j).value))
+          .filter(i ->
+              IntStream.range(1, rangeSize)
+                  .allMatch(j -> sortedCards.get(i).value == sortedCards.get(i + j).value))
           .findFirst()
           .stream()
           .mapToObj(i -> sortedCards.get(i).value)
@@ -475,9 +473,8 @@ final class P54PokerHands {
     private static boolean consecutiveValues(Set<Card> cards) {
       List<Card> sortedCards = sortByValue(cards);
       return IntStream.range(0, cards.size() - 1)
-          .allMatch(
-              i ->
-                  sortedCards.get(i).value.ordinal() + 1 == sortedCards.get(i + 1).value.ordinal());
+          .allMatch(i ->
+              sortedCards.get(i).value.ordinal() + 1 == sortedCards.get(i + 1).value.ordinal());
     }
 
     private static boolean sameSuit(Set<Card> cards) {

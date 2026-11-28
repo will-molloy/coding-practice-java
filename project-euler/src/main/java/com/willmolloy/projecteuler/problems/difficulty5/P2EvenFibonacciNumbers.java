@@ -1,7 +1,7 @@
 package com.willmolloy.projecteuler.problems.difficulty5;
 
 /**
- * <a href=https://projecteuler.net/problem=2>https://projecteuler.net/problem=2</a>
+ * <a href=https://projecteuler.net/problem=2>https://projecteuler.net/problem=2</a>.
  *
  * <p>Runtime: O(n)
  *

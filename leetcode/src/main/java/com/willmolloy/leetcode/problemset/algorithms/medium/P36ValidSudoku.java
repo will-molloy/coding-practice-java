@@ -7,7 +7,8 @@ import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 /**
- * <a href=https://leetcode.com/problems/valid-sudoku>https://leetcode.com/problems/valid-sudoku</a>
+ * <a
+ * href=https://leetcode.com/problems/valid-sudoku>https://leetcode.com/problems/valid-sudoku</a>.
  *
  * <p>Runtime: O(1) - board is always same size (9x9)
  *
@@ -23,11 +24,10 @@ final class P36ValidSudoku {
   }
 
   private boolean isWithoutRepetition(Stream<Stream<Character>> streamStream) {
-    return streamStream.allMatch(
-        stream -> {
-          Set<Character> set = new HashSet<>();
-          return stream.filter(c -> c != '.').allMatch(set::add);
-        });
+    return streamStream.allMatch(stream -> {
+      Set<Character> set = new HashSet<>();
+      return stream.filter(c -> c != '.').allMatch(set::add);
+    });
   }
 
   /** A Sudoku board. */

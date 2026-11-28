@@ -5,7 +5,7 @@ import java.util.Deque;
 import java.util.PriorityQueue;
 
 /**
- * <a href=https://leetcode.com/problems/min-stack>https://leetcode.com/problems/min-stack</a>
+ * <a href=https://leetcode.com/problems/min-stack>https://leetcode.com/problems/min-stack</a>.
  *
  * <p>Runtime: see methods
  *

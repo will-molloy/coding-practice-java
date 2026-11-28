@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
  * <a
- * href=https://leetcode.com/problems/n-th-tribonacci-number>https://leetcode.com/problems/n-th-tribonacci-number</a>
+ * href=https://leetcode.com/problems/n-th-tribonacci-number>https://leetcode.com/problems/n-th-tribonacci-number</a>.
  *
  * <p>Runtime: O(n)
  *

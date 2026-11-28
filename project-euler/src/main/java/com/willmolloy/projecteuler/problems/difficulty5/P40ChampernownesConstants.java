@@ -5,7 +5,7 @@ import java.util.Set;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=40>https://projecteuler.net/problem=40</a>
+ * <a href=https://projecteuler.net/problem=40>https://projecteuler.net/problem=40</a>.
  *
  * <p>Runtime: O(n)
  *

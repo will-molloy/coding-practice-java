@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.ListNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/merge-two-sorted-lists>https://leetcode.com/problems/merge-two-sorted-lists/</a>
+ * href=https://leetcode.com/problems/merge-two-sorted-lists>https://leetcode.com/problems/merge-two-sorted-lists/</a>.
  *
  * @see com.willmolloy.leetcode.problemset.algorithms.hard.P23MergeKSortedLists
  * @see com.willmolloy.leetcode.problemset.algorithms.medium.P148SortLinkedList
@@ -16,7 +16,7 @@ sealed interface P21MergeTwoSortedLists {
   ListNode mergeTwoLists(ListNode l1, ListNode l2);
 
   /**
-   * Runtime: O(n)
+   * Runtime: O(n).
    *
    * <p>Extra space: O(1)
    *
@@ -56,7 +56,7 @@ sealed interface P21MergeTwoSortedLists {
   }
 
   /**
-   * Runtime: O(n)
+   * Runtime: O(n).
    *
    * <p>Extra space: O(n)
    *

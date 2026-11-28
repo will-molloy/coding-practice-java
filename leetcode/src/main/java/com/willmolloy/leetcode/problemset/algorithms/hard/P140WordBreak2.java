@@ -10,7 +10,7 @@ import java.util.Set;
 
 /**
  * <a
- * href=https://leetcode.com/problems/word-break-ii>https://leetcode.com/problems/word-break-ii</a>
+ * href=https://leetcode.com/problems/word-break-ii>https://leetcode.com/problems/word-break-ii</a>.
  *
  * <p>Key idea: dynamic programming, memoization (figuring out what is the key)
  *

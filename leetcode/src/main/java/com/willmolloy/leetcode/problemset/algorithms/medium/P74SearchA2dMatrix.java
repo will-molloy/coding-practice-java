@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 /**
  * <a
- * href=https://leetcode.com/problems/search-a-2d-matrix>https://leetcode.com/problems/search-a-2d-matrix</a>
+ * href=https://leetcode.com/problems/search-a-2d-matrix>https://leetcode.com/problems/search-a-2d-matrix</a>.
  *
  * <p>Runtime: O(log nm)
  *

@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=32>https://projecteuler.net/problem=32</a>
+ * <a href=https://projecteuler.net/problem=32>https://projecteuler.net/problem=32</a>.
  *
  * <p>Runtime: O(n! * n * n)
  *

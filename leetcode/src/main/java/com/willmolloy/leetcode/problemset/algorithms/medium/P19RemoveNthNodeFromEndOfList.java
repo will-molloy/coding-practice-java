@@ -4,7 +4,7 @@ import com.willmolloy.leetcode.common.ListNode;
 
 /**
  * <a
- * href=https://leetcode.com/problems/remove-nth-node-from-end-of-list>https://leetcode.com/problems/remove-nth-node-from-end-of-list</a>
+ * href=https://leetcode.com/problems/remove-nth-node-from-end-of-list>https://leetcode.com/problems/remove-nth-node-from-end-of-list</a>.
  *
  * <p>Runtime: O(n)
  *

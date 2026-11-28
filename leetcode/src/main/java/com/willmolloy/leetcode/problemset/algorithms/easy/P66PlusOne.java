@@ -1,7 +1,7 @@
 package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
- * <a href=https://leetcode.com/problems/plus-one>https://leetcode.com/problems/plus-one</a>
+ * <a href=https://leetcode.com/problems/plus-one>https://leetcode.com/problems/plus-one</a>.
  *
  * <p>Runtime: O(n)
  *

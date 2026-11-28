@@ -4,7 +4,7 @@ import com.google.common.base.Preconditions;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=28>https://projecteuler.net/problem=28</a>
+ * <a href=https://projecteuler.net/problem=28>https://projecteuler.net/problem=28</a>.
  *
  * <p>Runtime: O(n)
  *

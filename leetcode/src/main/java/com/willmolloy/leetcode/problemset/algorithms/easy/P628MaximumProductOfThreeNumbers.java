@@ -5,7 +5,7 @@ import java.util.PriorityQueue;
 
 /**
  * <a
- * href=https://leetcode.com/problems/maximum-product-of-three-numbers>https://leetcode.com/problems/maximum-product-of-three-numbers</a>
+ * href=https://leetcode.com/problems/maximum-product-of-three-numbers>https://leetcode.com/problems/maximum-product-of-three-numbers</a>.
  *
  * <p>Runtime: O(n)
  *

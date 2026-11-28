@@ -2,7 +2,7 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 /**
  * <a
- * href=https://leetcode.com/problems/sort-array-by-parity>https://leetcode.com/problems/sort-array-by-parity/</a>
+ * href=https://leetcode.com/problems/sort-array-by-parity>https://leetcode.com/problems/sort-array-by-parity/</a>.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */

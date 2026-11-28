@@ -52,12 +52,11 @@ final class P51NQueens {
 
   private List<char[]> newEmptyBoard(int n) {
     return IntStream.range(0, n)
-        .mapToObj(
-            ignore -> {
-              char[] chars = new char[n];
-              Arrays.fill(chars, '.');
-              return chars;
-            })
+        .mapToObj(ignore -> {
+          char[] chars = new char[n];
+          Arrays.fill(chars, '.');
+          return chars;
+        })
         .collect(Collectors.toList());
   }
 

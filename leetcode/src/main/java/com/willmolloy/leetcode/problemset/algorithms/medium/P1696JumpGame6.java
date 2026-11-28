@@ -4,7 +4,7 @@ import java.util.TreeMap;
 
 /**
  * <a
- * href=https://leetcode.com/problems/jump-game-vi>https://leetcode.com/problems/jump-game-vi/</a>
+ * href=https://leetcode.com/problems/jump-game-vi>https://leetcode.com/problems/jump-game-vi/</a>.
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */

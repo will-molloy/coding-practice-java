@@ -9,7 +9,7 @@ import com.willmolloy.projecteuler.problems.difficulty20.P82PathSumThreeWays;
 import org.apache.commons.lang3.tuple.Pair;
 
 /**
- * <a href=https://projecteuler.net/problem=83>https://projecteuler.net/problem=83</a>
+ * <a href=https://projecteuler.net/problem=83>https://projecteuler.net/problem=83</a>.
  *
  * <p>Runtime: TODO
  *

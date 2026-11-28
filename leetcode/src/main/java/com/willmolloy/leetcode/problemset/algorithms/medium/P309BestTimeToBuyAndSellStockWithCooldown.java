@@ -4,7 +4,7 @@ import java.util.OptionalInt;
 
 /**
  * <a
- * href=https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown>https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/</a>
+ * href=https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown>https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/</a>.
  *
  * @see com.willmolloy.leetcode.problemset.algorithms.easy.P121BestTimeToBuyAndSellStock
  * @see com.willmolloy.leetcode.problemset.algorithms.easy.P122BestTimeToBuyAndSellStock2

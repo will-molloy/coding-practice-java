@@ -25,18 +25,17 @@ final class P824GoatLatin {
     String[] suffix = {"a"};
 
     return Arrays.stream(s.split(" "))
-        .map(
-            word -> {
-              String newWord;
-              if (vowel.matcher(word).matches()) {
-                newWord = word;
-              } else {
-                newWord = word.substring(1) + word.substring(0, 1);
-              }
-              newWord += "ma" + suffix[0];
-              suffix[0] += "a";
-              return newWord;
-            })
+        .map(word -> {
+          String newWord;
+          if (vowel.matcher(word).matches()) {
+            newWord = word;
+          } else {
+            newWord = word.substring(1) + word.substring(0, 1);
+          }
+          newWord += "ma" + suffix[0];
+          suffix[0] += "a";
+          return newWord;
+        })
         .collect(Collectors.joining(" "));
   }
 }

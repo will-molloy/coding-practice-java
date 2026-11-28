@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 /**
- * <a href=https://projecteuler.net/problem=46>https://projecteuler.net/problem=46</a>
+ * <a href=https://projecteuler.net/problem=46>https://projecteuler.net/problem=46</a>.
  *
  * <p>Runtime: none
  *
@@ -37,21 +37,19 @@ final class P46GoldbachsOtherConjecture {
 
     return IntStream.iterate(0, i -> i + 1)
         // keep buffer of primes so they are only computed once and lazily
-        .peek(
-            primesIndex -> {
-              if (primesIndex == PRIMES_CACHE.size()) {
-                int lastPrime = PRIMES_CACHE.getLast();
-                PRIMES_CACHE.add(nextPrime(lastPrime));
-              }
-            })
+        .peek(primesIndex -> {
+          if (primesIndex == PRIMES_CACHE.size()) {
+            int lastPrime = PRIMES_CACHE.getLast();
+            PRIMES_CACHE.add(nextPrime(lastPrime));
+          }
+        })
         .map(PRIMES_CACHE::get)
         .takeWhile(lastPrime -> lastPrime < n)
-        .noneMatch(
-            lastPrime -> {
-              int withoutPrime = n - lastPrime;
-              int divideTwo = withoutPrime / 2;
-              double sqrt = Math.sqrt(divideTwo);
-              return Maths.isInteger(sqrt);
-            });
+        .noneMatch(lastPrime -> {
+          int withoutPrime = n - lastPrime;
+          int divideTwo = withoutPrime / 2;
+          double sqrt = Math.sqrt(divideTwo);
+          return Maths.isInteger(sqrt);
+        });
   }
 }

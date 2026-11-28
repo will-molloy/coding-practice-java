@@ -8,7 +8,7 @@ import java.util.stream.IntStream;
 import org.apache.commons.lang3.tuple.Pair;
 
 /**
- * <a href=https://projecteuler.net/problem=26>https://projecteuler.net/problem=26</a>
+ * <a href=https://projecteuler.net/problem=26>https://projecteuler.net/problem=26</a>.
  *
  * <p>Runtime: O(p * k) (p - number of primes in n) (k - avg recurring cycle length)
  *

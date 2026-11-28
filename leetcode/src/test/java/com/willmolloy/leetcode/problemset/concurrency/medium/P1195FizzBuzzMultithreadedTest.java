@@ -29,12 +29,11 @@ final class P1195FizzBuzzMultithreadedTest {
         (UncheckedRunnable)
             () ->
                 requireNonNull(object)
-                    .fizz(
-                        () -> {
-                          synchronized (object) {
-                            output.add("fizz");
-                          }
-                        }),
+                    .fizz(() -> {
+                      synchronized (object) {
+                        output.add("fizz");
+                      }
+                    }),
         "fizz");
   }
 
@@ -43,12 +42,11 @@ final class P1195FizzBuzzMultithreadedTest {
         (UncheckedRunnable)
             () ->
                 requireNonNull(object)
-                    .buzz(
-                        () -> {
-                          synchronized (object) {
-                            output.add("buzz");
-                          }
-                        }),
+                    .buzz(() -> {
+                      synchronized (object) {
+                        output.add("buzz");
+                      }
+                    }),
         "buzz");
   }
 
@@ -57,12 +55,11 @@ final class P1195FizzBuzzMultithreadedTest {
         (UncheckedRunnable)
             () ->
                 requireNonNull(object)
-                    .fizzbuzz(
-                        () -> {
-                          synchronized (object) {
-                            output.add("fizzbuzz");
-                          }
-                        }),
+                    .fizzbuzz(() -> {
+                      synchronized (object) {
+                        output.add("fizzbuzz");
+                      }
+                    }),
         "fizzbuzz");
   }
 
@@ -71,12 +68,11 @@ final class P1195FizzBuzzMultithreadedTest {
         (UncheckedRunnable)
             () ->
                 requireNonNull(object)
-                    .number(
-                        (x) -> {
-                          synchronized (object) {
-                            output.add(String.valueOf(x));
-                          }
-                        }),
+                    .number(x -> {
+                      synchronized (object) {
+                        output.add(String.valueOf(x));
+                      }
+                    }),
         "number");
   }
 

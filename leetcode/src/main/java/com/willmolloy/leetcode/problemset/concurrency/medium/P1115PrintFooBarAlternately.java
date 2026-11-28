@@ -4,7 +4,7 @@ import java.util.concurrent.Semaphore;
 
 /**
  * <a
- * href=https://leetcode.com/problems/print-foobar-alternately>https://leetcode.com/problems/print-foobar-alternately</a>
+ * href=https://leetcode.com/problems/print-foobar-alternately>https://leetcode.com/problems/print-foobar-alternately</a>.
  *
  * <p>Runtime: O(n)
  *

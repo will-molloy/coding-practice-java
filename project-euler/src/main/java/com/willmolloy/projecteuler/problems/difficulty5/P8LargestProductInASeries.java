@@ -6,7 +6,7 @@ import com.willmolloy.projecteuler.common.Maths;
 import java.util.List;
 
 /**
- * <a href=https://projecteuler.net/problem=8>https://projecteuler.net/problem=8</a>
+ * <a href=https://projecteuler.net/problem=8>https://projecteuler.net/problem=8</a>.
  *
  * <p>Runtime: O(n * k)
  *
