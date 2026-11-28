@@ -2,7 +2,12 @@ package com.willmolloy.hackerrank.interviewpreparationkit.search.medium;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+import scala.Option;
 
 /**
  * HashTablesIceCreamParlorTest.
@@ -11,35 +16,57 @@ import org.junit.jupiter.api.Test;
  */
 final class HashTablesIceCreamParlorTest {
 
-  @Test
-  void example1() {
-    assertThat(HashTablesIceCreamParlor.whatFlavors(new int[] {1, 4, 5, 3, 2}, 4))
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new HashTablesIceCreamParlor.Java()),
+        Arguments.of(new HashTablesIceCreamParlorScala()));
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example1(HashTablesIceCreamParlor solution) {
+    assertThat(solution.whatFlavors(new int[] {1, 4, 5, 3, 2}, 4))
         .asList()
         .containsExactly(1, 4)
         .inOrder();
   }
 
-  @Test
-  void example2() {
-    assertThat(HashTablesIceCreamParlor.whatFlavors(new int[] {2, 2, 4, 3}, 4))
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example2(HashTablesIceCreamParlor solution) {
+    assertThat(solution.whatFlavors(new int[] {2, 2, 4, 3}, 4))
         .asList()
         .containsExactly(1, 2)
         .inOrder();
   }
 
-  @Test
-  void example3() {
-    assertThat(HashTablesIceCreamParlor.whatFlavors(new int[] {1, 2, 3, 5, 6}, 5))
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example3(HashTablesIceCreamParlor solution) {
+    assertThat(solution.whatFlavors(new int[] {1, 2, 3, 5, 6}, 5))
         .asList()
         .containsExactly(2, 3)
         .inOrder();
   }
 
-  @Test
-  void example4() {
-    assertThat(HashTablesIceCreamParlor.whatFlavors(new int[] {1, 2, 3, 5, 6}, 5))
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example4(HashTablesIceCreamParlor solution) {
+    assertThat(solution.whatFlavors(new int[] {1, 2, 3, 5, 6}, 5))
         .asList()
         .containsExactly(2, 3)
         .inOrder();
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void emptyResult(HashTablesIceCreamParlor solution) {
+    assertThat(solution.whatFlavors(new int[] {1, 2, 3, 5, 6}, 0)).isEmpty();
+  }
+
+  @Test
+  void scalaStringResult() {
+    assertThat(new HashTablesIceCreamParlorScala().whatFlavorsString(new int[] {1, 4, 5, 3, 2}, 4))
+        .isEqualTo(Option.apply("1 4"));
   }
 }
