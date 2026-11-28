@@ -2,7 +2,10 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P6SumSquareDifferenceTest.
@@ -11,15 +14,21 @@ import org.junit.jupiter.api.Test;
  */
 final class P6SumSquareDifferenceTest {
 
-  private final P6SumSquareDifference sumSquareDifference = new P6SumSquareDifference();
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P6SumSquareDifference.Java()),
+        Arguments.of(new P6SumSquareDifferenceScala()));
+  }
 
-  @Test
-  void to10() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void to10(P6SumSquareDifference sumSquareDifference) {
     assertThat(sumSquareDifference.apply(10)).isEqualTo(2640);
   }
 
-  @Test
-  void to100() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void to100(P6SumSquareDifference sumSquareDifference) {
     assertThat(sumSquareDifference.apply(100)).isEqualTo(25_164_150);
   }
 }
