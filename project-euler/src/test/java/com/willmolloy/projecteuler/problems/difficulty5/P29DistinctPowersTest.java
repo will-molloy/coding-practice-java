@@ -2,7 +2,10 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P29DistinctPowersTest.
@@ -11,15 +14,20 @@ import org.junit.jupiter.api.Test;
  */
 final class P29DistinctPowersTest {
 
-  private final P29DistinctPowers distinctPowers = new P29DistinctPowers();
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P29DistinctPowers.Java()), Arguments.of(new P29DistinctPowersScala()));
+  }
 
-  @Test
-  void between2And5() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void between2And5(P29DistinctPowers distinctPowers) {
     assertThat(distinctPowers.apply(2, 5)).isEqualTo(15);
   }
 
-  @Test
-  void between2And100() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void between2And100(P29DistinctPowers distinctPowers) {
     assertThat(distinctPowers.apply(2, 100)).isEqualTo(9_183);
   }
 }
