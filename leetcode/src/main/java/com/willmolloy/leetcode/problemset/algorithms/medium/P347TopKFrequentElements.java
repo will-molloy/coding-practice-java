@@ -9,35 +9,44 @@ import java.util.stream.Collectors;
 
 /**
  * <a
- * href=https://leetcode.com/problems/top-k-frequent-elements>https://leetcode.com/problems/top-k-frequent-elements/</a>
- *
- * <p>Runtime: O(n * log(k))
- *
- * <p>Extra memory: O(n + k)
- *
- * <p>Key idea: Count frequencies then take top k with heap.
+ * href=https://leetcode.com/problems/top-k-frequent-elements>https://leetcode.com/problems/top-k-frequent-elements/</a>.
  *
  * @see com.willmolloy.leetcode.problemset.algorithms.easy.P414ThirdMaximumNumber
  * @see P692TopKFrequentWords
  * @see P973KClosestPointsToOrigin
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-final class P347TopKFrequentElements {
+interface P347TopKFrequentElements {
 
-  public int[] topKFrequent(int[] nums, int k) {
-    Map<Integer, Long> freqs =
-        Arrays.stream(nums)
-            .boxed()
-            .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+  int[] topKFrequent(int[] nums, int k);
 
-    PriorityQueue<Integer> heap = new PriorityQueue<>(Comparator.comparing(freqs::get));
-    for (int i : Arrays.stream(nums).distinct().toArray()) {
-      heap.add(i);
-      if (heap.size() > k) {
-        heap.remove();
+  /**
+   * Java solution.
+   *
+   * <p>Runtime: O(n * log(k))
+   *
+   * <p>Extra memory: O(n + k)
+   *
+   * <p>Key idea: Count frequencies then take top k with heap.
+   */
+  final class Java implements P347TopKFrequentElements {
+
+    @Override
+    public int[] topKFrequent(int[] nums, int k) {
+      Map<Integer, Long> freqs =
+          Arrays.stream(nums)
+              .boxed()
+              .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+
+      PriorityQueue<Integer> heap = new PriorityQueue<>(Comparator.comparing(freqs::get));
+      for (int i : Arrays.stream(nums).distinct().toArray()) {
+        heap.add(i);
+        if (heap.size() > k) {
+          heap.remove();
+        }
       }
-    }
 
-    return heap.stream().mapToInt(i -> i).toArray();
+      return heap.stream().mapToInt(i -> i).toArray();
+    }
   }
 }
