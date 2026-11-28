@@ -18,7 +18,7 @@ import java.util.List;
  */
 final class P556NextGreaterElement3 {
 
-  private final P31NextPermutation p31NextPermutation = new P31NextPermutation();
+  private final P31NextPermutation p31NextPermutation = new P31NextPermutation.Java();
 
   public int nextGreaterElement(int n) {
     List<Integer> list = new ArrayList<>();
