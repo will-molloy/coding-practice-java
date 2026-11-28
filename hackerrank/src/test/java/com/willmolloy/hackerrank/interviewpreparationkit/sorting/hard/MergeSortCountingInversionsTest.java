@@ -2,7 +2,10 @@ package com.willmolloy.hackerrank.interviewpreparationkit.sorting.hard;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * MergeSortCountingInversionsTest.
@@ -11,22 +14,30 @@ import org.junit.jupiter.api.Test;
  */
 final class MergeSortCountingInversionsTest {
 
-  @Test
-  void alreadySorted() {
-    assertThat(MergeSortCountingInversions.countInversions(new int[] {1, 1, 1, 2, 2}))
-        .isEqualTo(0L);
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new MergeSortCountingInversions.Java()),
+        Arguments.of(new MergeSortCountingInversionsScala.Functional()),
+        Arguments.of(new MergeSortCountingInversionsScala.Procedural()));
   }
 
-  @Test
-  void notSortedSmallArray() {
-    assertThat(MergeSortCountingInversions.countInversions(new int[] {2, 1, 3, 1, 2}))
-        .isEqualTo(4L);
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void alreadySorted(MergeSortCountingInversions solution) {
+    assertThat(solution.countInversions(new int[] {1, 1, 1, 2, 2})).isEqualTo(0L);
   }
 
-  @Test
-  void notSortedLargeArray() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void notSortedSmallArray(MergeSortCountingInversions solution) {
+    assertThat(solution.countInversions(new int[] {2, 1, 3, 1, 2})).isEqualTo(4L);
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void notSortedLargeArray(MergeSortCountingInversions solution) {
     assertThat(
-            MergeSortCountingInversions.countInversions(
+            solution.countInversions(
                 new int[] {
                   0, 480130, 735329, 810013, 140187, 972418, 357056, 334780, 854684, 478980, 34590,
                   180238, 567090, 935248, 834854, 514996, 950881, 104525, 874212, 160000, 528785,
