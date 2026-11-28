@@ -10,22 +10,27 @@ package com.willmolloy.hackerrank.interviewpreparationkit.sorting.easy;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-final class BubbleSortCountSwaps {
+interface BubbleSortCountSwaps {
 
-  private BubbleSortCountSwaps() {}
+  int countSwaps(int[] a);
 
-  static int countSwaps(int[] a) {
-    int count = 0;
-    for (int i = 0; i < a.length; i++) {
-      for (int j = i + 1; j < a.length; j++) {
-        if (a[j] < a[i]) {
-          int temp = a[j];
-          a[j] = a[i];
-          a[i] = temp;
-          count += 1;
+  /** Java solution. */
+  final class Java implements BubbleSortCountSwaps {
+
+    @Override
+    public int countSwaps(int[] a) {
+      int count = 0;
+      for (int i = 0; i < a.length; i++) {
+        for (int j = i + 1; j < a.length; j++) {
+          if (a[j] < a[i]) {
+            int temp = a[j];
+            a[j] = a[i];
+            a[i] = temp;
+            count += 1;
+          }
         }
       }
+      return count;
     }
-    return count;
   }
 }
