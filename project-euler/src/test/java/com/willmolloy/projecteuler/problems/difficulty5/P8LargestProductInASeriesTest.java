@@ -2,7 +2,10 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P8LargestProductInASeriesTest.
@@ -11,15 +14,21 @@ import org.junit.jupiter.api.Test;
  */
 final class P8LargestProductInASeriesTest {
 
-  private final P8LargestProductInASeries largestProductInASeries = new P8LargestProductInASeries();
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P8LargestProductInASeries.Java()),
+        Arguments.of(new P8LargestProductInASeriesScala()));
+  }
 
-  @Test
-  void test4Adjacent() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void test4Adjacent(P8LargestProductInASeries largestProductInASeries) {
     assertThat(largestProductInASeries.apply(4)).isEqualTo(5_832L);
   }
 
-  @Test
-  void test13Adjacent() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void test13Adjacent(P8LargestProductInASeries largestProductInASeries) {
     assertThat(largestProductInASeries.apply(13)).isEqualTo(23_514_624_000L);
   }
 }
