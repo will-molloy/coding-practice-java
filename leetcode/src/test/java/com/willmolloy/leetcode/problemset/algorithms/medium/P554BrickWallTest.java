@@ -3,7 +3,10 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 import static com.google.common.truth.Truth.assertThat;
 
 import java.util.List;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P554BrickWallTest.
@@ -12,10 +15,14 @@ import org.junit.jupiter.api.Test;
  */
 final class P554BrickWallTest {
 
-  private final P554BrickWall fun = new P554BrickWall();
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P554BrickWall.Java()), Arguments.of(new P554BrickWallScala()));
+  }
 
-  @Test
-  void example() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example(P554BrickWall fun) {
     assertThat(
             fun.leastBricks(
                 List.of(
@@ -28,8 +35,9 @@ final class P554BrickWallTest {
         .isEqualTo(2);
   }
 
-  @Test
-  void crossBrickInEveryRow() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void crossBrickInEveryRow(P554BrickWall fun) {
     assertThat(fun.leastBricks(List.of(List.of(1), List.of(1), List.of(1)))).isEqualTo(3);
   }
 }
