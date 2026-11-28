@@ -12,68 +12,76 @@ import java.util.stream.IntStream;
  *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-final class BfsShortestReachInAGraph {
+interface BfsShortestReachInAGraph {
 
-  private BfsShortestReachInAGraph() {}
+  int[] bfsAdjList(int[][] adjList, int source);
 
-  private static final int EDGE_COST = 6;
+  int[] bfsAdjMatrix(int[][] adjMatrix, int source);
 
-  static int[] bfsAdjList(final int[][] adjList, final int source) {
-    int[] costs = new int[adjList.length];
-    for (int i = 0; i < costs.length; i++) {
-      costs[i] = -1;
-    }
-    costs[source] = 0;
+  /** Java solution. */
+  final class Java implements BfsShortestReachInAGraph {
 
-    // perform the BFS, finding distance to every node from the source
-    Queue<Integer> queue = new ArrayDeque<>();
-    queue.add(source);
-    while (!queue.isEmpty()) {
-      int node = queue.remove();
-      // list directly stores adjNode
-      for (int adjNode : adjList[node]) {
-        // only process unvisited nodes
-        if (costs[adjNode] != -1) {
-          continue;
-        }
-        costs[adjNode] = costs[node] + EDGE_COST;
-        queue.add(adjNode);
+    private static final int EDGE_COST = 6;
+
+    @Override
+    public int[] bfsAdjList(final int[][] adjList, final int source) {
+      int[] costs = new int[adjList.length];
+      for (int i = 0; i < costs.length; i++) {
+        costs[i] = -1;
       }
-    }
-    // exclude source node
-    return IntStream.range(0, adjList.length)
-        .filter(node -> node != source)
-        .map(node -> costs[node])
-        .toArray();
-  }
+      costs[source] = 0;
 
-  static int[] bfsAdjMatrix(final int[][] adjMatrix, final int source) {
-    int[] costs = new int[adjMatrix.length];
-    for (int i = 0; i < costs.length; i++) {
-      costs[i] = -1;
-    }
-    costs[source] = 0;
-
-    // perform the BFS, finding distance to every node from the source
-    Queue<Integer> queue = new ArrayDeque<>();
-    queue.add(source);
-    while (!queue.isEmpty()) {
-      int node = queue.remove();
-      // must iterate all nodes (matrix stores 1 if adjNode, else 0)
-      for (int adjNode = 0; adjNode < adjMatrix[node].length; adjNode++) {
-        int costToAdjNode = adjMatrix[node][adjNode];
-        // only process reachable (i.e. neighbouring) and unvisited nodes
-        if (costToAdjNode == 0 || costs[adjNode] != -1) {
-          continue;
+      // perform the BFS, finding distance to every node from the source
+      Queue<Integer> queue = new ArrayDeque<>();
+      queue.add(source);
+      while (!queue.isEmpty()) {
+        int node = queue.remove();
+        // list directly stores adjNode
+        for (int adjNode : adjList[node]) {
+          // only process unvisited nodes
+          if (costs[adjNode] != -1) {
+            continue;
+          }
+          costs[adjNode] = costs[node] + EDGE_COST;
+          queue.add(adjNode);
         }
-        costs[adjNode] = costs[node] + costToAdjNode * EDGE_COST;
-        queue.add(adjNode);
       }
+      // exclude source node
+      return IntStream.range(0, adjList.length)
+          .filter(node -> node != source)
+          .map(node -> costs[node])
+          .toArray();
     }
-    // exclude source node
-    return IntStream.range(0, adjMatrix.length)
-        .filter(node -> node != source)
-        .map(node -> costs[node])
-        .toArray();
+
+    @Override
+    public int[] bfsAdjMatrix(final int[][] adjMatrix, final int source) {
+      int[] costs = new int[adjMatrix.length];
+      for (int i = 0; i < costs.length; i++) {
+        costs[i] = -1;
+      }
+      costs[source] = 0;
+
+      // perform the BFS, finding distance to every node from the source
+      Queue<Integer> queue = new ArrayDeque<>();
+      queue.add(source);
+      while (!queue.isEmpty()) {
+        int node = queue.remove();
+        // must iterate all nodes (matrix stores 1 if adjNode, else 0)
+        for (int adjNode = 0; adjNode < adjMatrix[node].length; adjNode++) {
+          int costToAdjNode = adjMatrix[node][adjNode];
+          // only process reachable (i.e. neighbouring) and unvisited nodes
+          if (costToAdjNode == 0 || costs[adjNode] != -1) {
+            continue;
+          }
+          costs[adjNode] = costs[node] + costToAdjNode * EDGE_COST;
+          queue.add(adjNode);
+        }
+      }
+      // exclude source node
+      return IntStream.range(0, adjMatrix.length)
+          .filter(node -> node != source)
+          .map(node -> costs[node])
+          .toArray();
+    }
   }
 }
