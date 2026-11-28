@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <FindBugsFilter>
+  <!-- TODO disabling on Kotlin/Scala atm... too many false positives -->
+  <Match>
+    <Source name="~.*\.(scala|kt)" />
+  </Match>
 </FindBugsFilter>
