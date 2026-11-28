@@ -7,21 +7,30 @@ import java.util.stream.Collectors;
 /**
  * <a href=https://projecteuler.net/problem=24>https://projecteuler.net/problem=24</a>.
  *
- * <p>Runtime: O(n!)
- *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-final class P24LexicographicPermutations {
+interface P24LexicographicPermutations {
 
-  public String apply(String seq, int indexStartingFromOne) {
-    List<Integer> digits = seq.chars().map(Character::getNumericValue).boxed().toList();
+  String apply(String seq, int indexStartingFromOne);
 
-    return Collections.permutations(digits)
-        .skip(indexStartingFromOne - 1)
-        .findFirst()
-        .get()
-        .stream()
-        .map(String::valueOf)
-        .collect(Collectors.joining());
+  /**
+   * Java solution.
+   *
+   * <p>Runtime: O(n!)
+   */
+  final class Java implements P24LexicographicPermutations {
+
+    @Override
+    public String apply(String seq, int indexStartingFromOne) {
+      List<Integer> digits = seq.chars().map(Character::getNumericValue).boxed().toList();
+
+      return Collections.permutations(digits)
+          .skip(indexStartingFromOne - 1)
+          .findFirst()
+          .get()
+          .stream()
+          .map(String::valueOf)
+          .collect(Collectors.joining());
+    }
   }
 }
