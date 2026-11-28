@@ -2,7 +2,10 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P66PlusOneTest.
@@ -11,35 +14,56 @@ import org.junit.jupiter.api.Test;
  */
 final class P66PlusOneTest {
 
-  private final P66PlusOne fun = new P66PlusOne();
+  static Stream<Arguments> solutions() {
+    return Stream.of(Arguments.of(new P66PlusOne.Java()), Arguments.of(new P66PlusOneScala()));
+  }
 
-  @Test
-  void example1() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example1(P66PlusOne fun) {
     int[] digits = {1, 2, 3};
     assertThat(fun.plusOne(digits)).asList().containsExactly(1, 2, 4).inOrder();
   }
 
-  @Test
-  void example2() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example2(P66PlusOne fun) {
     int[] digits = {4, 3, 2, 1};
     assertThat(fun.plusOne(digits)).asList().containsExactly(4, 3, 2, 2).inOrder();
   }
 
-  @Test
-  void overflow() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void overflow(P66PlusOne fun) {
     int[] digits = {1, 0, 9};
     assertThat(fun.plusOne(digits)).asList().containsExactly(1, 1, 0).inOrder();
   }
 
-  @Test
-  void doubleOverflow() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void doubleOverflow(P66PlusOne fun) {
     int[] digits = {1, 9, 9};
     assertThat(fun.plusOne(digits)).asList().containsExactly(2, 0, 0).inOrder();
   }
 
-  @Test
-  void overflowCausesIncreaseInLength() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void overflowCausesIncreaseInLength(P66PlusOne fun) {
     int[] digits = {9, 9, 9};
     assertThat(fun.plusOne(digits)).asList().containsExactly(1, 0, 0, 0).inOrder();
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void overflowBetweenNines(P66PlusOne fun) {
+    int[] digits = {9, 8, 9};
+    assertThat(fun.plusOne(digits)).asList().containsExactly(9, 9, 0).inOrder();
+  }
+
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void zero(P66PlusOne fun) {
+    int[] digits = {0};
+    assertThat(fun.plusOne(digits)).asList().containsExactly(1).inOrder();
   }
 }
