@@ -2,7 +2,10 @@ package com.willmolloy.projecteuler.problems.difficulty5;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P10SummationOfPrimesTest.
@@ -11,20 +14,27 @@ import org.junit.jupiter.api.Test;
  */
 final class P10SummationOfPrimesTest {
 
-  private final P10SummationOfPrimes summationOfPrimes = new P10SummationOfPrimes();
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P10SummationOfPrimes.Java()),
+        Arguments.of(new P10SummationOfPrimesScala()));
+  }
 
-  @Test
-  void below10() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void below10(P10SummationOfPrimes summationOfPrimes) {
     assertThat(summationOfPrimes.apply(10)).isEqualTo(17L);
   }
 
-  @Test
-  void below2Million() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void below2Million(P10SummationOfPrimes summationOfPrimes) {
     assertThat(summationOfPrimes.apply(2_000_000)).isEqualTo(142_913_828_922L);
   }
 
-  @Test
-  void exclusive() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void exclusive(P10SummationOfPrimes summationOfPrimes) {
     assertThat(summationOfPrimes.apply(5)).isEqualTo(5L);
   }
 }

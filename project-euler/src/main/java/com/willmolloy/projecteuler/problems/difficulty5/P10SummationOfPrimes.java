@@ -7,15 +7,24 @@ import com.willmolloy.projecteuler.common.Maths;
 /**
  * <a href=https://projecteuler.net/problem=10>https://projecteuler.net/problem=10</a>.
  *
- * <p>Runtime: O(n log(log(n)))
- *
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
-final class P10SummationOfPrimes {
+interface P10SummationOfPrimes {
 
-  public long apply(int below) {
-    checkArgument(below > 2);
+  long apply(int below);
 
-    return Maths.allPrimesBelow(below).stream().mapToLong(i -> i).reduce(0L, Long::sum);
+  /**
+   * Java solution.
+   *
+   * <p>Runtime: O(n log(log(n)))
+   */
+  final class Java implements P10SummationOfPrimes {
+
+    @Override
+    public long apply(int below) {
+      checkArgument(below > 2);
+
+      return Maths.allPrimesBelow(below).stream().mapToLong(i -> i).reduce(0L, Long::sum);
+    }
   }
 }
