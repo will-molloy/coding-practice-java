@@ -5,7 +5,10 @@ import static com.google.common.truth.Truth.assertThat;
 import java.math.BigInteger;
 import java.util.Arrays;
 import java.util.List;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P13LargeSumTest.
@@ -117,10 +120,13 @@ final class P13LargeSumTest {
           + "20849603980134001723930671666823555245252804609722\n"
           + "53503534226472524250874054075591789781264330331690";
 
-  private final P13LargeSum largeSum = new P13LargeSum();
+  static Stream<Arguments> solutions() {
+    return Stream.of(Arguments.of(new P13LargeSum.Java()), Arguments.of(new P13LargeSumScala()));
+  }
 
-  @Test
-  void first10DigitsOf100x50DigitSum() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void first10DigitsOf100x50DigitSum(P13LargeSum largeSum) {
     List<BigInteger> numbers =
         Arrays.stream(DIGIT_NUMBERS_100X50.split("\n")).map(BigInteger::new).toList();
 
