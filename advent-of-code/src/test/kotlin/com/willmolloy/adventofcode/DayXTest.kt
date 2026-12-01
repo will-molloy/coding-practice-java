@@ -1,4 +1,4 @@
-package com.willmolloy.adventofcode._2025
+package com.willmolloy.adventofcode
 
 import com.willmolloy.adventofcode.common.DayTest
 
