@@ -1,9 +1,5 @@
 rootProject.name = "coding-practice-java"
-
-// core modules
 include("testlib")
-
-// core sites
 include("project-euler")
 include("leetcode")
 include("hackerrank")
