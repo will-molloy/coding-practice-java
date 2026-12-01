@@ -2,7 +2,10 @@ package com.willmolloy.leetcode.problemset.algorithms.easy;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P14LongestCommonPrefixTest.
@@ -11,41 +14,55 @@ import org.junit.jupiter.api.Test;
  */
 final class P14LongestCommonPrefixTest {
 
-  private final P14LongestCommonPrefix function = new P14LongestCommonPrefix();
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P14LongestCommonPrefix.Java()),
+        Arguments.of(new P14LongestCommonPrefixScala()));
+  }
 
-  @Test
-  void example1() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example1(P14LongestCommonPrefix function) {
     assertThat(function.longestCommonPrefix(new String[] {"flower", "flow", "flight"}))
         .isEqualTo("fl");
   }
 
-  @Test
-  void example2() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example2(P14LongestCommonPrefix function) {
     assertThat(function.longestCommonPrefix(new String[] {"dog", "racecar", "car"})).isEmpty();
   }
 
-  @Test
-  void singleString() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void singleString(P14LongestCommonPrefix function) {
     assertThat(function.longestCommonPrefix(new String[] {"hithere"})).isEqualTo("hithere");
   }
 
-  @Test
-  void multipleEqualStrings() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void multipleEqualStrings(P14LongestCommonPrefix function) {
     assertThat(function.longestCommonPrefix(new String[] {"abc", "abc", "abc"})).isEqualTo("abc");
+    assertThat(function.longestCommonPrefix(new String[] {"repeat", "repeat", "repeat"}))
+        .isEqualTo("repeat");
   }
 
-  @Test
-  void stringsGetLonger() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void stringsGetLonger(P14LongestCommonPrefix function) {
     assertThat(function.longestCommonPrefix(new String[] {"a", "ab", "abc"})).isEqualTo("a");
   }
 
-  @Test
-  void stringsGetShorter() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void stringsGetShorter(P14LongestCommonPrefix function) {
     assertThat(function.longestCommonPrefix(new String[] {"abc", "ab", "a"})).isEqualTo("a");
+    assertThat(function.longestCommonPrefix(new String[] {"aa", "a"})).isEqualTo("a");
   }
 
-  @Test
-  void nullAndEmpty() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void nullAndEmpty(P14LongestCommonPrefix function) {
     assertThat(function.longestCommonPrefix(null)).isEmpty();
     assertThat(function.longestCommonPrefix(new String[0])).isEmpty();
   }
