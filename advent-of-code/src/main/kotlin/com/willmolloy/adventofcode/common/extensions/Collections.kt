@@ -27,6 +27,8 @@ fun <T> Iterable<T>.pairs(): List<Pair<T, T>> {
   }
 }
 
-fun Iterable<Int>.product() = reduce { a, b -> a * b }
+fun Iterable<Int>.product() = fold(1) { a, b -> a * b }
 
-fun Iterable<Long>.product() = reduce { a, b -> a * b }
+fun Iterable<Long>.product() = fold(1L) { a, b -> a * b }
+
+fun <T> Iterable<T>.freq(): Map<T, Int> = groupingBy { it }.eachCount()
