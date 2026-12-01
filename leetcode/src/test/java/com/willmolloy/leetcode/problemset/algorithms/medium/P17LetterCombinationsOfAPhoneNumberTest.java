@@ -2,7 +2,10 @@ package com.willmolloy.leetcode.problemset.algorithms.medium;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * P17LetterCombinationsOfAPhoneNumberTest.
@@ -11,17 +14,22 @@ import org.junit.jupiter.api.Test;
  */
 final class P17LetterCombinationsOfAPhoneNumberTest {
 
-  private final P17LetterCombinationsOfAPhoneNumber function =
-      new P17LetterCombinationsOfAPhoneNumber();
+  static Stream<Arguments> solutions() {
+    return Stream.of(
+        Arguments.of(new P17LetterCombinationsOfAPhoneNumber.Java()),
+        Arguments.of(new P17LetterCombinationsOfAPhoneNumberScala()));
+  }
 
-  @Test
-  void example() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void example(P17LetterCombinationsOfAPhoneNumber function) {
     assertThat(function.letterCombinations("23"))
         .containsExactly("ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf");
   }
 
-  @Test
-  void threeDigits() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void threeDigits(P17LetterCombinationsOfAPhoneNumber function) {
     assertThat(function.letterCombinations("234"))
         .containsExactly(
             "adg", "adh", "adi", "aeg", "aeh", "aei", "afg", "afh", "afi", "bdg", "bdh", "bdi",
@@ -29,14 +37,16 @@ final class P17LetterCombinationsOfAPhoneNumberTest {
             "cfg", "cfh", "cfi");
   }
 
-  @Test
-  void withDigitWithFourLetters() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void withDigitWithFourLetters(P17LetterCombinationsOfAPhoneNumber function) {
     assertThat(function.letterCombinations("27"))
         .containsExactly("ap", "aq", "ar", "as", "bp", "bq", "br", "bs", "cp", "cq", "cr", "cs");
   }
 
-  @Test
-  void nullOrEmpty() {
+  @ParameterizedTest
+  @MethodSource("solutions")
+  void nullOrEmpty(P17LetterCombinationsOfAPhoneNumber function) {
     assertThat(function.letterCombinations(null)).isEmpty();
     assertThat(function.letterCombinations("")).isEmpty();
   }
