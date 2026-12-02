@@ -32,3 +32,12 @@ fun Iterable<Int>.product() = fold(1) { a, b -> a * b }
 fun Iterable<Long>.product() = fold(1L) { a, b -> a * b }
 
 fun <T> Iterable<T>.freq(): Map<T, Int> = groupingBy { it }.eachCount()
+
+/** Builds freq array from **lowercase** chars offset by `'a'`. */
+fun CharSequence.freq(): IntArray {
+  val freq = IntArray(26)
+  for (c in this) {
+    freq[c - 'a']++
+  }
+  return freq
+}
