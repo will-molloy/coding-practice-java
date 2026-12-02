@@ -1,5 +1,7 @@
 package com.willmolloy.adventofcode.common.extensions
 
+import com.willmolloy.adventofcode.common.datastructures.CharFreq
+
 fun <T> List<List<T>>.transpose(): List<List<T>> {
   val rows = size
   val cols = if (isEmpty()) 0 else first().size
@@ -33,11 +35,4 @@ fun Iterable<Long>.product() = fold(1L) { a, b -> a * b }
 
 fun <T> Iterable<T>.freq(): Map<T, Int> = groupingBy { it }.eachCount()
 
-/** Builds freq array from **lowercase** chars offset by `'a'`. */
-fun CharSequence.freq(): IntArray {
-  val freq = IntArray(26)
-  for (c in this) {
-    freq[c - 'a']++
-  }
-  return freq
-}
+fun CharSequence.freq(): CharFreq = CharFreq(this)

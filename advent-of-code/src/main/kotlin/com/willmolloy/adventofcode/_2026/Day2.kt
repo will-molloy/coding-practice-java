@@ -34,12 +34,12 @@ object Day2 : Day(2026, 2) {
     var loc = 'r'
     var res = 0
 
-    while (leftover.any { it > 0 }) {
+    while (!leftover.isEmpty()) {
       val (next, d) =
-        waypoints.filter { leftover[it - 'a'] > 0 }.map { it to dist(loc, it) }.maxBy { it.second }
+        waypoints.filter { leftover[it] > 0 }.map { it to dist(loc, it) }.maxBy { it.second }
       // greedily consume all waypoints of the same colour
-      res += d + waypoints.length * (leftover[next - 'a'] - 1)
-      leftover[next - 'a'] = 0
+      res += d + waypoints.length * (leftover[next] - 1)
+      leftover[next] = 0
       loc = next
     }
     return res
