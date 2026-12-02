@@ -7,7 +7,7 @@ package com.willmolloy.adventofcode.common.grid
  */
 class MutableCharGrid(private val array: Array<CharArray>) : CharGrid(array) {
 
-  /** Set value at a given point. */
+  /** Sets the value at a given point. */
   @Throws(ArrayIndexOutOfBoundsException::class)
   operator fun set(point: Point, c: Char) {
     array[point.y.toInt()][point.x.toInt()] = c

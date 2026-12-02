@@ -14,7 +14,7 @@ data class Point(val x: Long, val y: Long) {
 
   constructor(x: String, y: String) : this(x.toLong(), y.toLong())
 
-  /** Compute the [distance](https://en.wikipedia.org/wiki/Euclidean_distance) to another point. */
+  /** Computes the [distance](https://en.wikipedia.org/wiki/Euclidean_distance) to another point. */
   fun dist(q: Point): Long {
     val dx = (x - q.x)
     val dy = (y - q.y)
@@ -27,7 +27,7 @@ data class Point(val x: Long, val y: Long) {
   fun move(dx: Int, dy: Int): Point = Point(x + dx, y + dy)
 
   /**
-   * Move the point.
+   * Moves the point.
    *
    * @param dx x distance to move
    * @param dy y distance to move
@@ -35,7 +35,7 @@ data class Point(val x: Long, val y: Long) {
   fun move(dx: Long, dy: Long): Point = Point(x + dx, y + dy)
 
   /**
-   * Move the point.
+   * Moves the point.
    *
    * @param direction direction to move
    * @param d distance to move

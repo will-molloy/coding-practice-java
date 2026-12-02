@@ -12,7 +12,7 @@ data class Point3(val x: Long, val y: Long, val z: Long) {
 
   constructor(x: String, y: String, z: String) : this(x.toLong(), y.toLong(), z.toLong())
 
-  /** Compute the [distance](https://en.wikipedia.org/wiki/Euclidean_distance) to another point. */
+  /** Computes the [distance](https://en.wikipedia.org/wiki/Euclidean_distance) to another point. */
   fun dist(q: Point3): Long {
     val dx = (x - q.x)
     val dy = (y - q.y)

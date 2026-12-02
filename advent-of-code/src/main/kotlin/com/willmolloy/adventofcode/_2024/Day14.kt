@@ -25,8 +25,8 @@ object Day14 : Day(2024, 14) {
 
   override fun part1(input: Input): Any {
     val robots = parseInput(input)
-    val xBound = robots.first().p.xBound
-    val yBound = robots.first().p.yBound
+    val xBound = checkNotNull(robots.first().p.xBound)
+    val yBound = checkNotNull(robots.first().p.yBound)
 
     repeat(100) {
       for (robot in robots) {

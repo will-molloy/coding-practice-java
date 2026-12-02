@@ -46,7 +46,7 @@ object Day8 : Day(2025, 8) {
       circuits.union(src, dst)
 
       if (connections == maxConnections - 1) {
-        val top3 = circuits.sizes().sortedDescending().map { it.toLong() }.take(3)
+        val top3 = circuits.setSizes().sortedDescending().map { it.toLong() }.take(3)
         part1 = top3.product()
       }
 

@@ -51,4 +51,9 @@ internal class CharFreqTest {
 
     assertThat(freq.isEmpty()).isTrue()
   }
+
+  @Test
+  fun testToString() {
+    assertThat(CharFreq("baca").toString()).isEqualTo("{a=2, b=1, c=1}")
+  }
 }

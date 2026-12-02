@@ -9,12 +9,14 @@ class DisjointSet private constructor(private val parent: IntArray, private val 
 
   constructor(numNodes: Int) : this(IntArray(numNodes) { it }, IntArray(numNodes) { 1 })
 
+  /** Returns the size of the set that [node] belongs to. */
   fun size(node: Int) = size[find(node)]
 
-  fun sizes() = size.clone()
+  /** Returns the size of each set. */
+  fun setSizes(): List<Int> = size.filter { it > 0 }
 
   /**
-   * Union the sets that [src] and [dst] belong to.
+   * Unions the sets that [src] and [dst] belong to.
    *
    * @return `true` if the sets were combined, `false` if they were already the same set.
    */
@@ -34,7 +36,7 @@ class DisjointSet private constructor(private val parent: IntArray, private val 
   }
 
   /**
-   * Find the set that [node] belongs to.
+   * Finds the set that [node] belongs to.
    *
    * @return the root (representative) node of the set that [node] belongs to.
    */
@@ -45,4 +47,6 @@ class DisjointSet private constructor(private val parent: IntArray, private val 
     }
     return parent[node]
   }
+
+  override fun toString(): String = parent.indices.groupBy { find(it) }.values.toList().toString()
 }

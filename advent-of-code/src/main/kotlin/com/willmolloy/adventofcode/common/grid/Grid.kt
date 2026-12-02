@@ -16,14 +16,14 @@ interface Grid<T, GridT : Grid<T, GridT, MutableGridT>, MutableGridT : GridT> : 
 
   fun size(): Int
 
-  /** Get all points on the grid. */
+  /** Gets all points on the grid. */
   fun points(): Sequence<Point>
 
-  /** Check point is in bounds on the grid. */
+  /** Checks whether the point is in bounds on the grid. */
   fun inbounds(point: Point): Boolean
 
   /**
-   * Convert to mutable grid.
+   * Converts to a mutable grid.
    *
    * `this` grid will remain immutable.
    */

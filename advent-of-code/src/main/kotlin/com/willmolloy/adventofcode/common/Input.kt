@@ -9,13 +9,13 @@ import com.willmolloy.adventofcode.common.grid.CharGrid
  */
 interface Input {
 
-  /** Reads the input as a single string. */
+  /** Reads the input as a single string (newlines removed). */
   fun readString(): String
 
   /** Reads the input as a list of lines. */
   fun readLines(): List<String>
 
-  /** Reads the input as line/space-separated numbers. */
+  /** Reads the input as whitespace-separated numbers. */
   fun readNums(): LongArray
 
   /** Reads the input as lines of space-separated numbers. */

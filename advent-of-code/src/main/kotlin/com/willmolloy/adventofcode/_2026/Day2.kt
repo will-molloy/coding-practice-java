@@ -10,8 +10,8 @@ object Day2 : Day(2026, 2) {
   private const val waypoints = "roygbv"
   private val dists = waypoints.associateWith { a ->
     waypoints.associateWith { b ->
-      val n = waypoints.length
-      (waypoints.indexOf(b) - waypoints.indexOf(a) - 1 + n) % n + 1
+      // shift the range to [1, n] for the a=b case
+      (waypoints.indexOf(b) - waypoints.indexOf(a) - 1).mod(waypoints.length) + 1
     }
   }
 

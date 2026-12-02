@@ -30,7 +30,7 @@ open class CharGrid(private val array: Array<CharArray>) : Grid<Char, CharGrid, 
     return MutableCharGrid(clone)
   }
 
-  /** Get value at a given point. */
+  /** Gets the value at a given point. */
   @Throws(ArrayIndexOutOfBoundsException::class)
   operator fun get(point: Point): Char = array[point.y.toInt()][point.x.toInt()]
 
