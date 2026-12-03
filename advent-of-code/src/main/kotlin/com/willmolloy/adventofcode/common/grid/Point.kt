@@ -14,32 +14,21 @@ data class Point(val x: Long, val y: Long) {
 
   constructor(x: String, y: String) : this(x.toLong(), y.toLong())
 
-  /** Computes the [distance](https://en.wikipedia.org/wiki/Euclidean_distance) to another point. */
-  fun dist(q: Point): Long {
-    val dx = (x - q.x)
-    val dy = (y - q.y)
+  fun dist(p: Point): Long {
+    val dx = p.x - x
+    val dy = p.y - y
     // Excluding sqrt to avoid double conversion
     return dx * dx + dy * dy
   }
 
-  fun move(p: Point): Point = Point(x + p.x, y + p.y)
+  fun move(p: Point): Point = this + p
 
   fun move(dx: Int, dy: Int): Point = Point(x + dx, y + dy)
 
-  /**
-   * Moves the point.
-   *
-   * @param dx x distance to move
-   * @param dy y distance to move
-   */
   fun move(dx: Long, dy: Long): Point = Point(x + dx, y + dy)
 
-  /**
-   * Moves the point.
-   *
-   * @param direction direction to move
-   * @param d distance to move
-   */
+  fun move(direction: Direction, d: Int): Point = move(direction, d.toLong())
+
   @JvmOverloads
   fun move(direction: Direction, d: Long = 1): Point =
     when (direction) {
@@ -52,4 +41,10 @@ data class Point(val x: Long, val y: Long) {
       Direction.LEFT_DOWN -> move(-d, d)
       Direction.RIGHT_DOWN -> move(d, d)
     }
+
+  operator fun plus(p: Point): Point = Point(x + p.x, y + p.y)
+
+  operator fun minus(p: Point): Point = Point(x - p.x, y - p.y)
+
+  fun rotate90(): Point = Point(-y, x)
 }
