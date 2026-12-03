@@ -3,6 +3,7 @@ package com.willmolloy.adventofcode._2025
 import com.willmolloy.adventofcode.common.Day
 import com.willmolloy.adventofcode.common.Input
 import com.willmolloy.adventofcode.common.datastructures.DisjointSet
+import com.willmolloy.adventofcode.common.extensions.pairs
 import com.willmolloy.adventofcode.common.extensions.product
 import com.willmolloy.adventofcode.common.grid.Point3
 import java.util.Comparator.comparingLong
@@ -27,17 +28,13 @@ object Day8 : Day(2025, 8) {
 
     val edges =
       PriorityQueue<Pair<Int, Int>>(comparingLong { points[it.first].dist(points[it.second]) })
-    for (src in 0 until points.size) {
-      for (dst in src + 1 until points.size) {
-        edges.add(src to dst)
-      }
-    }
+    edges.addAll(points.indices.pairs())
 
     val maxConnections = if (edges.size > 1000) 1000 else 10
     var part1 = 0L
     var part2 = 0L
 
-    for (connections in 0 until edges.size) {
+    for (connections in edges.indices) {
       val edge = edges.remove()
 
       val src = edge.first
