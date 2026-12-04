@@ -58,6 +58,7 @@ object Day3 : Day(2026, 3) {
        c  = (a.x - dy, a.y + dx), d  = (b.x - dy, b.y + dx)
        and -90 degrees:
        c2 = (a.x + dy, a.y - dx), d2 = (b.x + dy, b.y - dx)
+       ^not required since we'll find abc2d2 with (a,b) = (c2,d2) and the +90 rotation
       */
 
       val offset = (b - a).rotate90()
@@ -67,15 +68,9 @@ object Day3 : Day(2026, 3) {
       if (grid.inbounds(c) && grid[c] == '#' && grid.inbounds(d) && grid[d] == '#') {
         res++
       }
-
-      val c2 = a - offset
-      val d2 = b - offset
-      if (grid.inbounds(c2) && grid[c2] == '#' && grid.inbounds(d2) && grid[d2] == '#') {
-        res++
-      }
     }
 
-    // each square was counted 4 times with (a,b) as (A,B) (A,C) (B,D) (C,D)
-    return res / 4
+    // /2 since we counted squares twice with the +90 perpendicular edge
+    return res / 2
   }
 }
