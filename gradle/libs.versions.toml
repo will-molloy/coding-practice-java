@@ -28,6 +28,7 @@ log4j-core = { module = "org.apache.logging.log4j:log4j-core", version.ref = "lo
 commons-lang = { module = "org.apache.commons:commons-lang3", version.ref = "commons-lang" }
 jackson-databind = { module = "tools.jackson.core:jackson-databind", version.ref = "jackson" }
 jackson-datatype-guava = { module = "tools.jackson.datatype:jackson-datatype-guava", version.ref = "jackson" }
+z3 = { module = "tools.aqua:z3-turnkey", version = "5.3.3" }
 # test libs
 junit = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
 truth = { module = "com.google.truth:truth", version.ref = "truth" }

@@ -14,4 +14,5 @@ dependencies {
   implementation(libs.scala.library)
   implementation(libs.scala.parallel.collections)
   implementation(libs.kotlin.coroutines)
+  implementation(libs.z3)
 }
