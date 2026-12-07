@@ -20,17 +20,17 @@ object Day5 : Day(2026, 5) {
     data object Backspace : Instruction
   }
 
-  private val parsers: Map<Regex, (MatchResult) -> Instruction> =
+  private val parsers: Map<Regex, (MatchResult.Destructured) -> Instruction> =
     mapOf(
-      Regex("""\[(\d)]""") to { it.destructured.let { (a) -> Instruction.Append(a.toInt()) } },
+      Regex("""\[(\d)]""") to { [a] -> Instruction.Append(a.toInt()) },
       Regex("""\[\*(\d)]""") to
-        {
-          it.destructured.let { (a) -> Instruction.Multiply(a.toInt()) }
+        { [a] ->
+          Instruction.Multiply(a.toInt())
         },
-      Regex("""\[/(\d)]""") to { it.destructured.let { (a) -> Instruction.Divide(a.toInt()) } },
+      Regex("""\[/(\d)]""") to { [a] -> Instruction.Divide(a.toInt()) },
       Regex("""\[(\d)->(\d)]""") to
-        {
-          it.destructured.let { (a, b) -> Instruction.Replace(a[0], b[0]) }
+        { [a, b] ->
+          Instruction.Replace(a[0], b[0])
         },
       Regex("""\[oct]""") to { Instruction.Oct },
       Regex("""\[bksp]""") to { Instruction.Backspace },
@@ -38,8 +38,9 @@ object Day5 : Day(2026, 5) {
 
   private fun parse(input: Input): List<Instruction> =
     input.readString().split(" ").map {
-      parsers.firstNotNullOfOrNull { (regex, match) -> regex.matchEntire(it)?.let(match) }
-        ?: error("No instructions match: $it")
+      parsers.firstNotNullOfOrNull { [regex, match] ->
+        regex.matchEntire(it)?.destructured?.let(match)
+      } ?: error("No parser matches: $it")
     }
 
   private fun Instruction.next(node: Long): Long =

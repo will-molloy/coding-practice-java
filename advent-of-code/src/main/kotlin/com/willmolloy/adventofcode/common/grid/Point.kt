@@ -46,5 +46,11 @@ data class Point(val x: Long, val y: Long) {
 
   operator fun minus(p: Point): Point = Point(x - p.x, y - p.y)
 
+  operator fun times(i: Int): Point = Point(x * i, y * i)
+
+  operator fun div(i: Int): Point = Point(x / i, y / i)
+
+  operator fun unaryMinus(): Point = Point(-x, -y)
+
   fun rotate90(): Point = Point(-y, x)
 }

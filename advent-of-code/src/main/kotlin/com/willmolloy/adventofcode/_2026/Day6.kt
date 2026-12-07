@@ -42,27 +42,21 @@ object Day6 : Day(2026, 6) {
         val firstRow = mutableListOf(corner, adjNode)
         grid.add(firstRow)
 
-        while (true) {
+        do {
           val node = firstRow.last()
           val next = unseenAdjNodes(node).single { degree(it) < 4 }
           firstRow.add(next)
           seen.add(next)
-          if (corners.contains(next)) {
-            break
-          }
-        }
+        } while (!corners.contains(next))
 
         // build row by row:
         // nextRow = prevRow adj nodes which haven't been seen yet
-        while (true) {
+        do {
           val prevRow = grid.last()
           val nextRow = prevRow.map { unseenAdjNodes(it).single() }
           grid.add(nextRow)
           seen.addAll(nextRow)
-          if (corners.contains(nextRow.last())) {
-            break
-          }
-        }
+        } while (!corners.contains(nextRow.last()))
 
         check(grid.all { it.size == firstRow.size }) { "grid isn't uniform" }
         check(grid.size == firstRow.size) { "grid isn't square" }
