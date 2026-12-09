@@ -10,10 +10,12 @@ package com.willmolloy.adventofcode.common.grid
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
 @JvmRecord
-data class BoundedPoint(val x: Long, val y: Long, val xBound: Long?, val yBound: Long?) {
-
-  constructor(x: Long, y: Long) : this(x, y, null, null)
-
+data class BoundedPoint(
+  val x: Long,
+  val y: Long,
+  val xBound: Long? = null,
+  val yBound: Long? = null,
+) {
   init {
     if (xBound != null) {
       require(x in 0 until xBound) { "x must be in bounds [0, $xBound)" }

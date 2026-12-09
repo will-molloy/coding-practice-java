@@ -2,6 +2,8 @@ package com.willmolloy.adventofcode._2026
 
 import com.willmolloy.adventofcode.common.Day
 import com.willmolloy.adventofcode.common.Input
+import com.willmolloy.adventofcode.common.extensions.parse
+import kotlin.reflect.KClass
 
 /** https://adventofcode.com/2026/day/5 */
 object Day5 : Day(2026, 5) {
@@ -20,26 +22,20 @@ object Day5 : Day(2026, 5) {
     data object Backspace : Instruction
   }
 
-  private val parsers: Map<Regex, (MatchResult.Destructured) -> Instruction> =
+  private val parsers: Map<Regex, KClass<out Instruction>> =
     mapOf(
-      Regex("""\[(\d)]""") to { [a] -> Instruction.Append(a.toInt()) },
-      Regex("""\[\*(\d)]""") to
-        { [a] ->
-          Instruction.Multiply(a.toInt())
-        },
-      Regex("""\[/(\d)]""") to { [a] -> Instruction.Divide(a.toInt()) },
-      Regex("""\[(\d)->(\d)]""") to
-        { [a, b] ->
-          Instruction.Replace(a[0], b[0])
-        },
-      Regex("""\[oct]""") to { Instruction.Oct },
-      Regex("""\[bksp]""") to { Instruction.Backspace },
+      Regex("""\[(\d)]""") to Instruction.Append::class,
+      Regex("""\[\*(\d)]""") to Instruction.Multiply::class,
+      Regex("""\[/(\d)]""") to Instruction.Divide::class,
+      Regex("""\[(\d)->(\d)]""") to Instruction.Replace::class,
+      Regex("""\[oct]""") to Instruction.Oct::class,
+      Regex("""\[bksp]""") to Instruction.Backspace::class,
     )
 
   private fun parse(input: Input): List<Instruction> =
     input.readString().split(" ").map {
-      parsers.firstNotNullOfOrNull { [regex, match] ->
-        regex.matchEntire(it)?.destructured?.let(match)
+      parsers.firstNotNullOfOrNull { [regex, type] ->
+        if (regex.matches(it)) regex.parse(type, it) else null
       } ?: error("No parser matches: $it")
     }
 

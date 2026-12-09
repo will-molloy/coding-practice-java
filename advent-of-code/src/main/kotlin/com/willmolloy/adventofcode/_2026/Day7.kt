@@ -5,7 +5,9 @@ import com.microsoft.z3.RatNum
 import com.microsoft.z3.Status
 import com.willmolloy.adventofcode.common.Day
 import com.willmolloy.adventofcode.common.Input
+import com.willmolloy.adventofcode.common.extensions.parse
 import com.willmolloy.adventofcode.common.grid.Point
+import kotlin.reflect.KClass
 
 /** https://adventofcode.com/2026/day/7 */
 object Day7 : Day(2026, 7) {
@@ -15,31 +17,22 @@ object Day7 : Day(2026, 7) {
 
     data class At(override val a: String, val value: Point) : Instruction
 
-    data class From(override val a: String, val b: String, val value: Point) : Instruction
+    data class From(override val a: String, val value: Point, val b: String) : Instruction
 
     data class Between(override val a: String, val b: String, val c: String) : Instruction
   }
 
-  private val parsers: Map<Regex, (MatchResult.Destructured) -> Instruction> =
+  private val parsers: Map<Regex, KClass<out Instruction>> =
     mapOf(
-      Regex("""([A-Z]+) is at ([+-]?\d+),([+-]?\d+)""") to
-        { [a, x, y] ->
-          Instruction.At(a, Point(x, y))
-        },
-      Regex("""([A-Z]+) is ([+-]?\d+),([+-]?\d+) from ([A-Z]+)""") to
-        { [a, x, y, b] ->
-          Instruction.From(a, b, Point(x, y))
-        },
-      Regex("""([A-Z]+) is between ([A-Z]+) and ([A-Z]+)""") to
-        { [a, b, c] ->
-          Instruction.Between(a, b, c)
-        },
+      Regex("""([A-Z]+) is at ([+-]?\d+),([+-]?\d+)""") to Instruction.At::class,
+      Regex("""([A-Z]+) is ([+-]?\d+),([+-]?\d+) from ([A-Z]+)""") to Instruction.From::class,
+      Regex("""([A-Z]+) is between ([A-Z]+) and ([A-Z]+)""") to Instruction.Between::class,
     )
 
   private fun parse(input: Input): List<Instruction> =
     input.readLines().map {
-      parsers.firstNotNullOfOrNull { [regex, match] ->
-        regex.matchEntire(it)?.destructured?.let(match)
+      parsers.firstNotNullOfOrNull { [regex, type] ->
+        if (regex.matches(it)) regex.parse(type, it) else null
       } ?: error("No parser matches: $it")
     }
 
@@ -90,7 +83,7 @@ object Day7 : Day(2026, 7) {
             solver.add(z3.mkEq(mkVar(a, 'y'), mkVal(value.y)))
           }
           is Instruction.From -> {
-            val [a, b, value] = instruction
+            val [a, value, b] = instruction
             // A = B + value
             solver.add(z3.mkEq(mkVar(a, 'x'), z3.mkAdd(mkVar(b, 'x'), mkVal(value.x))))
             solver.add(z3.mkEq(mkVar(a, 'y'), z3.mkAdd(mkVar(b, 'y'), mkVal(value.y))))

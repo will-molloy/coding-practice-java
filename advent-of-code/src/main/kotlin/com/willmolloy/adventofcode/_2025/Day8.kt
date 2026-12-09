@@ -4,6 +4,7 @@ import com.willmolloy.adventofcode.common.Day
 import com.willmolloy.adventofcode.common.Input
 import com.willmolloy.adventofcode.common.datastructures.DisjointSet
 import com.willmolloy.adventofcode.common.extensions.pairs
+import com.willmolloy.adventofcode.common.extensions.parse
 import com.willmolloy.adventofcode.common.extensions.product
 import com.willmolloy.adventofcode.common.grid.Point3
 import java.util.Comparator.comparingLong
@@ -18,11 +19,7 @@ object Day8 : Day(2025, 8) {
 
   private fun solve(input: Input): Pair<Long, Long> {
     // some MST problem
-    val points =
-      input.readLines().map {
-        val split = it.split(",")
-        Point3(split[0], split[1], split[2])
-      }
+    val points = input.readLines().map { Regex("""(\d+),(\d+),(\d+)""").parse<Point3>(it) }
 
     val circuits = DisjointSet(points.size)
 

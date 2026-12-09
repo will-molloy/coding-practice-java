@@ -10,9 +10,9 @@ object Day6 : Day(2025, 6) {
 
   override fun part1(input: Input): Any {
     val nums =
-      input.readLines().dropLast(1).map { it.trim().split(Regex("\\s+")).map { it.toLong() } }
+      input.readLines().dropLast(1).map { it.trim().split(Regex("""\s+""")).map { it.toLong() } }
 
-    val ops = input.readLines().last().trim().split(Regex("\\s+"))
+    val ops = input.readLines().last().trim().split(Regex("""\s+"""))
 
     var total = 0L
     for (col in 0 until nums.first().size) {
@@ -35,7 +35,7 @@ object Day6 : Day(2025, 6) {
   }
 
   override fun part2(input: Input): Any {
-    val ops = input.readLines().last().trim().split(Regex("\\s+"))
+    val ops = input.readLines().last().trim().split(Regex("""\s+"""))
 
     /*
      * 123 328  51 64

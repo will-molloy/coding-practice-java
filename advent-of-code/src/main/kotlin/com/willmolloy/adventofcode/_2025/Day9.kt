@@ -3,6 +3,7 @@ package com.willmolloy.adventofcode._2025
 import com.willmolloy.adventofcode.common.Day
 import com.willmolloy.adventofcode.common.Input
 import com.willmolloy.adventofcode.common.extensions.pairs
+import com.willmolloy.adventofcode.common.extensions.parse
 import com.willmolloy.adventofcode.common.extensions.size
 import com.willmolloy.adventofcode.common.grid.Point
 import kotlin.collections.lastIndex
@@ -54,10 +55,7 @@ object Day9 : Day(2025, 9) {
   }
 
   private fun getRedTiles(input: Input): List<Point> =
-    input.readLines().map {
-      val split = it.split(",")
-      Point(split[0], split[1])
-    }
+    input.readLines().map { Regex("""(\d+),(\d+)""").parse(it) }
 
   private fun getGreenTilesLoop(redTiles: List<Point>): List<Point> = buildList {
     for (i in 0 until redTiles.size) {

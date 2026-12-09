@@ -34,8 +34,8 @@ object Day12 : Day(2025, 12) {
       .readLines()
       .filter { it.contains('x') }
       .map { line ->
-        val match = Regex("(\\d+)x(\\d+): (.*)").matchEntire(line)!!
-        val (width, length, counts) = match.destructured
+        val match = Regex("""(\d+)x(\d+): (.*)""").matchEntire(line)!!
+        val [width, length, counts] = match.destructured
 
         val presentCounts = counts.split(" ").map { it.toInt() }
         Tree(width.toInt(), length.toInt(), presentCounts)

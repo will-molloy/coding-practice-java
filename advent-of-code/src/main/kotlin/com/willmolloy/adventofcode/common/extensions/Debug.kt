@@ -4,8 +4,7 @@ import com.willmolloy.adventofcode.common.grid.CharGrid
 import kotlin.collections.joinToString
 
 fun <T> T.debug(): T {
-  val printString = toPrintString()
-  println(printString)
+  println(toPrintString())
   println()
   return this
 }

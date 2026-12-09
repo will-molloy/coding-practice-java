@@ -2,6 +2,7 @@ package com.willmolloy.adventofcode._2025
 
 import com.willmolloy.adventofcode.common.Day
 import com.willmolloy.adventofcode.common.Input
+import com.willmolloy.adventofcode.common.extensions.parse
 import com.willmolloy.adventofcode.common.extensions.size
 import com.willmolloy.adventofcode.common.extensions.span
 
@@ -27,10 +28,7 @@ object Day5 : Day(2025, 5) {
       input
         .readLines()
         .filter { it.contains('-') }
-        .map { line ->
-          val split = line.split('-')
-          split[0].toLong()..split[1].toLong()
-        }
+        .map { Regex("""(\d+)-(\d+)""").parse<LongRange>(it) }
 
     // merge ranges
     val sorted = ranges.sortedBy { it.start }.toMutableList()

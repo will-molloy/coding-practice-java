@@ -2,6 +2,7 @@ package com.willmolloy.adventofcode._2024
 
 import com.willmolloy.adventofcode.common.Day
 import com.willmolloy.adventofcode.common.Input
+import com.willmolloy.adventofcode.common.extensions.parse
 import com.willmolloy.adventofcode.common.grid.Point
 import kotlin.math.min
 
@@ -13,14 +14,9 @@ object Day13 : Day(2024, 13) {
   private fun parseInput(input: Input): List<Game> {
     val lines = input.readLines()
     return lines.indices.step(4).map { i ->
-      // TODO lib for parsing into data class
-      val (ax, ay) = Regex("Button A: X[+](\\d+), Y[+](\\d+)").matchEntire(lines[i])!!.destructured
-      val a = Point(ax, ay)
-      val (bx, by) =
-        Regex("Button B: X[+](\\d+), Y[+](\\d+)").matchEntire(lines[i + 1])!!.destructured
-      val b = Point(bx, by)
-      val (px, py) = Regex("Prize: X=(\\d+), Y=(\\d+)").matchEntire(lines[i + 2])!!.destructured
-      val p = Point(px, py)
+      val a = Regex("""Button A: X[+](\d+), Y[+](\d+)""").parse<Point>(lines[i])
+      val b = Regex("""Button B: X[+](\d+), Y[+](\d+)""").parse<Point>(lines[i + 1])
+      val p = Regex("""Prize: X=(\d+), Y=(\d+)""").parse<Point>(lines[i + 2])
       Game(a, b, p)
     }
   }

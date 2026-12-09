@@ -2,6 +2,7 @@ package com.willmolloy.adventofcode._2026
 
 import com.willmolloy.adventofcode.common.Day
 import com.willmolloy.adventofcode.common.Input
+import com.willmolloy.adventofcode.common.extensions.parse
 import kotlin.math.ceil
 import kotlin.math.sqrt
 
@@ -10,18 +11,8 @@ object Day8 : Day(2026, 8) {
 
   private data class Instructions(val seed: String, val start: Long, val length: Int)
 
-  private fun parse(input: Input): Instructions {
-    // TODO regex to data class parser
-    val [seed, start, length] =
-      Regex("""Seed: (.+?)Password start: (\d+)Password length: (\d+)""")
-        .matchEntire(input.readString())!!
-        .destructured
-    return Instructions(
-      seed,
-      start.toLong(),
-      length.toInt(),
-    )
-  }
+  private fun parse(input: Input): Instructions =
+    Regex("""Seed: (.+?)Password start: (\d+)Password length: (\d+)""").parse(input.readString())
 
   override fun part1(input: Input): Any {
     val [seed, start, length] = parse(input)
@@ -86,7 +77,7 @@ object Day8 : Day(2026, 8) {
     // n = ceil(T^-1(i - L))
 
     fun triangular(n: Long) = (n + 1) * n / 2
-    fun triangularRoot(n: Long) = ceil(((sqrt( 8.0 * n + 1) - 1) / 2)).toLong()
+    fun triangularRoot(n: Long) = ceil(((sqrt(8.0 * n + 1) - 1) / 2)).toLong()
 
     tailrec fun s(i: Long): Char {
       if (i <= seed.length) {

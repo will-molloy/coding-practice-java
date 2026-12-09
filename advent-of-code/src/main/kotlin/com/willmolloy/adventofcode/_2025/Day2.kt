@@ -2,6 +2,7 @@ package com.willmolloy.adventofcode._2025
 
 import com.willmolloy.adventofcode.common.Day
 import com.willmolloy.adventofcode.common.Input
+import com.willmolloy.adventofcode.common.extensions.parse
 
 /** https://adventofcode.com/2025/day/2 */
 object Day2 : Day(2025, 2) {
@@ -18,21 +19,7 @@ object Day2 : Day(2025, 2) {
     }
 
   private fun solve(input: Input, test: (String) -> Boolean): Long {
-    val ranges = input.readString().split(",")
-
-    var res = 0L
-
-    for (range in ranges) {
-      val start = range.split("-")[0].toLong()
-      val end = range.split("-")[1].toLong()
-
-      for (id in start..end) {
-        if (test(id.toString())) {
-          res += id
-        }
-      }
-    }
-
-    return res
+    val ranges = input.readString().split(",").map { Regex("""(\d+)-(\d+)""").parse<LongRange>(it) }
+    return ranges.flatten().filter { test(it.toString()) }.sum()
   }
 }

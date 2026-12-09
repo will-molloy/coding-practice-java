@@ -21,8 +21,8 @@ object Day10 : Day(2025, 10) {
 
   private fun parse(input: Input): List<Machine> =
     input.readLines().map { line ->
-      val match = Regex("\\[(.*)] \\((.*)\\) \\{(.*)}").matchEntire(line)!!
-      val (lights, buttons, joltage) = match.destructured
+      val match = Regex("""\[(.*)] \((.*)\) \{(.*)}""").matchEntire(line)!!
+      val [lights, buttons, joltage] = match.destructured
 
       val lightsTyped = lights.toCharArray().map { it != '.' }.toBooleanArray()
       val buttonsTyped =
