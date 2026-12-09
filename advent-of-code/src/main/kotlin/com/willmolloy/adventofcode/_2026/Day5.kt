@@ -33,11 +33,7 @@ object Day5 : Day(2026, 5) {
     )
 
   private fun parse(input: Input): List<Instruction> =
-    input.readString().split(" ").map {
-      parsers.firstNotNullOfOrNull { [regex, type] ->
-        if (regex.matches(it)) regex.parse(type, it) else null
-      } ?: error("No parser matches: $it")
-    }
+    input.readString().split(" ").map(parsers::parse)
 
   private fun Instruction.next(node: Long): Long =
     when (this) {

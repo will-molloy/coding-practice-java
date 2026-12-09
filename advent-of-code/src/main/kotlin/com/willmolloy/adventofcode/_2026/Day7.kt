@@ -29,12 +29,7 @@ object Day7 : Day(2026, 7) {
       Regex("""([A-Z]+) is between ([A-Z]+) and ([A-Z]+)""") to Instruction.Between::class,
     )
 
-  private fun parse(input: Input): List<Instruction> =
-    input.readLines().map {
-      parsers.firstNotNullOfOrNull { [regex, type] ->
-        if (regex.matches(it)) regex.parse(type, it) else null
-      } ?: error("No parser matches: $it")
-    }
+  private fun parse(input: Input): List<Instruction> = input.readLines().map(parsers::parse)
 
   override fun part1(input: Input): Any {
     // parse the input

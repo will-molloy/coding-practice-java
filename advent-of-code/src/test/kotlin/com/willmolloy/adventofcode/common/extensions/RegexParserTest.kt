@@ -25,10 +25,23 @@ class RegexParserTest {
     assertThat(thrown).hasMessageThat().isEqualTo(expectedMessage)
   }
 
+  @ParameterizedTest
+  @MethodSource
+  fun test_parse_map(input: String, expected: Any) {
+    assertThat(parsers.parse(input)).isEqualTo(expected)
+  }
+
+  @ParameterizedTest
+  @MethodSource
+  fun test_parse_map_failure(input: String, expectedMessage: String) {
+    val thrown = assertThrows<IllegalArgumentException> { parsers.parse(input) }
+    assertThat(thrown).hasMessageThat().isEqualTo(expectedMessage)
+  }
+
   companion object {
     @JvmStatic
-    fun test_parse(): List<Arguments> {
-      return listOf(
+    fun test_parse(): List<Arguments> =
+      listOf(
         // single values
         arguments(Regex("""(\w+)"""), "abc", String::class, "abc"),
         arguments(Regex("""(\w)"""), "a", Char::class, 'a'),
@@ -55,12 +68,11 @@ class RegexParserTest {
         // data object
         arguments(Regex("object"), "object", Object::class, Object),
       )
-    }
 
     @JvmStatic
-    fun test_parse_failure(): List<Arguments> {
-      return listOf(
-        arguments(Regex("""(\d+)"""), "abc", Int::class, """abc doesn't match (\d+)"""),
+    fun test_parse_failure(): List<Arguments> =
+      listOf(
+        arguments(Regex("""(\d+)"""), "abc", Int::class, """"abc" doesn't match /(\d+)/"""),
         arguments(Regex("""X=(\d+)"""), "X=1", Point::class, "Not enough regex groups"),
         arguments(
           Regex("""(\d+),(\d+),(\d+)"""),
@@ -70,7 +82,30 @@ class RegexParserTest {
         ),
         arguments(Regex("""(\w+)"""), "abc", List::class, "List has no primary constructor"),
       )
-    }
+
+    private val parsers: Map<Regex, KClass<out Any>> =
+      mapOf(
+        Regex("""X=(\d+), Y=(\d+)""") to Point::class,
+        Regex("""(\d+),(\d+) -> (\d+),(\d+)""") to Location::class,
+        Regex("""object""") to Object::class,
+        Regex("""(\d+)""") to Int::class,
+        Regex("""(\d+)""") to Long::class,
+      )
+
+    @JvmStatic
+    fun test_parse_map(): List<Arguments> =
+      listOf(
+        arguments("X=1, Y=2", Point(1, 2)),
+        arguments("1,2 -> 3,4", Location(Point(1, 2), Point(3, 4))),
+        arguments("object", Object),
+      )
+
+    @JvmStatic
+    fun test_parse_map_failure(): List<Arguments> =
+      listOf(
+        arguments("abc", """No regex matches "abc""""),
+        arguments("1", """Multiple regexes match "1""""),
+      )
   }
 
   data class Location(val from: Point, val to: Point)

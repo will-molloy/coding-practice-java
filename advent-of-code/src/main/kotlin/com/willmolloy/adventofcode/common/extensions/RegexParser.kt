@@ -10,11 +10,20 @@ inline fun <reified T : Any> Regex.parse(input: String): T = parse(T::class, inp
 
 /** Matches [input] and constructs [T] from the group values. */
 fun <T : Any> Regex.parse(type: KClass<T>, input: String): T {
-  val match = requireNotNull(matchEntire(input)) { "$input doesn't match $pattern" }
+  val match = requireNotNull(matchEntire(input)) { """"$input" doesn't match /$pattern/""" }
   val values = match.groupValues.drop(1).iterator()
   val t = construct(type, values)
   require(!values.hasNext()) { "Not all the regex groups were used" }
   return t
+}
+
+/** Constructs [T] from the [Regex] matching [input]. */
+fun <T : Any> Map<Regex, KClass<out T>>.parse(input: String): T {
+  val matches = entries.filter { it.key.matches(input) }
+  require(matches.isNotEmpty()) { """No regex matches "$input"""" }
+  require(matches.size == 1) { """Multiple regexes match "$input"""" }
+  val [regex, type] = matches.single()
+  return regex.parse(type, input)
 }
 
 private fun Iterator<String>.nextGroup(): String {
