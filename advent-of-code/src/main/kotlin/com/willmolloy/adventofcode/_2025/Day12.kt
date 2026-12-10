@@ -24,7 +24,7 @@ object Day12 : Day(2025, 12) {
       // they're all 3x3
       .chunked(3)
       .map {
-        val grid = it.map { it.toCharArray() }.toTypedArray().let { CharGrid(it) }
+        val grid = CharGrid(it)
         Present(grid, grid.combinations(), presentIndex++)
       }
   }

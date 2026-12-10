@@ -138,12 +138,12 @@ object Day9 : Day(2026, 9) {
     val moves = moves(grid, node)
     for (move in moves) {
       grid[node] = move
-      if (subCircuit(grid, total, node)) {
+      if (isSubCircuit(grid, total, node)) {
         // backtrack
         grid[node] = '.'
       } else {
         val propagateNodes = propagate(grid)
-        if (propagateNodes.any { subCircuit(grid, total, it) } || !dfs(grid, total)) {
+        if (propagateNodes.any { isSubCircuit(grid, total, it) } || !dfs(grid, total)) {
           // backtrack
           grid[node] = '.'
           propagateNodes.forEach { grid[it] = '.' }
@@ -157,7 +157,7 @@ object Day9 : Day(2026, 9) {
     return false
   }
 
-  private fun subCircuit(grid: CharGrid, total: Int, start: Point): Boolean {
+  private fun isSubCircuit(grid: CharGrid, total: Int, start: Point): Boolean {
     // pick 1 of the 2 directions to start with
     var dir = shapes.getValue(grid[start]).connects.first()
     var node = start

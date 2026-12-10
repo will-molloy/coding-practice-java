@@ -43,8 +43,7 @@ internal class FileInput private constructor(private val path: Path) : Input {
   override fun readLinesOfDigits(): List<IntArray> =
     readLines().map { parseDigits(it).toIntArray() }
 
-  override fun readCharGrid(): CharGrid =
-    CharGrid(readLines().map { it.toCharArray() }.toTypedArray())
+  override fun readCharGrid(): CharGrid = CharGrid(readLines())
 
   private fun parseNums(line: String): List<Long> =
     line.split(Regex("""\s+""")).filter { it.isNotEmpty() }.map { it.toLong() }

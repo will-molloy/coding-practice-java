@@ -67,10 +67,7 @@ object Day14 : Day(2024, 14) {
          ^
       """
         .trimIndent()
-    val treePoints =
-      CharGrid(tree.split("\n").map { it.toCharArray() }.toTypedArray()).map {
-        BoundedPoint(it.x, it.y, xBound, yBound)
-      }
+    val treePoints = CharGrid(tree.split("\n")).map { BoundedPoint(it.x, it.y, xBound, yBound) }
 
     fun isTree(): Boolean {
       val robotPoints = robots.map { it.p }.toSet()

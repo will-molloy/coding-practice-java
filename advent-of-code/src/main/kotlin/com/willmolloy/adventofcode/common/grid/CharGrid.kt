@@ -7,6 +7,8 @@ package com.willmolloy.adventofcode.common.grid
  */
 open class CharGrid(private val array: Array<CharArray>) : Grid<Char, CharGrid, MutableCharGrid> {
 
+  constructor(list: List<String>) : this(list.map { it.toCharArray() }.toTypedArray())
+
   override fun height(): Int = array.size
 
   override fun width(): Int = array[0].size

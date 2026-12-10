@@ -10,9 +10,7 @@ object Day15 : Day(2024, 15) {
 
   override fun part1(input: Input): Any {
     val lines = input.readLines()
-    val grid =
-      CharGrid(lines.takeWhile { it.contains('#') }.map { it.toCharArray() }.toTypedArray())
-        .toMutable()
+    val grid = CharGrid(lines.takeWhile { it.contains('#') }).toMutable()
     val moves =
       lines.dropWhile { it.contains('#') }.drop(1).flatMap { it.toList() }.map { mapDir(it) }
 
