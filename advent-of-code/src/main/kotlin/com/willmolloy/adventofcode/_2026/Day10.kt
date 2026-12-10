@@ -105,6 +105,10 @@ object Day10 : Day(2026, 10) {
     //       h(n) = problem specific heuristic
 
     // we can use h(n) = distance to S ... for all robots, sum or max?
+    // ^use max since the robots move together
+    // e.g. if there are 3 robots with dist to S: [8, 8, 12]
+    // then it must take _at least_ 12 moves for the robots to all reach an S (lower bound)
+    // A* only works when h(n) is a lower bound (*for shortest path search)
 
     return runBlocking(Dispatchers.Default) {
       grids
@@ -137,7 +141,7 @@ object Day10 : Day(2026, 10) {
     // A* search:
     // f(n) = g(n) + h(n)
     // g(n) = depth
-    // h(n) = max(robots -> dist to S)
+    // h(n) = max(robots -> dist to S) (explanation above)
     // tie-breaker: deepest node
     val queue =
       PriorityQueue<State>(
@@ -166,6 +170,8 @@ object Day10 : Day(2026, 10) {
             .toSet()
         // note: can't add to seen yet, we could visit this node again with a lower f(n)
         // (specifically g(n) since h(n) in this case is fixed for some set of robot points)
+        // BFS can add to seen here since it traverses in g(n) (depth) order (no priority queue)
+        // rule of thumb: mark seen when cost is lowest, i.e. popped from (priority) queue
         if (!seen.contains(nextRobots)) {
           queue.add(State(nextRobots, depth + 1, maxDistToS(nextRobots)))
         }
