@@ -41,9 +41,8 @@ private fun <T : Any> construct(type: KClass<T>, values: Iterator<String>): T =
     Float::class -> values.nextGroup().toFloat()
     Double::class -> values.nextGroup().toDouble()
     else -> {
-      val instance = type.objectInstance
-      if (instance != null) {
-        instance
+      if (type.objectInstance != null) {
+        type.objectInstance
       } else {
         val constructor =
           requireNotNull(type.primaryConstructor) {
