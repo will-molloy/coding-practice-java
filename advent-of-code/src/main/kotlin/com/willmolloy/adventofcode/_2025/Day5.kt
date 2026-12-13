@@ -2,9 +2,9 @@ package com.willmolloy.adventofcode._2025
 
 import com.willmolloy.adventofcode.common.Day
 import com.willmolloy.adventofcode.common.Input
+import com.willmolloy.adventofcode.common.extensions.merge
 import com.willmolloy.adventofcode.common.extensions.parse
 import com.willmolloy.adventofcode.common.extensions.size
-import com.willmolloy.adventofcode.common.extensions.span
 
 /** https://adventofcode.com/2025/day/5 */
 object Day5 : Day(2025, 5) {
@@ -29,23 +29,6 @@ object Day5 : Day(2025, 5) {
         .readLines()
         .filter { it.contains('-') }
         .map { Regex("""(\d+)-(\d+)""").parse<LongRange>(it) }
-
-    // merge ranges
-    val sorted = ranges.sortedBy { it.start }.toMutableList()
-
-    val merged = mutableListOf<LongRange>()
-
-    for (range in sorted) {
-      if (merged.isNotEmpty() && range.start <= merged.last().endInclusive + 1) {
-        // overlapping case
-        // the +1 means adjacent ranges will be merged too, e.g. [3,5] and [6,10] -> [3,10]
-        merged[merged.lastIndex] = merged.last().span(range)
-      } else {
-        // non-overlapping case
-        merged.add(range)
-      }
-    }
-
-    return merged
+    return ranges.merge()
   }
 }

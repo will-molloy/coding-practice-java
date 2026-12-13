@@ -6,5 +6,5 @@ object Day11Test : DayTest(Day11) {
 
   override fun part1() = Answer(3545, 8664832)
 
-  override fun part2() = Answer(40, 2222222222222222)
+  override fun part2() = Answer(40, 131253307259968)
 }
