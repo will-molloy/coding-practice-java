@@ -17,7 +17,7 @@ object Day2 : Day(2026, 2) {
 
   private fun dist(a: Char, b: Char): Int = dists.getValue(a).getValue(b)
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Int {
     var loc = 'r'
     var res = 0
 
@@ -28,14 +28,14 @@ object Day2 : Day(2026, 2) {
     return res
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Int {
     val leftover = input.readString().freq()
 
     var loc = 'r'
     var res = 0
 
     while (!leftover.isEmpty()) {
-      val (next, d) =
+      val [next, d] =
         waypoints.filter { leftover[it] > 0 }.map { it to dist(loc, it) }.maxBy { it.second }
       // greedily consume all waypoints of the same colour
       res += d + waypoints.length * (leftover[next] - 1)

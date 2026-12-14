@@ -10,7 +10,7 @@ import com.willmolloy.adventofcode.common.grid.Point
 /** https://adventofcode.com/2024/day/12 */
 object Day12 : Day(2024, 12) {
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Int {
     val grid = input.readCharGrid().checkSquare()
     return regions(grid).sumOf { region ->
       val a = region.size
@@ -19,7 +19,7 @@ object Day12 : Day(2024, 12) {
     }
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Int {
     val grid = input.readCharGrid().checkSquare()
     return regions(grid).sumOf { region ->
       val a = region.size

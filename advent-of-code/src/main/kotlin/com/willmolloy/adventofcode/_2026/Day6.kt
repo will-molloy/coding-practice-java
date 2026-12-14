@@ -76,7 +76,7 @@ object Day6 : Day(2026, 6) {
     error("$target not in grid")
   }
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Int {
     // original plan: middle = node with max degree... fails beyond 3x3 example lol
     // ^but it was on the right path, degree is needed to find corners, edges, and inner nodes
     // and ultimately build the grid
@@ -93,7 +93,7 @@ object Day6 : Day(2026, 6) {
     return grid[n / 2][n / 2]
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Point {
     // need to build the grid now
 
     val adjList = parseAdjList(input)

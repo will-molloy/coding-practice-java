@@ -8,7 +8,7 @@ import com.willmolloy.adventofcode.common.extensions.transpose
 /** https://adventofcode.com/2025/day/6 */
 object Day6 : Day(2025, 6) {
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Long {
     val nums =
       input.readLines().dropLast(1).map { it.trim().split(Regex("""\s+""")).map { it.toLong() } }
 
@@ -34,7 +34,7 @@ object Day6 : Day(2025, 6) {
     return total
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Long {
     val ops = input.readLines().last().trim().split(Regex("""\s+"""))
 
     /*

@@ -14,7 +14,7 @@ object Day8 : Day(2026, 8) {
   private fun parse(input: Input): Instructions =
     Regex("""Seed: (.+?)Password start: (\d+)Password length: (\d+)""").parse(input.readString())
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): String {
     val [seed, start, length] = parse(input)
 
     var s = seed
@@ -29,7 +29,7 @@ object Day8 : Day(2026, 8) {
     }
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): String {
     val [seed, start, length] = parse(input).run { copy(start = start + 100_000_000_000_000) }
 
     // obviously string won't fit, what if we cut the start off each time?

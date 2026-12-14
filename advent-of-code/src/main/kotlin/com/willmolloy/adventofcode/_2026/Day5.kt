@@ -45,7 +45,7 @@ object Day5 : Day(2026, 5) {
       is Instruction.Backspace -> node / 10
     }
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Long {
     // DFS from 0 with max depth 3... simple?
     // lots of regex
 
@@ -70,7 +70,7 @@ object Day5 : Day(2026, 5) {
     return res.sum()
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Long {
     // same but max length 4
     // stack overflow :/
     // needs dp to prune already seen paths?

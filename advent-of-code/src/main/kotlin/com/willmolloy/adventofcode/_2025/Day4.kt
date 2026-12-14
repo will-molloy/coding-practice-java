@@ -10,13 +10,13 @@ import com.willmolloy.adventofcode.common.grid.Point
 /** https://adventofcode.com/2025/day/4 */
 object Day4 : Day(2025, 4) {
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Int {
     val grid = input.readCharGrid().checkSquare()
 
     return grid.filter { grid[it] == '@' }.count { canRemove(grid, it) }
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Int {
     val grid = input.readCharGrid().toMutable().checkSquare()
 
     while (true) {

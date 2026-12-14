@@ -6,7 +6,7 @@ import com.willmolloy.adventofcode.common.Input
 /** https://adventofcode.com/2026/day/4 */
 object Day4 : Day(2026, 4) {
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Int {
     // r -> g -> b -> r -> g -> b -> r -> g -> b -> r
     // red (r), orange (o), yellow (y), green (g), blue (b), and violet (v)
     // . -> r/o/y/g/b/v -> r -> v
@@ -17,7 +17,7 @@ object Day4 : Day(2026, 4) {
     return input.readLines().sumOf { solveChunk(it) }
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Int {
     // ok DFS/BFS won't cut it, even with pruning e.g. expand only on remaining chars
     // is it DP?
 

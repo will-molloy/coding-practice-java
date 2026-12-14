@@ -54,7 +54,7 @@ object Day11 : Day(2026, 11) {
 
   private fun parse(input: Input): List<Instruction> = input.readLines().map(parsers::parse)
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Long {
     val instructions = parse(input)
     return instructions.fold(2026L) { acc, instruction -> instruction.testAndApply(acc) }
   }
@@ -72,7 +72,7 @@ object Day11 : Day(2026, 11) {
       is Instruction.MinusOp -> x - a
     }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Long {
     val instructions = parse(input)
 
     // approaches:

@@ -23,7 +23,7 @@ object Day14 : Day(2024, 14) {
     return robots.map { Robot(it.p.withBound(maxX, maxY), it.dx, it.dy) }
   }
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Int {
     var robots = parseInput(input)
     val xBound = checkNotNull(robots.first().p.xBound)
     val yBound = checkNotNull(robots.first().p.yBound)
@@ -53,7 +53,7 @@ object Day14 : Day(2024, 14) {
     return q1 * q2 * q3 * q4
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Int {
     var robots = parseInput(input)
     val xBound = robots.first().p.xBound
     val yBound = robots.first().p.yBound

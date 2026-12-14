@@ -31,7 +31,7 @@ object Day7 : Day(2026, 7) {
 
   private fun parse(input: Input): List<Instruction> = input.readLines().map(parsers::parse)
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Point {
     // parse the input
     // work backwards from SHOVEL - topo sort essentially?
 
@@ -52,7 +52,7 @@ object Day7 : Day(2026, 7) {
     return find("SHOVEL")
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Point {
     // neither dfs/dp nor bottom-up propagation work
     // X is part of some simultaneous equations, z3 is easiest
 

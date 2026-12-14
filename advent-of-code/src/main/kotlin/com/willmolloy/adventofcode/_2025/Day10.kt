@@ -33,7 +33,7 @@ object Day10 : Day(2025, 10) {
 
   fun BooleanArray.toBitSet(): BitSet {
     val bitSet = BitSet()
-    for ((i, b) in this.withIndex()) {
+    for ([i, b] in this.withIndex()) {
       if (b) {
         bitSet.flip(i)
       }
@@ -41,7 +41,7 @@ object Day10 : Day(2025, 10) {
     return bitSet
   }
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Long {
     val machines = parse(input)
     val solveCount = AtomicInteger()
 
@@ -91,7 +91,7 @@ object Day10 : Day(2025, 10) {
     return machines.sumOf { solve(it) }
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Long {
     val machines = parse(input)
     val solveCount = AtomicInteger()
 

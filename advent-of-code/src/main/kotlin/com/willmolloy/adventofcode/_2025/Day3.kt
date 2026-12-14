@@ -7,7 +7,7 @@ import kotlin.math.max
 /** https://adventofcode.com/2025/day/3 */
 object Day3 : Day(2025, 3) {
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Int {
     var res = 0
 
     for (line in input.readLinesOfDigits()) {
@@ -26,7 +26,7 @@ object Day3 : Day(2025, 3) {
     return res
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Long {
     // same but go to a depth of 12 rather than 2... thinking dfs
     // dfs too slow...
 

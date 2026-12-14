@@ -8,7 +8,7 @@ import com.willmolloy.adventofcode.common.grid.Direction
 /** https://adventofcode.com/2024/day/15 */
 object Day15 : Day(2024, 15) {
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Long {
     val lines = input.readLines()
     val grid = CharGrid(lines.takeWhile { it.contains('#') }).toMutable()
     val moves =
@@ -57,9 +57,7 @@ object Day15 : Day(2024, 15) {
     return grid.filter { grid[it] == 'O' }.sumOf { it.x + it.y * 100 }
   }
 
-  override fun part2(input: Input): Any {
-    return 0
-  }
+  override fun part2(input: Input): Int = TODO()
 
   private fun mapDir(c: Char): Direction =
     when (c) {

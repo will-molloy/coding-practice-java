@@ -42,7 +42,7 @@ object Day12 : Day(2025, 12) {
       }
   }
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Long {
     val presents = parsePresents(input)
     val trees = parseTrees(input)
 

@@ -21,7 +21,7 @@ object Day13 : Day(2024, 13) {
     }
   }
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Int {
     val games = parseInput(input)
     return games.sumOf { solveDfsDp(it) }
   }
@@ -54,7 +54,7 @@ object Day13 : Day(2024, 13) {
     return if (minTokens == Int.MAX_VALUE) 0 else minTokens
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Long {
     val offset = 10000000000000
     val games = parseInput(input).map { Game(it.a, it.b, it.p.move(offset, offset)) }
     return games.sumOf { solveCramers(it) }

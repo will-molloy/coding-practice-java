@@ -58,7 +58,7 @@ object Day9 : Day(2026, 9) {
       .keys
   }
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Long {
     // keep going until nothing changes...? (while loop)
     // is this like the sudoku problem, need to back-track when a move is invalid?
     // but the board is massive... not sure backtracking would complete
@@ -69,7 +69,7 @@ object Day9 : Day(2026, 9) {
     return sum(grid)
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Long {
     // now it's backtracking?
     // start from corner (top left = 'F')?
     // start with the part1 grid (traces placed regardless)

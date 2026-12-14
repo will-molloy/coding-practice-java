@@ -9,7 +9,7 @@ import com.willmolloy.adventofcode.common.grid.Direction
 /** https://adventofcode.com/2026/day/3 */
 object Day3 : Day(2026, 3) {
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Int {
     val grid = input.readCharGrid().checkSquare()
     var res = 0
 
@@ -36,13 +36,13 @@ object Day3 : Day(2026, 3) {
     return res
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Int {
     // initially tried rotating the input and reusing part1... doesn't work for off-centre squares!
 
     val grid = input.readCharGrid().checkSquare()
     var res = 0
 
-    for ((a, b) in grid.filter { grid[it] == '#' }.pairs()) {
+    for ([a, b] in grid.filter { grid[it] == '#' }.pairs()) {
       /*
        project the 2 squares from ab (in fact u only need 1)
 

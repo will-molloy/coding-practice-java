@@ -10,14 +10,14 @@ import com.willmolloy.adventofcode.common.grid.Point
 /** https://adventofcode.com/2025/day/7 */
 object Day7 : Day(2025, 7) {
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Int {
     val grid = getFinalGrid(input).debug()
 
     // number of spits
     return grid.count { grid[it] == '^' && grid[it.move(Direction.UP)] == '|' }
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Long {
     // number of paths - DFS / DP?
 
     /*

@@ -13,9 +13,9 @@ import java.util.PriorityQueue
 /** https://adventofcode.com/2025/day/8 */
 object Day8 : Day(2025, 8) {
 
-  override fun part1(input: Input): Any = solve(input).first
+  override fun part1(input: Input): Long = solve(input).first
 
-  override fun part2(input: Input): Any = solve(input).second
+  override fun part2(input: Input): Long = solve(input).second
 
   private fun solve(input: Input): Pair<Long, Long> {
     // some MST problem

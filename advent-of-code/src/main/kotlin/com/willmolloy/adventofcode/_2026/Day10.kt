@@ -28,7 +28,7 @@ object Day10 : Day(2026, 10) {
     check(robots.size == shelters.size)
   }
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Long {
     val grids = parse(input)
 
     // shortest path -> BFS
@@ -85,7 +85,7 @@ object Day10 : Day(2026, 10) {
     return seen
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Long {
     val grids = parse(input)
 
     // hmm is it still BFS?

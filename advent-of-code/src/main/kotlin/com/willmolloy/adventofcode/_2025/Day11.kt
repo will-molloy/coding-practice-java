@@ -16,7 +16,7 @@ object Day11 : Day(2025, 11) {
     }
   }
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Int {
     // DFS -> count all paths
     val adjList = parse(input)
     var count = 0
@@ -39,7 +39,7 @@ object Day11 : Day(2025, 11) {
     return count
   }
 
-  override fun part2(input: Input): Any {
+  override fun part2(input: Input): Long {
     // DFS -> count all paths
     val adjList = parse(input)
 

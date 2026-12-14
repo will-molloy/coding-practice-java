@@ -13,7 +13,7 @@ import kotlin.math.min
 /** https://adventofcode.com/2025/day/9 */
 object Day9 : Day(2025, 9) {
 
-  override fun part1(input: Input): Any {
+  override fun part1(input: Input): Long {
     val redTiles = getRedTiles(input)
 
     fun area(p1: Point, p2: Point): Long {
