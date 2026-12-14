@@ -15,6 +15,9 @@ interface Input {
   /** Reads the input as a list of lines. */
   fun readLines(): List<String>
 
+  /** Reads the input as a list of lines, split by [delimiter]. */
+  fun readLines(delimiter: String): List<String>
+
   /** Reads the input as whitespace-separated numbers. */
   fun readNums(): LongArray
 

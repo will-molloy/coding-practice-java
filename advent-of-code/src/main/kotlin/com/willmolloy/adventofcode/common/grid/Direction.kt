@@ -15,7 +15,7 @@ enum class Direction {
   LEFT_DOWN,
   RIGHT_DOWN;
 
-  fun opposite() =
+  fun opposite(): Direction =
     when (this) {
       UP -> DOWN
       DOWN -> UP

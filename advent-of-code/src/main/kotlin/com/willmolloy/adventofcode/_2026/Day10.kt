@@ -17,7 +17,7 @@ import kotlinx.coroutines.runBlocking
 object Day10 : Day(2026, 10) {
 
   private fun parse(input: Input): List<CharGrid> {
-    val regions = input.readLines().joinToString("\n").split("\n\n").map { it.lines() }
+    val regions = input.readLines("\n\n").map { it.lines() }
     return regions.map { CharGrid(it) }
   }
 

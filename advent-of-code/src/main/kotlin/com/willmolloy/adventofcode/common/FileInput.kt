@@ -36,6 +36,9 @@ internal class FileInput private constructor(private val path: Path) : Input {
 
   override fun readLines(): List<String> = path.readLines()
 
+  override fun readLines(delimiter: String): List<String> =
+    readLines().joinToString("\n").split(delimiter)
+
   override fun readNums(): LongArray = readLines().flatMap(::parseNums).toLongArray()
 
   override fun readLinesOfNums(): List<LongArray> = readLines().map { parseNums(it).toLongArray() }

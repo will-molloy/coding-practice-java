@@ -58,8 +58,8 @@ object Day6 : Day(2026, 6) {
           seen.addAll(nextRow)
         } while (!corners.contains(nextRow.last()))
 
-        check(grid.all { it.size == firstRow.size }) { "grid isn't uniform" }
-        check(grid.size == firstRow.size) { "grid isn't square" }
+        check(grid.all { it.size == firstRow.size }) { "grid not uniform" }
+        check(grid.size == firstRow.size) { "grid not square" }
         yield(grid)
       }
     }

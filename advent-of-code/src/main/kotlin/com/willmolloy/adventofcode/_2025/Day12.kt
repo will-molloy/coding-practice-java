@@ -193,7 +193,5 @@ object Day12 : Day(2025, 12) {
     return CharGrid(flipped)
   }
 
-  override fun part2(input: Input): Any {
-    return 2222222222222222
-  }
+  override fun part2(input: Input): Nothing = error("No part2")
 }

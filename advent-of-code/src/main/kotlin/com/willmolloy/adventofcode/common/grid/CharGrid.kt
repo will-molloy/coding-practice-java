@@ -6,12 +6,15 @@ package com.willmolloy.adventofcode.common.grid
  * @author <a href=https://willmolloy.com>Will Molloy</a>
  */
 open class CharGrid(private val array: Array<CharArray>) : Grid<Char, CharGrid, MutableCharGrid> {
+  init {
+    check(array.all { it.size == width() }) { "grid not uniform" }
+  }
 
   constructor(list: List<String>) : this(list.map { it.toCharArray() }.toTypedArray())
 
   override fun height(): Int = array.size
 
-  override fun width(): Int = array[0].size
+  override fun width(): Int = array.first().size
 
   override fun size(): Int = height() * width()
 
@@ -43,9 +46,7 @@ open class CharGrid(private val array: Array<CharArray>) : Grid<Char, CharGrid, 
 
   override fun equals(other: Any?): Boolean {
     if (this === other) return true
-    if (javaClass != other?.javaClass) return false
-
-    other as CharGrid
+    if (other !is CharGrid) return false
 
     return array.contentDeepEquals(other.array)
   }
