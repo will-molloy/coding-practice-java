@@ -2,6 +2,7 @@ package com.willmolloy.adventofcode._2026
 
 import com.willmolloy.adventofcode.common.Day
 import com.willmolloy.adventofcode.common.Input
+import com.willmolloy.adventofcode.common.extensions.checkSquare
 import com.willmolloy.adventofcode.common.extensions.pairs
 import com.willmolloy.adventofcode.common.grid.Direction
 
@@ -9,7 +10,7 @@ import com.willmolloy.adventofcode.common.grid.Direction
 object Day3 : Day(2026, 3) {
 
   override fun part1(input: Input): Any {
-    val grid = input.readCharGrid()
+    val grid = input.readCharGrid().checkSquare()
     var res = 0
 
     for (point in grid.filter { grid[it] == '#' }) {
@@ -38,7 +39,7 @@ object Day3 : Day(2026, 3) {
   override fun part2(input: Input): Any {
     // initially tried rotating the input and reusing part1... doesn't work for off-centre squares!
 
-    val grid = input.readCharGrid()
+    val grid = input.readCharGrid().checkSquare()
     var res = 0
 
     for ((a, b) in grid.filter { grid[it] == '#' }.pairs()) {

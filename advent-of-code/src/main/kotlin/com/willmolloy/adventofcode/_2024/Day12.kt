@@ -2,6 +2,7 @@ package com.willmolloy.adventofcode._2024
 
 import com.willmolloy.adventofcode.common.Day
 import com.willmolloy.adventofcode.common.Input
+import com.willmolloy.adventofcode.common.extensions.checkSquare
 import com.willmolloy.adventofcode.common.grid.CharGrid
 import com.willmolloy.adventofcode.common.grid.Direction
 import com.willmolloy.adventofcode.common.grid.Point
@@ -10,7 +11,7 @@ import com.willmolloy.adventofcode.common.grid.Point
 object Day12 : Day(2024, 12) {
 
   override fun part1(input: Input): Any {
-    val grid = input.readCharGrid()
+    val grid = input.readCharGrid().checkSquare()
     return regions(grid).sumOf { region ->
       val a = region.size
       val p = perimeter(region)
@@ -19,7 +20,7 @@ object Day12 : Day(2024, 12) {
   }
 
   override fun part2(input: Input): Any {
-    val grid = input.readCharGrid()
+    val grid = input.readCharGrid().checkSquare()
     return regions(grid).sumOf { region ->
       val a = region.size
       val s = sides(region)

@@ -2,6 +2,7 @@ package com.willmolloy.adventofcode._2026
 
 import com.willmolloy.adventofcode.common.Day
 import com.willmolloy.adventofcode.common.Input
+import com.willmolloy.adventofcode.common.extensions.checkSquare
 import com.willmolloy.adventofcode.common.extensions.debug
 import com.willmolloy.adventofcode.common.grid.CharGrid
 import com.willmolloy.adventofcode.common.grid.Direction
@@ -62,7 +63,7 @@ object Day9 : Day(2026, 9) {
     // is this like the sudoku problem, need to back-track when a move is invalid?
     // but the board is massive... not sure backtracking would complete
 
-    val grid = input.readCharGrid().toMutable()
+    val grid = input.readCharGrid().checkSquare().toMutable()
     propagate(grid)
     grid.debug()
     return sum(grid)
@@ -82,7 +83,7 @@ object Day9 : Day(2026, 9) {
     // - backtrack when grid becomes invalid (no moves or closed a sub-circuit)
     // ^ the key is this sub-circuit check (pruning) otherwise it doesn't complete
 
-    val grid = input.readCharGrid().toMutable()
+    val grid = input.readCharGrid().checkSquare().toMutable()
     val total = grid.count { grid[it] != '#' }
     propagate(grid)
     dfs(grid, total)
