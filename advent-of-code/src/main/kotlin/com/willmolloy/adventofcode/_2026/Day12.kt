@@ -207,16 +207,15 @@ object Day12 : Day(2026, 12) {
           // first check there's a path through the subroom
           val subroomDist = subDists[node.side to dir] ?: continue
 
-          // check the target now before adjNode inbounds check
           if (node.point == target.point && dir == target.side) {
             queue.add(State(target, dist + subroomDist))
+          } else {
+            val adjNode = node.point.move(dir)
+            if (!recursiveRoom.inbounds(adjNode)) {
+              continue
+            }
+            queue.add(State(Node(adjNode, dir.opposite()), dist + subroomDist + 1))
           }
-
-          val adjNode = node.point.move(dir)
-          if (!recursiveRoom.inbounds(adjNode)) {
-            continue
-          }
-          queue.add(State(Node(adjNode, dir.opposite()), dist + subroomDist + 1))
         }
       }
     }
